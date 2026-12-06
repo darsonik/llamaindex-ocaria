@@ -4,4 +4,9 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "bm25s>=0.3.17",
+    "dotenv>=0.9.9",
+    "liteparse>=2.22.0",
+    "llama-cloud>=2.8",
+]

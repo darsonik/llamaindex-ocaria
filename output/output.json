@@ -1,0 +1,303 @@
+{
+  "total_pages": 1,
+  "pages": [
+    {
+      "page": 1,
+      "width": 595.0,
+      "height": 842.0,
+      "text": "INVOICE #FFD-25-0342\n\nFRESH FARMS DAIRY COOPERATIVE\n789 Pasture Lane\nPetaluma, CA 94952\nOffice: (707) 555-5678\n\nInvoice: #FFD-25-0342\nDate: Jan 19, 2025\nCustomer ID: SUN-223\n\nShip To/Bill To:\nSunshine Bakery LLC\n567 Main Street\nSan Francisco, CA 94110\n(415) 555-9876\n\nOrder Date: Jan 18, 2025\nDelivery Date: Jan 19, 2025\nPayment Due: Feb 3, 2025\n\nITEMS:\n\n      Butter, Unsalted: 35 lbs @ $4.85 = $169.75\n      Heavy Cream: 24 qts @ $3.95 = $94.80\n      Cream Cheese: 15 lbs @ $2.95 = $44.25\n      Buttermilk: 12 qts @ $3.65 = $43.80\n\nSubtotal: $352.60\nDelivery: $15.00\nTax: $0.00\nTOTAL: $367.60\n\nComments: Regular bi-weekly order. Increased butter quantity per customer request.\n\nPAYMENT TERMS: Net 15 Days\nPlease reference invoice number with payment.\nQuestions? Contact our accounting department: accounting@freshfarmsdairy.com",
+      "text_items": [
+        {
+          "text": "INVOICE #FFD-25-0342",
+          "x": 57.0,
+          "y": 72.45001,
+          "width": 163.12437,
+          "height": 14.984985,
+          "font_name": "Helvetica-Bold",
+          "font_size": 15.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "FRESH FARMS DAIRY COOPERATIVE",
+          "x": 57.0,
+          "y": 105.29999,
+          "width": 181.36,
+          "height": 9.98999,
+          "font_name": "Helvetica-Bold",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "789 Pasture Lane",
+          "x": 57.0,
+          "y": 119.29999,
+          "width": 78.703125,
+          "height": 9.98999,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Petaluma, CA 94952",
+          "x": 57.0,
+          "y": 133.29999,
+          "width": 92.015625,
+          "height": 9.98999,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Office: (707) 555-5678",
+          "x": 57.0,
+          "y": 147.29999,
+          "width": 99.765625,
+          "height": 9.98999,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Invoice: #FFD-25-0342",
+          "x": 57.0,
+          "y": 171.29999,
+          "width": 105.296875,
+          "height": 9.98999,
+          "font_name": "Helvetica-Bold",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Date: Jan 19, 2025",
+          "x": 57.0,
+          "y": 185.29999,
+          "width": 85.359375,
+          "height": 9.98999,
+          "font_name": "Helvetica-Bold",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Customer ID: SUN-223",
+          "x": 57.0,
+          "y": 199.29999,
+          "width": 106.46875,
+          "height": 9.98999,
+          "font_name": "Helvetica-Bold",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Ship To/Bill To:",
+          "x": 57.0,
+          "y": 223.29999,
+          "width": 73.09688,
+          "height": 9.98999,
+          "font_name": "Helvetica-Bold",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Sunshine Bakery LLC",
+          "x": 57.0,
+          "y": 237.29999,
+          "width": 96.4725,
+          "height": 9.98999,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "567 Main Street",
+          "x": 57.0,
+          "y": 251.29999,
+          "width": 70.39625,
+          "height": 9.98999,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "San Francisco, CA 94110",
+          "x": 57.0,
+          "y": 265.3,
+          "width": 113.65625,
+          "height": 9.98999,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "(415) 555-9876",
+          "x": 57.0,
+          "y": 279.3,
+          "width": 68.171875,
+          "height": 9.98999,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Order Date: Jan 18, 2025",
+          "x": 57.0,
+          "y": 303.3,
+          "width": 115.3125,
+          "height": 9.98999,
+          "font_name": "Helvetica-Bold",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Delivery Date: Jan 19, 2025",
+          "x": 57.0,
+          "y": 317.3,
+          "width": 126.953125,
+          "height": 9.98999,
+          "font_name": "Helvetica-Bold",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Payment Due: Feb 3, 2025",
+          "x": 57.0,
+          "y": 331.3,
+          "width": 122.5,
+          "height": 9.990021,
+          "font_name": "Helvetica-Bold",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "ITEMS:",
+          "x": 57.0,
+          "y": 355.3,
+          "width": 33.800003,
+          "height": 9.990021,
+          "font_name": "Helvetica-Bold",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Butter, Unsalted: 35 lbs @ $4.85 = $169.75",
+          "x": 97.0,
+          "y": 379.13,
+          "width": 191.67188,
+          "height": 10.160004,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Heavy Cream: 24 qts @ $3.95 = $94.80",
+          "x": 97.0,
+          "y": 393.13,
+          "width": 176.1875,
+          "height": 10.160004,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Cream Cheese: 15 lbs @ $2.95 = $44.25",
+          "x": 97.0,
+          "y": 407.13,
+          "width": 181.73438,
+          "height": 10.160004,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Buttermilk: 12 qts @ $3.65 = $43.80",
+          "x": 97.0,
+          "y": 421.13,
+          "width": 159.51562,
+          "height": 10.160004,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Subtotal: $352.60",
+          "x": 57.0,
+          "y": 445.13,
+          "width": 82.0,
+          "height": 10.160004,
+          "font_name": "Helvetica-Bold",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Delivery: $15.00",
+          "x": 57.0,
+          "y": 459.13,
+          "width": 75.375,
+          "height": 10.160004,
+          "font_name": "Helvetica-Bold",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Tax: $0.00",
+          "x": 57.0,
+          "y": 473.13,
+          "width": 48.1875,
+          "height": 10.160004,
+          "font_name": "Helvetica-Bold",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "TOTAL: $367.60",
+          "x": 57.0,
+          "y": 487.13,
+          "width": 75.359375,
+          "height": 10.160004,
+          "font_name": "Helvetica-Bold",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Comments: Regular bi-weekly order. Increased butter quantity per customer request.",
+          "x": 57.0,
+          "y": 511.3,
+          "width": 374.34937,
+          "height": 9.990051,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "PAYMENT TERMS: Net 15 Days",
+          "x": 57.0,
+          "y": 535.3,
+          "width": 146.3975,
+          "height": 9.990051,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Please reference invoice number with payment.",
+          "x": 57.0,
+          "y": 549.3,
+          "width": 210.19312,
+          "height": 9.990051,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        },
+        {
+          "text": "Questions? Contact our accounting department: accounting@freshfarmsdairy.com",
+          "x": 57.0,
+          "y": 563.3,
+          "width": 363.40063,
+          "height": 9.990051,
+          "font_name": "Helvetica",
+          "font_size": 10.0,
+          "confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

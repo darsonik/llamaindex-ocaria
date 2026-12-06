@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "liteparse": {
+      "commit": "2dcef7c62417bd2ec4671fce4621bb1e8cce48d0",
+      "computedHash": "3a0224b8d53be4f28284e1c22cf9184a84f74b56ad1983197f688bf8ff7a0571",
+      "skillPath": "skills/liteparse/SKILL.md",
+      "source": "run-llama/llamaparse-agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

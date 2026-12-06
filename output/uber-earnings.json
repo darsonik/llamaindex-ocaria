@@ -1,0 +1,1195 @@
+{
+  "job": {
+    "id": "pjb-aa1hz30bitzp7aewp6abky38hoeq",
+    "project_id": "ac43d602-647d-4579-a4b5-87775aba3514",
+    "status": "COMPLETED",
+    "created_at": "2026-12-06T06:48:27.801403Z",
+    "error_message": null,
+    "name": "uber-earnings.pdf",
+    "tier": "agentic",
+    "updated_at": "2026-12-06T06:48:29.936407Z",
+    "usage": null,
+    "user_metadata": null
+  },
+  "forms": null,
+  "images_content_metadata": {
+    "images": [
+      {
+        "filename": "page_1.jpg",
+        "index": 0,
+        "bbox": {
+          "h": 1080,
+          "w": 1920,
+          "x": 0,
+          "y": 0
+        },
+        "category": "screenshot",
+        "content_type": "image/jpeg",
+        "presigned_url": "https://llama-platform-file-parsing.s3.amazonaws.com/ac43d602-647d-4579-a4b5-87775aba3514/c72bae2e-9e95-4273-afaf-b7326f9bad31/page_1.jpg?AWSAccessKeyId=ASIAXMCG64XT2ZWERWJG&Signature=xPHW4ILFcp5hvp3bKsuV0XP99LM%3D&x-amz-security-token=IQoJb3JpZ2luX2VjEN%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJGMEQCID7vGDmV2xIQvykKJkrJIRG9mVF5uhTgMKbEy1piROdXAiAZ3w8bAMPRtmzzmN2wXvf0QMo2FLNl%2F0SXl%2BPkSIflFCqQBQio%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDUwNjk1NDk2NjUwMyIMq6IBIOpmo4Zowx3jKuQEJ2NPHPmi%2BwC04%2BZKoXixSS8UqZbunQ8Tow4faqk13iky1zqmIH0Npd%2FCRUbD2tD0qEC%2Bfab34eOT16U0kzXZrI69SH2oHOCVL01fsV%2BZuV7rndj3%2F1S5i55slPywghJtW5rLkLiEcTIyVX3ziUnmcFq77KY6mlJ0txijD4kkUEqraBlD9WcvUbLsQSoNpRJywuQLmpVifYcVBgxarm722I6Y%2BineNwC80Gq%2BAdZgwVSEItO5Vxk%2BTbnk4fBv9lrBitTepfy5U05Eql%2BKBI%2FEiixUsBA%2BY8YnwazIh5nGYFyQH4NSZjPcTvksT%2B5aNBI8vIXYTuEdsf32ZLafwE5BttRMCiVXjrcJKguINr%2FbRl%2BPCwpx%2BH5hUF09nqE9L7cdoJPwxWFYjz9XDAEFtttiRkF4bvow7i%2FChayzMPzdcJ0EKZ6llGo98jhS6VLyag2MwH01kdbsZqSfaW9cOiSzjUpehROriK080SEPcqn%2BbcjFjrbBAn6DDV4n7%2FjlAnn%2B1%2BE7XtO6lUlPFYpWtblypyMxHbhJgHmgT%2FWRhGzL98jM85uOH2S2NO80NV%2BMWSsLzKl5Mf4cucqXyi5Qo4ruVNKP1hok5lmOnfgAAefSJiGcP4T%2FlKpQ2HRhMhW%2BqHg89X73IUnCjsdMSlhR%2BRKJUItYbLHPUVhB6ZkxBbBNuYAzgBcvqU5hN0ng%2FBLquvtSsNJm6wR3puLkhx2sUuUAEs83XnX0KnpQxFN1i89PB3y1sjiDO%2FNf%2FXmE%2BOEvUNd%2FKAbcrjXzPklwHBq2Fh6dxdj%2FHugQSjrzoNsI1SVXepsrxtF4MNOH1NgGOpkBwlWT7fplwmxxlBaK9DbK2gAF0il%2BMC2UINq1jtjLJQPQS1oCDJpLlx50YzoMxLnDiBnr7cgIVMo4TigC3i7rfcQiadBk%2FTG6pa%2BNOP2WJooGyQ2mhz8XuTCcS6iSZcPhO200QcMaI3mMW2v11ixwt5VIlLh6R7DuRpoe4OxzrGdTvWko6Ty2RsLYdleOyX8IvBvAQ11r%2BTH4&Expires=1796543311",
+        "size_bytes": null,
+        "label": null,
+        "sublabels": null
+      },
+      {
+        "filename": "page_2.jpg",
+        "index": 1,
+        "bbox": {
+          "h": 1080,
+          "w": 1920,
+          "x": 0,
+          "y": 0
+        },
+        "category": "screenshot",
+        "content_type": "image/jpeg",
+        "presigned_url": "https://llama-platform-file-parsing.s3.amazonaws.com/ac43d602-647d-4579-a4b5-87775aba3514/c72bae2e-9e95-4273-afaf-b7326f9bad31/page_2.jpg?AWSAccessKeyId=ASIAXMCG64XT2ZWERWJG&Signature=xYLnoQTBKHoPOt5mILTuJaAIbts%3D&x-amz-security-token=IQoJb3JpZ2luX2VjEN%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJGMEQCID7vGDmV2xIQvykKJkrJIRG9mVF5uhTgMKbEy1piROdXAiAZ3w8bAMPRtmzzmN2wXvf0QMo2FLNl%2F0SXl%2BPkSIflFCqQBQio%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDUwNjk1NDk2NjUwMyIMq6IBIOpmo4Zowx3jKuQEJ2NPHPmi%2BwC04%2BZKoXixSS8UqZbunQ8Tow4faqk13iky1zqmIH0Npd%2FCRUbD2tD0qEC%2Bfab34eOT16U0kzXZrI69SH2oHOCVL01fsV%2BZuV7rndj3%2F1S5i55slPywghJtW5rLkLiEcTIyVX3ziUnmcFq77KY6mlJ0txijD4kkUEqraBlD9WcvUbLsQSoNpRJywuQLmpVifYcVBgxarm722I6Y%2BineNwC80Gq%2BAdZgwVSEItO5Vxk%2BTbnk4fBv9lrBitTepfy5U05Eql%2BKBI%2FEiixUsBA%2BY8YnwazIh5nGYFyQH4NSZjPcTvksT%2B5aNBI8vIXYTuEdsf32ZLafwE5BttRMCiVXjrcJKguINr%2FbRl%2BPCwpx%2BH5hUF09nqE9L7cdoJPwxWFYjz9XDAEFtttiRkF4bvow7i%2FChayzMPzdcJ0EKZ6llGo98jhS6VLyag2MwH01kdbsZqSfaW9cOiSzjUpehROriK080SEPcqn%2BbcjFjrbBAn6DDV4n7%2FjlAnn%2B1%2BE7XtO6lUlPFYpWtblypyMxHbhJgHmgT%2FWRhGzL98jM85uOH2S2NO80NV%2BMWSsLzKl5Mf4cucqXyi5Qo4ruVNKP1hok5lmOnfgAAefSJiGcP4T%2FlKpQ2HRhMhW%2BqHg89X73IUnCjsdMSlhR%2BRKJUItYbLHPUVhB6ZkxBbBNuYAzgBcvqU5hN0ng%2FBLquvtSsNJm6wR3puLkhx2sUuUAEs83XnX0KnpQxFN1i89PB3y1sjiDO%2FNf%2FXmE%2BOEvUNd%2FKAbcrjXzPklwHBq2Fh6dxdj%2FHugQSjrzoNsI1SVXepsrxtF4MNOH1NgGOpkBwlWT7fplwmxxlBaK9DbK2gAF0il%2BMC2UINq1jtjLJQPQS1oCDJpLlx50YzoMxLnDiBnr7cgIVMo4TigC3i7rfcQiadBk%2FTG6pa%2BNOP2WJooGyQ2mhz8XuTCcS6iSZcPhO200QcMaI3mMW2v11ixwt5VIlLh6R7DuRpoe4OxzrGdTvWko6Ty2RsLYdleOyX8IvBvAQ11r%2BTH4&Expires=1796543311",
+        "size_bytes": null,
+        "label": null,
+        "sublabels": null
+      },
+      {
+        "filename": "page_3.jpg",
+        "index": 2,
+        "bbox": {
+          "h": 1080,
+          "w": 1920,
+          "x": 0,
+          "y": 0
+        },
+        "category": "screenshot",
+        "content_type": "image/jpeg",
+        "presigned_url": "https://llama-platform-file-parsing.s3.amazonaws.com/ac43d602-647d-4579-a4b5-87775aba3514/c72bae2e-9e95-4273-afaf-b7326f9bad31/page_3.jpg?AWSAccessKeyId=ASIAXMCG64XT2ZWERWJG&Signature=9kAJ9xLpCZ27d77X05tuz68cSTk%3D&x-amz-security-token=IQoJb3JpZ2luX2VjEN%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJGMEQCID7vGDmV2xIQvykKJkrJIRG9mVF5uhTgMKbEy1piROdXAiAZ3w8bAMPRtmzzmN2wXvf0QMo2FLNl%2F0SXl%2BPkSIflFCqQBQio%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDUwNjk1NDk2NjUwMyIMq6IBIOpmo4Zowx3jKuQEJ2NPHPmi%2BwC04%2BZKoXixSS8UqZbunQ8Tow4faqk13iky1zqmIH0Npd%2FCRUbD2tD0qEC%2Bfab34eOT16U0kzXZrI69SH2oHOCVL01fsV%2BZuV7rndj3%2F1S5i55slPywghJtW5rLkLiEcTIyVX3ziUnmcFq77KY6mlJ0txijD4kkUEqraBlD9WcvUbLsQSoNpRJywuQLmpVifYcVBgxarm722I6Y%2BineNwC80Gq%2BAdZgwVSEItO5Vxk%2BTbnk4fBv9lrBitTepfy5U05Eql%2BKBI%2FEiixUsBA%2BY8YnwazIh5nGYFyQH4NSZjPcTvksT%2B5aNBI8vIXYTuEdsf32ZLafwE5BttRMCiVXjrcJKguINr%2FbRl%2BPCwpx%2BH5hUF09nqE9L7cdoJPwxWFYjz9XDAEFtttiRkF4bvow7i%2FChayzMPzdcJ0EKZ6llGo98jhS6VLyag2MwH01kdbsZqSfaW9cOiSzjUpehROriK080SEPcqn%2BbcjFjrbBAn6DDV4n7%2FjlAnn%2B1%2BE7XtO6lUlPFYpWtblypyMxHbhJgHmgT%2FWRhGzL98jM85uOH2S2NO80NV%2BMWSsLzKl5Mf4cucqXyi5Qo4ruVNKP1hok5lmOnfgAAefSJiGcP4T%2FlKpQ2HRhMhW%2BqHg89X73IUnCjsdMSlhR%2BRKJUItYbLHPUVhB6ZkxBbBNuYAzgBcvqU5hN0ng%2FBLquvtSsNJm6wR3puLkhx2sUuUAEs83XnX0KnpQxFN1i89PB3y1sjiDO%2FNf%2FXmE%2BOEvUNd%2FKAbcrjXzPklwHBq2Fh6dxdj%2FHugQSjrzoNsI1SVXepsrxtF4MNOH1NgGOpkBwlWT7fplwmxxlBaK9DbK2gAF0il%2BMC2UINq1jtjLJQPQS1oCDJpLlx50YzoMxLnDiBnr7cgIVMo4TigC3i7rfcQiadBk%2FTG6pa%2BNOP2WJooGyQ2mhz8XuTCcS6iSZcPhO200QcMaI3mMW2v11ixwt5VIlLh6R7DuRpoe4OxzrGdTvWko6Ty2RsLYdleOyX8IvBvAQ11r%2BTH4&Expires=1796543311",
+        "size_bytes": null,
+        "label": null,
+        "sublabels": null
+      }
+    ],
+    "total_count": 3
+  },
+  "items": {
+    "pages": [
+      {
+        "items": [
+          {
+            "md": "photo: Uber Eats delivery bag with flowers and plants on a porch",
+            "value": "photo: Uber Eats delivery bag with flowers and plants on a porch",
+            "bbox": [],
+            "type": "text"
+          },
+          {
+            "md": "May 7, 2025",
+            "value": "May 7, 2025",
+            "bbox": [
+              {
+                "h": 32.4,
+                "w": 168.95999999999998,
+                "x": 1680.0,
+                "y": 629.64,
+                "confidence": 0.72,
+                "end_index": 11,
+                "label": "text",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "text"
+          },
+          {
+            "level": 2,
+            "md": "## Uber Technologies, Inc.",
+            "value": "Uber Technologies, Inc.",
+            "bbox": [
+              {
+                "h": 175.0,
+                "w": 181.5,
+                "x": 1314.98,
+                "y": 595.4,
+                "confidence": 0.737,
+                "end_index": 25,
+                "label": "paragraph_title",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "heading"
+          },
+          {
+            "level": 3,
+            "md": "### Q1 2025 Earnings",
+            "value": "Q1 2025 Earnings",
+            "bbox": [],
+            "type": "heading"
+          },
+          {
+            "md": "Uber Technologies, Inc. Q1 2025 Earnings",
+            "value": "Uber Technologies, Inc. Q1 2025 Earnings",
+            "bbox": [
+              {
+                "h": 295.92,
+                "w": 1461.1200000000001,
+                "x": 67.2,
+                "y": 627.4799999999999,
+                "confidence": 0.89,
+                "end_index": 40,
+                "label": "paragraph_title",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "text"
+          },
+          {
+            "md": "Supplemental Data",
+            "value": "Supplemental Data",
+            "bbox": [
+              {
+                "h": 77.0,
+                "w": 508.32000000000005,
+                "x": 70.091,
+                "y": 925.878,
+                "confidence": 0.813,
+                "end_index": 16,
+                "label": "text",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "text"
+          },
+          {
+            "caption": "",
+            "md": "",
+            "url": "",
+            "bbox": [
+              {
+                "h": 523.8,
+                "w": 1783.68,
+                "x": 69.12,
+                "y": 69.12,
+                "confidence": 0.98,
+                "end_index": null,
+                "label": "image",
+                "r": null,
+                "start_index": null
+              }
+            ],
+            "type": "image"
+          }
+        ],
+        "page_height": 1080.0,
+        "page_number": 1,
+        "page_width": 1920.0,
+        "success": true,
+        "revisions": null
+      },
+      {
+        "items": [
+          {
+            "level": 2,
+            "md": "## Uber is best positioned to capitalize on the global on-demand local commerce opportunity",
+            "value": "Uber is best positioned to capitalize on the global on-demand local commerce opportunity",
+            "bbox": [
+              {
+                "h": 144.72,
+                "w": 1605.12,
+                "x": 69.11999999999999,
+                "y": 60.480000000000004,
+                "confidence": 0.97,
+                "end_index": 91,
+                "label": "paragraph_title",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "heading"
+          },
+          {
+            "level": 3,
+            "md": "### <u>**Market leadership**</u>",
+            "value": "<u>Market leadership</u>",
+            "bbox": [
+              {
+                "h": 38.879999999999995,
+                "w": 330.23999999999995,
+                "x": 153.6,
+                "y": 287.28000000000003,
+                "confidence": 0.94,
+                "end_index": 32,
+                "label": "paragraph_title",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "heading"
+          },
+          {
+            "md": "Global leading delivery player operating in >30 countries",
+            "value": "Global leading delivery player operating in >30 countries",
+            "bbox": [
+              {
+                "h": 65.88,
+                "w": 391.67999999999995,
+                "x": 122.88,
+                "y": 355.32,
+                "confidence": 0.95,
+                "end_index": 57,
+                "label": "text",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "text"
+          },
+          {
+            "caption": "",
+            "md": "",
+            "url": "",
+            "bbox": [
+              {
+                "h": 195.48,
+                "w": 336.0,
+                "x": 142.07999999999998,
+                "y": 476.28000000000003,
+                "confidence": 0.74,
+                "end_index": 0,
+                "label": "image",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "image"
+          },
+          {
+            "md": "**8**",
+            "value": "8",
+            "bbox": null,
+            "type": "text"
+          },
+          {
+            "md": "Category leading positions in top 10 countries",
+            "value": "Category leading positions in top 10 countries",
+            "bbox": [
+              {
+                "h": 57.239999999999995,
+                "w": 336.0,
+                "x": 142.07999999999998,
+                "y": 614.52,
+                "confidence": 0.54,
+                "end_index": 46,
+                "label": "text",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "text"
+          },
+          {
+            "caption": "",
+            "md": "",
+            "url": "",
+            "bbox": [
+              {
+                "h": 137.16,
+                "w": 485.76,
+                "x": 76.8,
+                "y": 718.2,
+                "confidence": 0.74,
+                "end_index": 0,
+                "label": "image",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "image"
+          },
+          {
+            "md": "icon: flags of countries where Uber operates",
+            "value": "icon: flags of countries where Uber operates",
+            "bbox": [],
+            "type": "text"
+          },
+          {
+            "level": 3,
+            "md": "### <u>**Growth**</u>",
+            "value": "<u>Growth</u>",
+            "bbox": [
+              {
+                "h": 48.0,
+                "w": 137.0000000000001,
+                "x": 889.177,
+                "y": 279.671,
+                "confidence": 0.528,
+                "end_index": 20,
+                "label": "paragraph_title",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "heading"
+          },
+          {
+            "md": "**$82B** Gross Bookings ARR<sup>1</sup>\n(+**18%** **YoY** in Q1’25)<sup>2</sup>",
+            "value": "$82B Gross Bookings ARR<sup>1</sup>\n(+18% YoY in Q1’25)<sup>2</sup>",
+            "bbox": [
+              {
+                "h": 72.0,
+                "w": 349.11,
+                "x": 783.09,
+                "y": 349.21,
+                "confidence": 1.0,
+                "end_index": 71,
+                "label": "text",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "text"
+          },
+          {
+            "caption": "",
+            "md": "",
+            "url": "",
+            "bbox": [
+              {
+                "h": 379.08,
+                "w": 516.48,
+                "x": 698.88,
+                "y": 483.84000000000003,
+                "confidence": 0.96,
+                "end_index": 0,
+                "label": "chart",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "image"
+          },
+          {
+            "csv": "\"Period\",\"Gross Bookings ARR (USD billions)\"\n\"2022\",\"56\"\n\"2023\",\n\"2024\",\n\"Q1'25 ARR¹\",\"82\"",
+            "html": "<table><thead><tr><th>Period</th><th>Gross Bookings ARR (USD billions)</th></tr></thead><tbody><tr><th>2022</th><td>56</td></tr><tr><th>2023</th><td></td></tr><tr><th>2024</th><td></td></tr><tr><th>Q1'25 ARR¹</th><td>82</td></tr></tbody></table>",
+            "md": "| Period     | Gross Bookings ARR (USD billions) |\n| ---------- | --------------------------------- |\n| 2022       | 56                                |\n| 2023       |                                   |\n| 2024       |                                   |\n| Q1'25 ARR¹ | 82                                |",
+            "rows": [
+              [
+                "Period",
+                "Gross Bookings ARR (USD billions)"
+              ],
+              [
+                "2022",
+                "56"
+              ],
+              [
+                "2023",
+                ""
+              ],
+              [
+                "2024",
+                ""
+              ],
+              [
+                "Q1'25 ARR¹",
+                "82"
+              ]
+            ],
+            "bbox": [
+              {
+                "h": 21.0,
+                "w": 640.028,
+                "x": 1158.529,
+                "y": 843.555,
+                "confidence": null,
+                "end_index": 305,
+                "label": "table",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "merged_from_pages": null,
+            "merged_into_page": null,
+            "parse_concerns": [
+              {
+                "details": "layout detected [paragraph_title, chart, text, footer, image] but no table/form",
+                "type": "layout_lvm_disagreement"
+              },
+              {
+                "details": "2 tables on page",
+                "type": "multi_table_page"
+              }
+            ],
+            "type": "table"
+          },
+          {
+            "level": 3,
+            "md": "### <u>**Profitability**</u>",
+            "value": "<u>Profitability</u>",
+            "bbox": [
+              {
+                "h": 48.0,
+                "w": 211.0,
+                "x": 1489.99,
+                "y": 279.671,
+                "confidence": 0.528,
+                "end_index": 27,
+                "label": "paragraph_title",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "heading"
+          },
+          {
+            "md": "**$3.1B** Adjusted EBITDA ARR<sup>1</sup>\n(+**45%** **YoY** in Q1’25)",
+            "value": "$3.1B Adjusted EBITDA ARR<sup>1</sup>\n(+45% YoY in Q1’25)",
+            "bbox": [
+              {
+                "h": 72.0,
+                "w": 370.56,
+                "x": 1409.28,
+                "y": 349.21,
+                "confidence": 1.0,
+                "end_index": 68,
+                "label": "text",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "text"
+          },
+          {
+            "level": 4,
+            "md": "#### (+45% YoY in Q1’25)",
+            "value": "(+45% YoY in Q1’25)",
+            "bbox": null,
+            "type": "heading"
+          },
+          {
+            "csv": "\"Period\",\"Adj. EBITDA ($)\",\"Adj. EBITDA Margin (%)\"\n\"2022\",\"0.6\",\"1.0\"\n\"2023\",,\n\"2024\",,\n\"Q1'25 ARR¹\",\"3.1\",\"3.7\"",
+            "html": "<table><thead><tr><th>Period</th><th>Adj. EBITDA ($)</th><th>Adj. EBITDA Margin (%)</th></tr></thead><tbody><tr><th>2022</th><td>0.6</td><td>1.0</td></tr><tr><th>2023</th><td></td><td></td></tr><tr><th>2024</th><td></td><td></td></tr><tr><th>Q1'25 ARR¹</th><td>3.1</td><td>3.7</td></tr></tbody></table>",
+            "md": "| Period     | Adj. EBITDA ($) | Adj. EBITDA Margin (%) |\n| ---------- | --------------- | ---------------------- |\n| 2022       | 0.6             | 1.0                    |\n| 2023       |                 |                        |\n| 2024       |                 |                        |\n| Q1'25 ARR¹ | 3.1             | 3.7                    |",
+            "rows": [
+              [
+                "Period",
+                "Adj. EBITDA ($)",
+                "Adj. EBITDA Margin (%)"
+              ],
+              [
+                "2022",
+                "0.6",
+                "1.0"
+              ],
+              [
+                "2023",
+                "",
+                ""
+              ],
+              [
+                "2024",
+                "",
+                ""
+              ],
+              [
+                "Q1'25 ARR¹",
+                "3.1",
+                "3.7"
+              ]
+            ],
+            "bbox": [
+              {
+                "h": 479.52,
+                "w": 516.48,
+                "x": 1336.32,
+                "y": 440.64,
+                "confidence": 0.5,
+                "end_index": 346,
+                "label": "chart",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "merged_from_pages": null,
+            "merged_into_page": null,
+            "parse_concerns": [
+              {
+                "details": "layout detected [paragraph_title, chart, text, footer, image] but no table/form",
+                "type": "layout_lvm_disagreement"
+              },
+              {
+                "details": "2 tables on page",
+                "type": "multi_table_page"
+              }
+            ],
+            "type": "table"
+          },
+          {
+            "items": [
+              {
+                "md": "Note 1: Annual run rate.\nNote 2: Growth rate shown on a constant currency basis.\nNote 3: Adjusted EBITDA as a % of Gross Bookings. 5\nUber Q1 2025 Earnings",
+                "value": "Note 1: Annual run rate.\nNote 2: Growth rate shown on a constant currency basis.\nNote 3: Adjusted EBITDA as a % of Gross Bookings. 5\nUber Q1 2025 Earnings",
+                "bbox": [
+                  {
+                    "h": 49.0,
+                    "w": 1776.15,
+                    "x": 72.0,
+                    "y": 1003.34,
+                    "confidence": 1.0,
+                    "end_index": 153,
+                    "label": "text",
+                    "r": null,
+                    "start_index": 0
+                  }
+                ],
+                "type": "text"
+              }
+            ],
+            "md": "Note 1: Annual run rate.\nNote 2: Growth rate shown on a constant currency basis.\nNote 3: Adjusted EBITDA as a % of Gross Bookings. 5\nUber Q1 2025 Earnings",
+            "bbox": [
+              {
+                "h": 49.0,
+                "w": 1776.15,
+                "x": 72.0,
+                "y": 1003.34,
+                "confidence": null,
+                "end_index": null,
+                "label": null,
+                "r": null,
+                "start_index": null
+              }
+            ],
+            "type": "footer"
+          }
+        ],
+        "page_height": 1080.0,
+        "page_number": 2,
+        "page_width": 1920.0,
+        "success": true,
+        "revisions": null,
+        "parse_concerns": [
+          {
+            "type": "page_rows_not_in_output",
+            "details": "4 of 5 lines with numbers on the page are not in the output, first: '8 90000 $82B 4000 0.040.03 $3.1B'"
+          }
+        ]
+      },
+      {
+        "items": [
+          {
+            "level": 2,
+            "md": "## Pursuing massive opportunities in local commerce through new products and tech",
+            "value": "Pursuing massive opportunities in local commerce through new products and tech",
+            "bbox": [
+              {
+                "h": 144.72,
+                "w": 1626.24,
+                "x": 69.11999999999999,
+                "y": 60.480000000000004,
+                "confidence": 0.97,
+                "end_index": 81,
+                "label": "paragraph_title",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "heading"
+          },
+          {
+            "caption": "",
+            "md": "",
+            "url": "",
+            "bbox": [
+              {
+                "h": 339.12,
+                "w": 1251.8400000000001,
+                "x": 65.28,
+                "y": 246.24,
+                "confidence": 0.82,
+                "end_index": 0,
+                "label": "chart",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "image"
+          },
+          {
+            "level": 3,
+            "md": "### **Consumers**",
+            "value": "Consumers",
+            "bbox": [],
+            "type": "heading"
+          },
+          {
+            "md": "image: Infographic showing consumer and merchant categories",
+            "value": "image: Infographic showing consumer and merchant categories",
+            "bbox": [],
+            "type": "text"
+          },
+          {
+            "level": 4,
+            "md": "#### **Consumers**",
+            "value": "Consumers",
+            "bbox": [],
+            "type": "heading"
+          },
+          {
+            "items": [
+              {
+                "md": "**Restaurants**",
+                "value": "Restaurants",
+                "bbox": [
+                  {
+                    "h": 42.0,
+                    "w": 178.0,
+                    "x": 442.505,
+                    "y": 395.526,
+                    "confidence": null,
+                    "end_index": 15,
+                    "label": "text",
+                    "r": null,
+                    "start_index": 0
+                  }
+                ],
+                "type": "text"
+              },
+              {
+                "md": "Grocery",
+                "value": "Grocery",
+                "bbox": [],
+                "type": "text"
+              },
+              {
+                "md": "Convenience",
+                "value": "Convenience",
+                "bbox": [
+                  {
+                    "h": 24.0,
+                    "w": 117.00000000000011,
+                    "x": 936.911,
+                    "y": 321.049,
+                    "confidence": null,
+                    "end_index": 11,
+                    "label": "text",
+                    "r": null,
+                    "start_index": 0
+                  }
+                ],
+                "type": "text"
+              },
+              {
+                "md": "Alcohol",
+                "value": "Alcohol",
+                "bbox": [
+                  {
+                    "h": 31.0,
+                    "w": 88.0,
+                    "x": 1134.894,
+                    "y": 317.836,
+                    "confidence": null,
+                    "end_index": 7,
+                    "label": "text",
+                    "r": null,
+                    "start_index": 0
+                  }
+                ],
+                "type": "text"
+              },
+              {
+                "md": "Pet",
+                "value": "Pet",
+                "bbox": [
+                  {
+                    "h": 30.999999999999943,
+                    "w": 37.0,
+                    "x": 793.901,
+                    "y": 485.348,
+                    "confidence": null,
+                    "end_index": 3,
+                    "label": "text",
+                    "r": null,
+                    "start_index": 0
+                  }
+                ],
+                "type": "text"
+              },
+              {
+                "md": "Home Improvement",
+                "value": "Home Improvement",
+                "bbox": [
+                  {
+                    "h": 45.599999999999966,
+                    "w": 119.0,
+                    "x": 935.971,
+                    "y": 478.084,
+                    "confidence": null,
+                    "end_index": 16,
+                    "label": "text",
+                    "r": null,
+                    "start_index": 0
+                  }
+                ],
+                "type": "text"
+              },
+              {
+                "md": "Electronics",
+                "value": "Electronics",
+                "bbox": [
+                  {
+                    "h": 24.000000000000057,
+                    "w": 96.0,
+                    "x": 1130.757,
+                    "y": 488.795,
+                    "confidence": null,
+                    "end_index": 11,
+                    "label": "text",
+                    "r": null,
+                    "start_index": 0
+                  }
+                ],
+                "type": "text"
+              }
+            ],
+            "md": "* **Restaurants**\n* Grocery\n* Convenience\n* Alcohol\n* Pet\n* Home Improvement\n* Electronics",
+            "ordered": false,
+            "bbox": [
+              {
+                "h": 42.0,
+                "w": 178.0,
+                "x": 442.5,
+                "y": 395.53,
+                "confidence": 0.528,
+                "end_index": null,
+                "label": "list",
+                "r": null,
+                "start_index": null
+              },
+              {
+                "h": 198.42,
+                "w": 94.0,
+                "x": 765.51,
+                "y": 317.93,
+                "confidence": 0.528,
+                "end_index": null,
+                "label": "list",
+                "r": null,
+                "start_index": null
+              },
+              {
+                "h": 202.63,
+                "w": 119.0,
+                "x": 935.97,
+                "y": 321.05,
+                "confidence": 0.528,
+                "end_index": null,
+                "label": "list",
+                "r": null,
+                "start_index": null
+              },
+              {
+                "h": 194.96,
+                "w": 96.0,
+                "x": 1130.76,
+                "y": 317.84,
+                "confidence": 0.528,
+                "end_index": null,
+                "label": "list",
+                "r": null,
+                "start_index": null
+              }
+            ],
+            "type": "list"
+          },
+          {
+            "level": 4,
+            "md": "#### **Merchants**",
+            "value": "Merchants",
+            "bbox": [
+              {
+                "h": 60.0,
+                "w": 243.0,
+                "x": 85.43,
+                "y": 807.97,
+                "confidence": 0.581,
+                "end_index": 17,
+                "label": "paragraph_title",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "heading"
+          },
+          {
+            "items": [
+              {
+                "md": "**Uber Eats Marketplace**",
+                "value": "Uber Eats Marketplace",
+                "bbox": [
+                  {
+                    "h": 83.0,
+                    "w": 191.0,
+                    "x": 435.803,
+                    "y": 795.949,
+                    "confidence": null,
+                    "end_index": 25,
+                    "label": "text",
+                    "r": null,
+                    "start_index": 0
+                  }
+                ],
+                "type": "text"
+              },
+              {
+                "md": "Direct",
+                "value": "Direct",
+                "bbox": [
+                  {
+                    "h": 31.0,
+                    "w": 69.0,
+                    "x": 773.597,
+                    "y": 738.462,
+                    "confidence": null,
+                    "end_index": 6,
+                    "label": "text",
+                    "r": null,
+                    "start_index": 0
+                  }
+                ],
+                "type": "text"
+              },
+              {
+                "md": "Pickup",
+                "value": "Pickup",
+                "bbox": [
+                  {
+                    "h": 31.0,
+                    "w": 76.00000000000011,
+                    "x": 953.128,
+                    "y": 737.697,
+                    "confidence": null,
+                    "end_index": 6,
+                    "label": "text",
+                    "r": null,
+                    "start_index": 0
+                  }
+                ],
+                "type": "text"
+              },
+              {
+                "md": "Dine-In",
+                "value": "Dine-In",
+                "bbox": [
+                  {
+                    "h": 31.0,
+                    "w": 83.0,
+                    "x": 1132.738,
+                    "y": 737.806,
+                    "confidence": null,
+                    "end_index": 7,
+                    "label": "text",
+                    "r": null,
+                    "start_index": 0
+                  }
+                ],
+                "type": "text"
+              },
+              {
+                "md": "Advertising",
+                "value": "Advertising",
+                "bbox": [
+                  {
+                    "h": 26.0,
+                    "w": 111.0,
+                    "x": 752.676,
+                    "y": 908.043,
+                    "confidence": null,
+                    "end_index": 11,
+                    "label": "text",
+                    "r": null,
+                    "start_index": 0
+                  }
+                ],
+                "type": "text"
+              },
+              {
+                "md": "Offers",
+                "value": "Offers",
+                "bbox": [
+                  {
+                    "h": 31.0,
+                    "w": 72.99999999999989,
+                    "x": 954.87,
+                    "y": 906.122,
+                    "confidence": null,
+                    "end_index": 6,
+                    "label": "text",
+                    "r": null,
+                    "start_index": 0
+                  }
+                ],
+                "type": "text"
+              },
+              {
+                "md": "Data & Analytics",
+                "value": "Data & Analytics",
+                "bbox": [],
+                "type": "text"
+              }
+            ],
+            "md": "* **Uber Eats Marketplace**\n* Direct\n* Pickup\n* Dine-In\n* Advertising\n* Offers\n* Data & Analytics",
+            "ordered": false,
+            "bbox": [
+              {
+                "h": 83.0,
+                "w": 191.0,
+                "x": 435.8,
+                "y": 795.95,
+                "confidence": 0.528,
+                "end_index": null,
+                "label": "list",
+                "r": null,
+                "start_index": null
+              },
+              {
+                "h": 195.58,
+                "w": 111.0,
+                "x": 752.68,
+                "y": 738.46,
+                "confidence": 0.528,
+                "end_index": null,
+                "label": "list",
+                "r": null,
+                "start_index": null
+              },
+              {
+                "h": 199.42,
+                "w": 76.0,
+                "x": 953.13,
+                "y": 737.7,
+                "confidence": 0.528,
+                "end_index": null,
+                "label": "list",
+                "r": null,
+                "start_index": null
+              },
+              {
+                "h": 213.03,
+                "w": 104.0,
+                "x": 1122.36,
+                "y": 737.81,
+                "confidence": 0.528,
+                "end_index": null,
+                "label": "list",
+                "r": null,
+                "start_index": null
+              }
+            ],
+            "type": "list"
+          },
+          {
+            "level": 3,
+            "md": "### **Q1 highlights**",
+            "value": "Q1 highlights",
+            "bbox": [
+              {
+                "h": 54.0,
+                "w": 324.6500000000001,
+                "x": 1424.024,
+                "y": 294.84000000000003,
+                "confidence": 0.93,
+                "end_index": 21,
+                "label": "paragraph_title",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "heading"
+          },
+          {
+            "md": "17% YoY merchant growth",
+            "value": "17% YoY merchant growth",
+            "bbox": [
+              {
+                "h": 83.16,
+                "w": 299.52,
+                "x": 1422.72,
+                "y": 426.6,
+                "confidence": 0.9,
+                "end_index": 23,
+                "label": "text",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "text"
+          },
+          {
+            "md": "18% of Delivery MAPCs ordering from Grocery & Retail",
+            "value": "18% of Delivery MAPCs ordering from Grocery & Retail",
+            "bbox": [
+              {
+                "h": 127.44,
+                "w": 351.36,
+                "x": 1422.72,
+                "y": 594.0,
+                "confidence": 0.91,
+                "end_index": 52,
+                "label": "text",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "text"
+          },
+          {
+            "md": "\\~$10 billion run-rate Grocery & Retail Gross Bookings",
+            "value": "~$10 billion run-rate Grocery & Retail Gross Bookings",
+            "bbox": [
+              {
+                "h": 127.44,
+                "w": 360.96,
+                "x": 1422.72,
+                "y": 817.5600000000001,
+                "confidence": 0.85,
+                "end_index": 54,
+                "label": "text",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "text"
+          },
+          {
+            "caption": "",
+            "md": "",
+            "url": "",
+            "bbox": [
+              {
+                "h": 335.88,
+                "w": 1232.64,
+                "x": 84.47999999999999,
+                "y": 664.2,
+                "confidence": 0.78,
+                "end_index": 0,
+                "label": "chart",
+                "r": null,
+                "start_index": 0
+              }
+            ],
+            "type": "image"
+          },
+          {
+            "items": [
+              {
+                "md": "Uber Q1 2025 Earnings | 6",
+                "value": "Uber Q1 2025 Earnings | 6",
+                "bbox": [
+                  {
+                    "h": 14.04,
+                    "w": 34.559999999999995,
+                    "x": 69.11999999999999,
+                    "y": 1036.8,
+                    "confidence": 0.82,
+                    "end_index": 4,
+                    "label": "footer",
+                    "r": null,
+                    "start_index": 0
+                  },
+                  {
+                    "h": 15.120000000000001,
+                    "w": 103.67999999999999,
+                    "x": 132.48000000000002,
+                    "y": 1035.72,
+                    "confidence": 0.89,
+                    "end_index": 21,
+                    "label": "footer",
+                    "r": null,
+                    "start_index": 5
+                  },
+                  {
+                    "h": 14.04,
+                    "w": 9.6,
+                    "x": 1839.36,
+                    "y": 1035.72,
+                    "confidence": 0.85,
+                    "end_index": 25,
+                    "label": "footer",
+                    "r": null,
+                    "start_index": 24
+                  }
+                ],
+                "type": "text"
+              }
+            ],
+            "md": "Uber Q1 2025 Earnings | 6",
+            "bbox": [
+              {
+                "h": 17.05,
+                "w": 1775.53,
+                "x": 72.0,
+                "y": 1034.65,
+                "confidence": null,
+                "end_index": null,
+                "label": null,
+                "r": null,
+                "start_index": null
+              }
+            ],
+            "type": "footer"
+          }
+        ],
+        "page_height": 1080.0,
+        "page_number": 3,
+        "page_width": 1920.0,
+        "success": true,
+        "revisions": null
+      }
+    ]
+  },
+  "job_metadata": null,
+  "markdown": {
+    "pages": [
+      {
+        "markdown": "photo: Uber Eats delivery bag with flowers and plants on a porch\n\nMay 7, 2025\n\n## Uber Technologies, Inc.\n### Q1 2025 Earnings\n\nSupplemental Data",
+        "page_number": 1,
+        "success": true,
+        "footer": null,
+        "header": null,
+        "line_numbers": null
+      },
+      {
+        "markdown": "## Uber is best positioned to capitalize on the global on-demand local commerce opportunity\n\n### <u>**Market leadership**</u>\n\nGlobal leading delivery player operating in >30 countries\n\n**8**\n\nCategory leading positions in top 10 countries\n\nicon: flags of countries where Uber operates\n\n### <u>**Growth**</u>\n\n**$82B** Gross Bookings ARR<sup>1</sup>\n(+**18%** **YoY** in Q1’25)<sup>2</sup>\n\n| Period     | Gross Bookings ARR (USD billions) |\n| ---------- | --------------------------------- |\n| 2022       | 56                                |\n| 2023       |                                   |\n| 2024       |                                   |\n| Q1'25 ARR¹ | 82                                |\n\n\n### <u>**Profitability**</u>\n\n**$3.1B** Adjusted EBITDA ARR<sup>1</sup>\n(+**45%** **YoY** in Q1’25)\n\n#### (+45% YoY in Q1’25)\n\n| Period     | Adj. EBITDA ($) | Adj. EBITDA Margin (%) |\n| ---------- | --------------- | ---------------------- |\n| 2022       | 0.6             | 1.0                    |\n| 2023       |                 |                        |\n| 2024       |                 |                        |\n| Q1'25 ARR¹ | 3.1             | 3.7                    |",
+        "page_number": 2,
+        "success": true,
+        "footer": "Note 1: Annual run rate.\nNote 2: Growth rate shown on a constant currency basis.\nNote 3: Adjusted EBITDA as a % of Gross Bookings. 5\nUber Q1 2025 Earnings",
+        "header": null,
+        "line_numbers": null
+      },
+      {
+        "markdown": "## Pursuing massive opportunities in local commerce through new products and tech\n\n### **Consumers**\n\nimage: Infographic showing consumer and merchant categories\n\n#### **Consumers**\n\n*   **Restaurants**\n*   Grocery\n*   Convenience\n*   Alcohol\n*   Pet\n*   Home Improvement\n*   Electronics\n\n#### **Merchants**\n\n*   **Uber Eats Marketplace**\n*   Direct\n*   Pickup\n*   Dine-In\n*   Advertising\n*   Offers\n*   Data & Analytics\n\n### **Q1 highlights**\n\n17% YoY merchant growth\n\n18% of Delivery MAPCs ordering from Grocery & Retail\n\n~$10 billion run-rate Grocery & Retail Gross Bookings",
+        "page_number": 3,
+        "success": true,
+        "footer": "Uber Q1 2025 Earnings | 6",
+        "header": null,
+        "line_numbers": null
+      }
+    ]
+  },
+  "markdown_full": null,
+  "metadata": null,
+  "raw_parameters": null,
+  "result_content_metadata": null,
+  "text": {
+    "pages": [
+      {
+        "page_number": 1,
+        "text": "Uber Technologies, Inc.   May 7, 2025\nQ1 2025 Earnings\nSupplemental Data\n                          1"
+      },
+      {
+        "page_number": 2,
+        "text": "    Uber is best positioned to capitalize on the global\n    on-demand local commerce opportunity\n\n    Market leadership                           Growth                               Profitability\n    Global leading delivery player     $82B Gross Bookings ARR1                      $3.1B Adjusted EBITDA ARR1\n    operating in >30 countries           (+18% YoY in Q1’25)2                        (+45% YoY in Q1’25)\n                                                                                                        3.7%\n    8                             90000                   $82B  4000     0.040.03                       $3.1B\n                                  67500         $56B            3000\n    Category leading positions in                                        0.02\n    top 10 countries                   45000                    2000    1.0%\n\n\n22500    1000  $0.6B\n\n    0    2022    2023    2024  Q1'25 ARR1    0  2022    2023    2024  Q1'25 ARR 1\n\n                                                        Adj. EBITDA ($)  Adj. EBITDA Margin3\n\n\n                         Note 1: Annual run rate.\n                         Note 2: Growth rate shown on a constant currency basis.\n    Q1 2025 Earnings     Note 3: Adjusted EBITDA as a % of Gross Bookings.       5"
+      },
+      {
+        "page_number": 3,
+        "text": "Pursuing massive opportunities in local commerce\nthrough new products and tech\n\n           Grocery  Convenience  Alcohol                       Q1 highlights\nConsumers  Restaurants                                         17% YoY merchant\n                          Pet    Home     Electronics          growth\n                                 Improvement\n\n                                                               18% of Delivery\n                                                               MAPCs ordering from\n                                                               Grocery & Retail\n                          Direct    Pickup    Dine-In\nMerchants  Uber Eats                                           ~$10 billion run-rate\n           Marketplace                        Data &           Grocery & Retail Gross\n                          Advertising    Offers  Analytics     Bookings\n\nQ1 2025 Earnings                                                                      6"
+      }
+    ]
+  },
+  "text_full": null,
+  "debug": null
+}
