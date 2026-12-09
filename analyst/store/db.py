@@ -249,3 +249,542 @@ def fetch_all_chunks_for_bm25(
             """
         )
         return list(cur.fetchall())
+
+
+def fetch_companies_and_documents(
+    conn: psycopg.Connection[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Fetch all company and document rows for query planning and document resolution."""
+    with conn.cursor() as cur:
+        cur.execute("SELECT slug, name, ticker FROM public.company ORDER BY slug")
+        companies = list(cur.fetchall())
+        cur.execute(
+            """
+            SELECT
+                id::text AS id,
+                company_slug,
+                doc_name,
+                doc_type,
+                fiscal_year,
+                fiscal_quarter,
+                page_count
+            FROM public.document
+            ORDER BY doc_name
+            """
+        )
+        documents = list(cur.fetchall())
+    return companies, documents
+
+
+def dense_search_chunks(
+    conn: psycopg.Connection[dict[str, Any]],
+    query_embedding: Sequence[float],
+    *,
+    top_k: int = 50,
+    allowed_document_ids: Sequence[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Run pgvector cosine-distance search with optional document ID filtering."""
+    if top_k < 1:
+        return []
+    if allowed_document_ids is not None and len(allowed_document_ids) == 0:
+        return []
+
+    vector_param = Vector(list(query_embedding))
+    with conn.cursor() as cur:
+        cur.execute("SET LOCAL hnsw.iterative_scan = relaxed_order")
+        if allowed_document_ids is not None:
+            cur.execute(
+                """
+                SELECT
+                    c.id::text AS chunk_id,
+                    c.document_id::text AS document_id,
+                    d.doc_name,
+                    p.page_number,
+                    (c.embedding <=> %s::extensions.vector) AS distance
+                FROM public.chunk c
+                JOIN public.page p ON p.id = c.page_id
+                JOIN public.document d ON d.id = c.document_id
+                WHERE c.embedding IS NOT NULL
+                  AND c.document_id = ANY(%s::uuid[])
+                ORDER BY c.embedding <=> %s::extensions.vector ASC
+                LIMIT %s
+                """,
+                (vector_param, list(allowed_document_ids), vector_param, top_k),
+            )
+        else:
+            cur.execute(
+                """
+                SELECT
+                    c.id::text AS chunk_id,
+                    c.document_id::text AS document_id,
+                    d.doc_name,
+                    p.page_number,
+                    (c.embedding <=> %s::extensions.vector) AS distance
+                FROM public.chunk c
+                JOIN public.page p ON p.id = c.page_id
+                JOIN public.document d ON d.id = c.document_id
+                WHERE c.embedding IS NOT NULL
+                ORDER BY c.embedding <=> %s::extensions.vector ASC
+                LIMIT %s
+                """,
+                (vector_param, vector_param, top_k),
+            )
+        rows = list(cur.fetchall())
+
+    hits: list[dict[str, Any]] = []
+    for idx, row in enumerate(rows, start=1):
+        distance = float(row["distance"])
+        hits.append(
+            {
+                "chunk_id": str(row["chunk_id"]),
+                "document_id": str(row["document_id"]),
+                "doc_name": str(row["doc_name"]),
+                "page_number": int(row["page_number"]),
+                "distance": distance,
+                "score": 1.0 - distance,
+                "rank": idx,
+            }
+        )
+    return hits
+
+
+def fetch_chunks_by_ids(
+    conn: psycopg.Connection[dict[str, Any]],
+    chunk_ids: Sequence[str],
+) -> dict[str, dict[str, Any]]:
+    """Hydrate chunk payloads with page numbers and document metadata keyed by chunk_id."""
+    if not chunk_ids:
+        return {}
+    unique_ids = list(dict.fromkeys(str(cid) for cid in chunk_ids))
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT
+                c.id::text AS chunk_id,
+                c.document_id::text AS document_id,
+                d.doc_name,
+                d.company_slug,
+                d.doc_type,
+                d.fiscal_year,
+                d.fiscal_quarter,
+                p.page_number,
+                c.chunk_type,
+                c.section_path,
+                c.contextual_header,
+                c.content,
+                c.bboxes,
+                c.token_count
+            FROM public.chunk c
+            JOIN public.page p ON p.id = c.page_id
+            JOIN public.document d ON d.id = c.document_id
+            WHERE c.id = ANY(%s::uuid[])
+            """,
+            (unique_ids,),
+        )
+        rows = cur.fetchall()
+    return {str(row["chunk_id"]): dict(row) for row in rows}
+
+
+def insert_eval_run(
+    conn: psycopg.Connection[dict[str, Any]],
+    *,
+    config_name: str,
+    config: dict[str, Any],
+    git_sha: str | None,
+    summary_metrics: dict[str, Any],
+) -> UUID:
+    """Insert an `eval_run` record and return its UUID."""
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            INSERT INTO public.eval_run (config_name, config, git_sha, summary_metrics)
+            VALUES (%s, %s, %s, %s)
+            RETURNING id
+            """,
+            (config_name, Jsonb(config), git_sha, Jsonb(summary_metrics)),
+        )
+        row = cur.fetchone()
+    return row["id"]
+
+
+def insert_eval_results(
+    conn: psycopg.Connection[dict[str, Any]],
+    run_id: UUID,
+    results: Sequence[dict[str, Any]],
+) -> int:
+    """Insert per-question `eval_result` rows for `run_id` and return inserted count."""
+    if not results:
+        return 0
+    with conn.cursor() as cur:
+        for res in results:
+            cur.execute(
+                """
+                INSERT INTO public.eval_result (
+                    run_id,
+                    financebench_id,
+                    predicted_answer,
+                    correct,
+                    page_recall_at_5,
+                    citation_precision,
+                    latency_ms,
+                    cost_usd
+                )
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (run_id, financebench_id) DO UPDATE
+                SET predicted_answer = EXCLUDED.predicted_answer,
+                    correct = EXCLUDED.correct,
+                    page_recall_at_5 = EXCLUDED.page_recall_at_5,
+                    citation_precision = EXCLUDED.citation_precision,
+                    latency_ms = EXCLUDED.latency_ms,
+                    cost_usd = EXCLUDED.cost_usd
+                """,
+                (
+                    run_id,
+                    res["financebench_id"],
+                    res.get("predicted_answer"),
+                    res.get("correct"),
+                    res.get("page_recall_at_5"),
+                    res.get("citation_precision"),
+                    res.get("latency_ms"),
+                    res.get("cost_usd"),
+                ),
+            )
+    return len(results)
+
+
+def _parse_uuid(raw_id: str) -> UUID | None:
+    try:
+        return UUID(str(raw_id))
+    except (ValueError, TypeError):
+        return None
+
+
+def list_documents(
+    conn: psycopg.Connection[dict[str, Any]],
+    *,
+    company: str | None = None,
+    fiscal_year: int | None = None,
+    doc_type: str | None = None,
+) -> list[dict[str, Any]]:
+    """List ingested documents with optional company, fiscal_year, and doc_type filters."""
+    clauses: list[str] = []
+    params: list[Any] = []
+
+    if company:
+        clauses.append("(LOWER(c.slug) = LOWER(%s) OR LOWER(c.name) = LOWER(%s))")
+        params.extend([company.strip(), company.strip()])
+    if fiscal_year is not None:
+        clauses.append("d.fiscal_year = %s")
+        params.append(fiscal_year)
+    if doc_type:
+        clauses.append("UPPER(d.doc_type) = UPPER(%s)")
+        params.append(doc_type.strip())
+
+    where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    with conn.cursor() as cur:
+        cur.execute(
+            f"""
+            SELECT
+                d.id::text AS id,
+                d.company_slug,
+                c.name AS company_name,
+                d.doc_name,
+                d.doc_type,
+                d.fiscal_year,
+                d.fiscal_quarter,
+                d.source,
+                d.page_count,
+                d.parse_tier,
+                d.parsed_at
+            FROM public.document d
+            JOIN public.company c ON c.slug = d.company_slug
+            {where_sql}
+            ORDER BY c.name ASC, d.fiscal_year DESC NULLS LAST, d.doc_name ASC
+            """,
+            params,
+        )
+        return [dict(row) for row in cur.fetchall()]
+
+
+def get_document_by_id(
+    conn: psycopg.Connection[dict[str, Any]],
+    document_id: str,
+) -> dict[str, Any] | None:
+    """Return a single document joined with company name, or None if missing/invalid UUID."""
+    parsed_id = _parse_uuid(document_id)
+    if parsed_id is None:
+        return None
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT
+                d.id::text AS id,
+                d.company_slug,
+                c.name AS company_name,
+                d.doc_name,
+                d.doc_type,
+                d.fiscal_year,
+                d.fiscal_quarter,
+                d.source,
+                d.page_count,
+                d.pdf_path,
+                d.parse_tier,
+                d.parsed_at
+            FROM public.document d
+            JOIN public.company c ON c.slug = d.company_slug
+            WHERE d.id = %s
+            """,
+            (parsed_id,),
+        )
+        row = cur.fetchone()
+    return dict(row) if row is not None else None
+
+
+def get_chunk_by_id(
+    conn: psycopg.Connection[dict[str, Any]],
+    chunk_id: str,
+) -> dict[str, Any] | None:
+    """Return one hydrated chunk with page number and document metadata, or None."""
+    parsed_id = _parse_uuid(chunk_id)
+    if parsed_id is None:
+        return None
+    rows = fetch_chunks_by_ids(conn, [str(parsed_id)])
+    return rows.get(str(parsed_id))
+
+
+def insert_query_log_and_citations(
+    conn: psycopg.Connection[dict[str, Any]],
+    *,
+    question: str,
+    plan: dict[str, Any] | None,
+    answer: str,
+    grounding: dict[str, Any],
+    latency_ms: float,
+    cost_usd: float,
+    citations: Sequence[dict[str, Any]],
+) -> UUID:
+    """Persist a query execution and its cited chunk ranks, returning `query_id`."""
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            INSERT INTO public.query_log (
+                question,
+                plan,
+                answer,
+                grounding,
+                latency_ms,
+                cost_usd
+            )
+            VALUES (%s, %s, %s, %s, %s, %s)
+            RETURNING id
+            """,
+            (
+                question,
+                Jsonb(plan) if plan is not None else None,
+                answer,
+                Jsonb(grounding),
+                latency_ms,
+                cost_usd,
+            ),
+        )
+        row = cur.fetchone()
+        query_id: UUID = row["id"]
+
+        for rank, cit in enumerate(citations, start=1):
+            chunk_uuid = _parse_uuid(str(cit.get("chunk_id") or ""))
+            if chunk_uuid is None:
+                continue
+            cur.execute(
+                """
+                INSERT INTO public.citation (query_id, chunk_id, rank)
+                VALUES (%s, %s, %s)
+                ON CONFLICT (query_id, chunk_id, rank) DO NOTHING
+                """,
+                (query_id, chunk_uuid, rank),
+            )
+    conn.commit()
+    return query_id
+
+
+def get_query_by_id(
+    conn: psycopg.Connection[dict[str, Any]],
+    query_id: str,
+) -> dict[str, Any] | None:
+    """Fetch a saved query and its ordered hydrated citations, or None if missing/invalid UUID."""
+    parsed_id = _parse_uuid(query_id)
+    if parsed_id is None:
+        return None
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT
+                id::text AS id,
+                question,
+                plan,
+                answer,
+                grounding,
+                latency_ms,
+                cost_usd::float8 AS cost_usd,
+                created_at
+            FROM public.query_log
+            WHERE id = %s
+            """,
+            (parsed_id,),
+        )
+        qrow = cur.fetchone()
+        if qrow is None:
+            return None
+
+        cur.execute(
+            """
+            SELECT
+                cit.rank,
+                c.id::text AS chunk_id,
+                c.document_id::text AS document_id,
+                d.doc_name,
+                p.page_number,
+                c.bboxes,
+                c.section_path,
+                left(c.content, 300) AS snippet
+            FROM public.citation cit
+            JOIN public.chunk c ON c.id = cit.chunk_id
+            JOIN public.page p ON p.id = c.page_id
+            JOIN public.document d ON d.id = c.document_id
+            WHERE cit.query_id = %s
+            ORDER BY cit.rank ASC
+            """,
+            (parsed_id,),
+        )
+        cit_rows = cur.fetchall()
+
+    result = dict(qrow)
+    result["citations"] = [
+        {
+            "id": f"c{int(c['rank'])}",
+            "chunk_id": str(c["chunk_id"]),
+            "document_id": str(c["document_id"]),
+            "doc_name": str(c["doc_name"]),
+            "page_number": int(c["page_number"]),
+            "bboxes": list(c.get("bboxes") or []),
+            "section_path": str(c.get("section_path") or ""),
+            "snippet": str(c.get("snippet") or ""),
+        }
+        for c in cit_rows
+    ]
+    return result
+
+
+def list_eval_runs(
+    conn: psycopg.Connection[dict[str, Any]],
+    *,
+    limit: int = 50,
+) -> list[dict[str, Any]]:
+    """List persisted evaluation runs with result counts, newest first."""
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT
+                r.id::text AS id,
+                r.config_name,
+                r.config,
+                r.git_sha,
+                r.summary_metrics,
+                r.created_at,
+                count(res.id)::int AS result_count
+            FROM public.eval_run r
+            LEFT JOIN public.eval_result res ON res.run_id = r.id
+            GROUP BY r.id, r.config_name, r.config, r.git_sha, r.summary_metrics, r.created_at
+            ORDER BY r.created_at DESC
+            LIMIT %s
+            """,
+            (limit,),
+        )
+        return [dict(row) for row in cur.fetchall()]
+
+
+def get_eval_run_by_id(
+    conn: psycopg.Connection[dict[str, Any]],
+    run_id: str,
+) -> dict[str, Any] | None:
+    """Return an evaluation run and all its per-question results, or None."""
+    parsed_id = _parse_uuid(run_id)
+    if parsed_id is None:
+        return None
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT
+                id::text AS id,
+                config_name,
+                config,
+                git_sha,
+                summary_metrics,
+                created_at
+            FROM public.eval_run
+            WHERE id = %s
+            """,
+            (parsed_id,),
+        )
+        run_row = cur.fetchone()
+        if run_row is None:
+            return None
+
+        cur.execute(
+            """
+            SELECT
+                id::text AS id,
+                financebench_id,
+                predicted_answer,
+                correct,
+                page_recall_at_5,
+                citation_precision,
+                latency_ms,
+                cost_usd::float8 AS cost_usd,
+                created_at
+            FROM public.eval_result
+            WHERE run_id = %s
+            ORDER BY financebench_id ASC
+            """,
+            (parsed_id,),
+        )
+        results = [dict(row) for row in cur.fetchall()]
+
+    out = dict(run_row)
+    out["results"] = results
+    return out
+
+
+def delete_document_by_id(
+    conn: psycopg.Connection[dict[str, Any]],
+    document_id: str,
+) -> dict[str, Any] | None:
+    """Delete a document (cascading pages/chunks/citations) and orphan company, returning metadata."""
+    parsed_id = _parse_uuid(document_id)
+    if parsed_id is None:
+        return None
+
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            DELETE FROM public.document
+            WHERE id = %s
+            RETURNING id::text AS id, company_slug, doc_name, pdf_path, parse_raw_path
+            """,
+            (parsed_id,),
+        )
+        deleted = cur.fetchone()
+        if deleted is None:
+            return None
+
+        cur.execute(
+            """
+            DELETE FROM public.company c
+            WHERE c.slug = %s
+              AND NOT EXISTS (
+                  SELECT 1 FROM public.document d WHERE d.company_slug = c.slug
+              )
+            """,
+            (deleted["company_slug"],),
+        )
+    conn.commit()
+    return dict(deleted)

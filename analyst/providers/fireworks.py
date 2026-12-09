@@ -1,5 +1,6 @@
 """Fireworks AI client for chat JSON-schema output, embeddings, and reranking."""
 
+import re
 from collections.abc import Sequence
 from typing import Any, TypeVar
 
@@ -12,11 +13,39 @@ from openai import (
     RateLimitError,
 )
 from pydantic import BaseModel
-from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
+from tenacity import (
+    retry,
+    retry_if_exception,
+    retry_if_exception_type,
+    stop_after_attempt,
+    wait_exponential,
+)
 
 from analyst.config import Settings, get_settings
 
 T = TypeVar("T", bound=BaseModel)
+
+_CODE_FENCE_RE = re.compile(r"^\s*```(?:json)?\s*|\s*```\s*$", re.IGNORECASE)
+
+_TRANSIENT_OPENAI_ERRORS = (
+    APITimeoutError,
+    APIConnectionError,
+    RateLimitError,
+    InternalServerError,
+)
+
+
+def _is_retryable_http_error(exc: BaseException) -> bool:
+    if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
+        return True
+    if isinstance(exc, httpx.HTTPStatusError):
+        status = exc.response.status_code
+        return status == 429 or status >= 500
+    return False
+
+
+def _strip_code_fences(raw_text: str) -> str:
+    return _CODE_FENCE_RE.sub("", raw_text).strip()
 
 QUERY_EMBED_INSTRUCTION = (
     "Instruct: Given a question about a company's financial filing, "
@@ -63,9 +92,7 @@ class FireworksClient:
             reraise=True,
             stop=stop_after_attempt(3),
             wait=wait_exponential(multiplier=1, min=1, max=8),
-            retry=retry_if_exception_type(
-                (APITimeoutError, APIConnectionError, RateLimitError, InternalServerError)
-            ),
+            retry=retry_if_exception_type(_TRANSIENT_OPENAI_ERRORS),
         )
         def _call() -> Any:
             return self._openai.embeddings.create(
@@ -75,6 +102,8 @@ class FireworksClient:
             )
 
         response = _call()
+        if not response.data:
+            raise RuntimeError("Fireworks embeddings response contained no vectors")
         sorted_data = sorted(response.data, key=lambda item: item.index)
         return [self._validate_vector_dimensions(item.embedding) for item in sorted_data]
 
@@ -106,14 +135,7 @@ class FireworksClient:
         if not cleaned:
             raise ValueError("embed_query received an empty or whitespace-only query")
         prefixed_query = f"{QUERY_EMBED_INSTRUCTION}{cleaned}"
-        response = self._openai.embeddings.create(
-            model=self.settings.fireworks_embed_model,
-            input=[prefixed_query],
-            dimensions=self.settings.embed_dimensions,
-        )
-        if not response.data:
-            raise RuntimeError("Fireworks embeddings response contained no vectors")
-        return self._validate_vector_dimensions(response.data[0].embedding)
+        return self._embed_batch([prefixed_query])[0]
 
     def chat_json(
         self,
@@ -126,24 +148,33 @@ class FireworksClient:
         """Invoke a Fireworks chat model with JSON-schema output and parse into `response_model`."""
         target_model = model or self.settings.fireworks_llm_model
         schema = response_model.model_json_schema()
-        response = self._openai.chat.completions.create(
-            model=target_model,
-            messages=messages,
-            temperature=temperature,
-            response_format={
-                "type": "json_schema",
-                "json_schema": {
-                    "name": response_model.__name__,
-                    "schema": schema,
-                    "strict": True,
-                },
-            },
+
+        @retry(
+            reraise=True,
+            stop=stop_after_attempt(3),
+            wait=wait_exponential(multiplier=1, min=1, max=8),
+            retry=retry_if_exception_type(_TRANSIENT_OPENAI_ERRORS),
         )
+        def _call() -> Any:
+            return self._openai.chat.completions.create(
+                model=target_model,
+                messages=messages,
+                temperature=temperature,
+                response_format={
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": response_model.__name__,
+                        "schema": schema,
+                    },
+                },
+            )
+
+        response = _call()
         content = response.choices[0].message.content
         if not content:
             raise RuntimeError("Fireworks chat completion returned empty content")
 
-        parsed = response_model.model_validate_json(content)
+        parsed = response_model.model_validate_json(_strip_code_fences(content))
         raw_usage = getattr(response, "usage", None)
         usage = {
             "prompt_tokens": int(getattr(raw_usage, "prompt_tokens", 0) or 0),
@@ -177,9 +208,19 @@ class FireworksClient:
             "Authorization": f"Bearer {self.settings.fireworks_api_key}",
             "Content-Type": "application/json",
         }
-        resp = self._http.post(url, json=payload, headers=headers)
-        resp.raise_for_status()
-        body = resp.json()
+
+        @retry(
+            reraise=True,
+            stop=stop_after_attempt(3),
+            wait=wait_exponential(multiplier=1, min=1, max=8),
+            retry=retry_if_exception(_is_retryable_http_error),
+        )
+        def _post() -> dict[str, Any]:
+            resp = self._http.post(url, json=payload, headers=headers)
+            resp.raise_for_status()
+            return resp.json()
+
+        body = _post()
         raw_items = body.get("data")
         if raw_items is None:
             raw_items = body.get("results", [])

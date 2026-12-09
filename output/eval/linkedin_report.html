@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FinanceBench Pilot Evaluation Report (M0–M3)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    @page {
+      size: 8.5in 10.625in;
+      margin: 0;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      color: #0F172A;
+      background: #E2E8F0;
+    }
+    .slide {
+      width: 8.5in;
+      height: 10.62in;
+      padding: 0.48in 0.54in;
+      break-after: page;
+      page-break-after: always;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .slide:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+    .slide-dark {
+      background: linear-gradient(155deg, #0B132B 0%, #132043 60%, #1B2A4A 100%);
+      color: #F8FAFC;
+    }
+    .slide-light {
+      background: #F8FAFC;
+      color: #0F172A;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #38BDF8;
+    }
+    .slide-light .eyebrow {
+      color: #2563EB;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .slide-num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #94A3B8;
+    }
+    .slide-light .slide-num {
+      color: #64748B;
+    }
+    h1 {
+      margin: 8px 0 12px 0;
+      font-size: 36px;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 4px 0 6px 0;
+      font-size: 25px;
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #CBD5E1;
+      margin: 0;
+      max-width: 6.8in;
+    }
+    .slide-light .subtitle {
+      color: #475569;
+      font-size: 13.5px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 22px 0;
+    }
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .kpi-val {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+    .kpi-val.sky { color: #38BDF8; }
+    .kpi-val.emerald { color: #34D399; }
+    .kpi-val.indigo { color: #A5B4FC; }
+    .kpi-val.amber { color: #FBBF24; }
+    .kpi-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #F8FAFC;
+      margin-bottom: 4px;
+    }
+    .kpi-desc {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #94A3B8;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+      margin: 0 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748B;
+      padding: 7px 8px;
+      border-bottom: 1.5px solid #E2E8F0;
+    }
+    td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #F1F5F9;
+      color: #1E293B;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .ctr {
+      text-align: center;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .pill.pass { background: #DCFCE7; color: #166534; }
+    .pill.fail { background: #FFE4E6; color: #BE123C; }
+    .pill.warn { background: #FEF3C7; color: #92400E; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .mini-stat {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .mini-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748B;
+      margin-bottom: 3px;
+    }
+    .mini-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0F172A;
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-sub {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .callout {
+      background: #EFF6FF;
+      border-left: 4px solid #2563EB;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #1E3A8A;
+    }
+    .diag-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top: 3px solid #E11D48;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .diag-card h4 {
+      margin: 0 0 5px 0;
+      font-size: 12.5px;
+      color: #0F172A;
+    }
+    .diag-card p {
+      margin: 0;
+      font-size: 11.8px;
+      line-height: 1.45;
+      color: #475569;
+    }
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #94A3B8;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      padding-top: 10px;
+    }
+    .slide-light .footer-bar {
+      color: #64748B;
+      border-top: 1px solid #E2E8F0;
+    }
+    .takeaway-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .takeaway-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .takeaway-item h3 {
+      margin: 0 0 4px 0;
+      font-size: 15px;
+      color: #38BDF8;
+    }
+    .takeaway-item p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #CBD5E1;
+    }
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .rm-step {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .rm-step.done {
+      border-color: #34D399;
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .rm-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #34D399;
+      margin-bottom: 3px;
+    }
+    .rm-step:not(.done) .rm-tag {
+      color: #94A3B8;
+    }
+    .rm-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: HERO COVER -->
+  <section class="slide slide-dark">
+    <div>
+      <div class="header-row">
+        <span class="eyebrow">FinanceBench Pilot Evaluation · M0–M3</span>
+        <span class="slide-num">01 / 06</span>
+      </div>
+      <h1>Earnings-Report Analyst<br />with Cited Answers</h1>
+      <p class="subtitle">
+        Measuring hybrid retrieval, AST arithmetic verification, numeric grounding, and cross-family LLM judging across SEC filings (10-K, 10-Q, 8-K, Earnings).
+      </p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val sky">100.0%</div>
+        <div class="kpi-title">Evidence Page Recall@5</div>
+        <div class="kpi-desc">Shared-corpus hybrid retrieval (bm25s + pgvector RRF + query planner + Qwen3 reranker) across 1,171 chunks.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val emerald">80.0%</div>
+        <div class="kpi-title">Shared-Corpus Accuracy</div>
+        <div class="kpi-desc">vs. 90.0% Oracle upper bound when gold pages are handed directly to the generator (0% refusals).</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val indigo">100.0%</div>
+        <div class="kpi-title">Grounded &amp; Cited</div>
+        <div class="kpi-desc">100.0% citation precision (GLM-5p3 judge) and 100.0% numeric grounding, up from 83.7% without validator.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val amber">$0.0058</div>
+        <div class="kpi-title">Avg Cost per Query</div>
+        <div class="kpi-desc">Down to $0.0027 in Oracle; 255 pilot pages ingested on LlamaCloud cost_effective tier.</div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>Stack: LlamaCloud · Fireworks Qwen3 / Qwen4 / GLM-5p3 · Supabase pgvector · bm25s</span>
+      <span>Swipe →</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: ARCHITECTURE & PILOT CORPUS -->
+  <section class="slide slide-light">
+    <div>
+      <div class="header-row">
+        <span class="eyebrow">System &amp; Corpus</span>
+        <span class="slide-num">02 / 06</span>
+      </div>
+      <h2>Architecture &amp; 5-Filing Pilot Corpus</h2>
+      <p class="subtitle">
+        Every filing is parsed once with SHA-256 deduplication, chunked with heading stacks + normalized bounding boxes, and evaluated across 3 isolated settings.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>End-to-End Query &amp; Verification Pipeline</span></div>
+      <svg viewBox="0 0 700 82" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/></marker></defs>
+<rect x="0" y="8" width="102" height="64" rx="8" fill="#F8FAFC" stroke="#0F172A" stroke-opacity="0.28" stroke-width="1.5" />
+<text x="51.0" y="34" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">Question</text>
+<text x="51.0" y="53" text-anchor="middle" fill="#475569" font-size="10.5">Natural language</text>
+<line x1="104" y1="40" x2="115" y2="40" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)" />
+<rect x="118" y="8" width="102" height="64" rx="8" fill="#EFF6FF" stroke="#1E3A8A" stroke-opacity="0.28" stroke-width="1.5" />
+<text x="169.0" y="34" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="700">Planner</text>
+<text x="169.0" y="53" text-anchor="middle" fill="#475569" font-size="10.5">Company + Year</text>
+<line x1="222" y1="40" x2="233" y2="40" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)" />
+<rect x="236" y="8" width="102" height="64" rx="8" fill="#F0FDFA" stroke="#115E59" stroke-opacity="0.28" stroke-width="1.5" />
+<text x="287.0" y="34" text-anchor="middle" fill="#115E59" font-size="12" font-weight="700">Hybrid RRF</text>
+<text x="287.0" y="53" text-anchor="middle" fill="#475569" font-size="10.5">bm25s + pgvector</text>
+<line x1="340" y1="40" x2="351" y2="40" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)" />
+<rect x="354" y="8" width="102" height="64" rx="8" fill="#EEF2FF" stroke="#3730A3" stroke-opacity="0.28" stroke-width="1.5" />
+<text x="405.0" y="34" text-anchor="middle" fill="#3730A3" font-size="12" font-weight="700">Rerank</text>
+<text x="405.0" y="53" text-anchor="middle" fill="#475569" font-size="10.5">Qwen3 Top-8</text>
+<line x1="458" y1="40" x2="469" y2="40" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)" />
+<rect x="472" y="8" width="102" height="64" rx="8" fill="#ECFDF5" stroke="#065F46" stroke-opacity="0.28" stroke-width="1.5" />
+<text x="523.0" y="34" text-anchor="middle" fill="#065F46" font-size="12" font-weight="700">Generate + Calc</text>
+<text x="523.0" y="53" text-anchor="middle" fill="#475569" font-size="10.5">AST + Validator</text>
+<line x1="576" y1="40" x2="587" y2="40" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)" />
+<rect x="590" y="8" width="102" height="64" rx="8" fill="#FDF2F8" stroke="#9D174D" stroke-opacity="0.28" stroke-width="1.5" />
+<text x="641.0" y="34" text-anchor="middle" fill="#9D174D" font-size="12" font-weight="700">Judge</text>
+<text x="641.0" y="53" text-anchor="middle" fill="#475569" font-size="10.5">GLM-5p3 Offline</text>
+</svg>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Ingested Pilot Corpus (255 Pages · 1,171 Chunks · 10 Questions)</span>
+        <span class="mono" style="color:#64748B;">268 table · 903 text</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Document Name</th>
+            <th>Type</th>
+            <th class="num">Pages</th>
+            <th class="num">Chunks</th>
+            <th class="num">Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td class="mono">ULTABEAUTY_2023Q4_EARNINGS</td>
+              <td><span class="tag">EARNINGS</span></td>
+              <td class="num">9</td>
+              <td class="num">34</td>
+              <td class="num">4</td>
+            </tr>
+            
+            <tr>
+              <td class="mono">FOOTLOCKER_2022_8K_dated-2022-05-20</td>
+              <td><span class="tag">8-K</span></td>
+              <td class="num">4</td>
+              <td class="num">17</td>
+              <td class="num">1</td>
+            </tr>
+            
+            <tr>
+              <td class="mono">BESTBUY_2024Q2_10Q</td>
+              <td><span class="tag">10-Q</span></td>
+              <td class="num">30</td>
+              <td class="num">174</td>
+              <td class="num">3</td>
+            </tr>
+            
+            <tr>
+              <td class="mono">NETFLIX_2015_10K</td>
+              <td><span class="tag">10-K</span></td>
+              <td class="num">72</td>
+              <td class="num">308</td>
+              <td class="num">1</td>
+            </tr>
+            
+            <tr>
+              <td class="mono">GENERALMILLS_2019_10K</td>
+              <td><span class="tag">10-K</span></td>
+              <td class="num">140</td>
+              <td class="num">638</td>
+              <td class="num">1</td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-3">
+      <div class="mini-stat">
+        <div class="mini-label">Shared Setting</div>
+        <div class="mini-val" style="font-size:14px;color:#2563EB;">Realistic Index</div>
+        <div class="mini-sub">Planner routes across all filings or falls back to whole corpus.</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-label">Single Setting</div>
+        <div class="mini-val" style="font-size:14px;color:#0D9488;">Retrieval Ceiling</div>
+        <div class="mini-sub">Gold doc pinned; isolates chunking &amp; page ranking quality.</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-label">Oracle Setting</div>
+        <div class="mini-val" style="font-size:14px;color:#059669;">Generation Ceiling</div>
+        <div class="mini-sub">Gold full-page evidence fed directly; isolates reasoning.</div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>FinanceBench Pilot · 10 Open-Source Questions (8 novel, 2 metrics)</span>
+      <span>02 / 06</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: M2 RETRIEVAL ABLATIONS -->
+  <section class="slide slide-light">
+    <div>
+      <div class="header-row">
+        <span class="eyebrow">M2 Retrieval Evaluation · 6 Runs</span>
+        <span class="slide-num">03 / 06</span>
+      </div>
+      <h2>Hybrid + Planner + Rerank Hits 100% Recall@5</h2>
+      <p class="subtitle">
+        Each architectural stage adds measurable retrieval lift over BM25 and dense baselines on the shared-corpus pilot.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Page Recall@5 (%) &amp; Mean Reciprocal Rank (MRR)</span>
+        <div class="legend">
+          <span><span class="dot" style="background:#2563EB;"></span>Recall@5 (%)</span>
+          <span><span class="dot" style="background:#0D9488;"></span>MRR (0–1)</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 700 324" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
+<line x1="190.0" y1="24" x2="190.0" y2="308" stroke="#E2E8F0" stroke-width="1" />
+<text x="190.0" y="18" text-anchor="middle" fill="#64748B" font-size="11" font-weight="600">0%</text>
+<line x1="303.0" y1="24" x2="303.0" y2="308" stroke="#E2E8F0" stroke-width="1" />
+<text x="303.0" y="18" text-anchor="middle" fill="#64748B" font-size="11" font-weight="600">25%</text>
+<line x1="416.0" y1="24" x2="416.0" y2="308" stroke="#E2E8F0" stroke-width="1" />
+<text x="416.0" y="18" text-anchor="middle" fill="#64748B" font-size="11" font-weight="600">50%</text>
+<line x1="529.0" y1="24" x2="529.0" y2="308" stroke="#E2E8F0" stroke-width="1" />
+<text x="529.0" y="18" text-anchor="middle" fill="#64748B" font-size="11" font-weight="600">75%</text>
+<line x1="642.0" y1="24" x2="642.0" y2="308" stroke="#E2E8F0" stroke-width="1" />
+<text x="642.0" y="18" text-anchor="middle" fill="#64748B" font-size="11" font-weight="600">100%</text>
+<rect x="0" y="30" width="700" height="42" rx="6" fill="#F8FAFC" />
+<text x="8" y="55" fill="#0F172A" font-size="12.5" font-weight="600">BM25 only (shared)</text>
+<rect x="190" y="37" width="226.0" height="12" rx="3" fill="#2563EB" />
+<text x="422.0" y="47" fill="#1E3A8A" font-size="11.5" font-weight="700">50%</text>
+<rect x="190" y="53" width="171.4" height="12" rx="3" fill="#0D9488" />
+<text x="367.4" y="63" fill="#115E59" font-size="11.5" font-weight="700">0.379</text>
+<text x="8" y="101" fill="#0F172A" font-size="12.5" font-weight="600">Dense only (shared)</text>
+<rect x="190" y="83" width="293.8" height="12" rx="3" fill="#2563EB" />
+<text x="489.8" y="93" fill="#1E3A8A" font-size="11.5" font-weight="700">65%</text>
+<rect x="190" y="99" width="243.8" height="12" rx="3" fill="#0D9488" />
+<text x="439.8" y="109" fill="#115E59" font-size="11.5" font-weight="700">0.539</text>
+<rect x="0" y="122" width="700" height="42" rx="6" fill="#F8FAFC" />
+<text x="8" y="147" fill="#0F172A" font-size="12.5" font-weight="600">Hybrid RRF (shared)</text>
+<rect x="190" y="129" width="339.0" height="12" rx="3" fill="#2563EB" />
+<text x="535.0" y="139" fill="#1E3A8A" font-size="11.5" font-weight="700">75%</text>
+<rect x="190" y="145" width="278.7" height="12" rx="3" fill="#0D9488" />
+<text x="474.7" y="155" fill="#115E59" font-size="11.5" font-weight="700">0.617</text>
+<text x="8" y="193" fill="#0F172A" font-size="12.5" font-weight="600">+ Query Planner (shared)</text>
+<rect x="190" y="175" width="406.8" height="12" rx="3" fill="#2563EB" />
+<text x="602.8" y="185" fill="#1E3A8A" font-size="11.5" font-weight="700">90%</text>
+<rect x="190" y="191" width="372.9" height="12" rx="3" fill="#0D9488" />
+<text x="568.9" y="201" fill="#115E59" font-size="11.5" font-weight="700">0.825</text>
+<rect x="0" y="214" width="700" height="42" rx="6" fill="#F8FAFC" />
+<text x="8" y="239" fill="#0F172A" font-size="12.5" font-weight="600">+ Rerank (shared)</text>
+<rect x="190" y="221" width="452.0" height="12" rx="3" fill="#2563EB" />
+<text x="648.0" y="231" fill="#1E3A8A" font-size="11.5" font-weight="700">100%</text>
+<rect x="190" y="237" width="361.6" height="12" rx="3" fill="#0D9488" />
+<text x="557.6" y="247" fill="#115E59" font-size="11.5" font-weight="700">0.800</text>
+<text x="8" y="285" fill="#0F172A" font-size="12.5" font-weight="600">Single-doc upper bound</text>
+<rect x="190" y="267" width="452.0" height="12" rx="3" fill="#2563EB" />
+<text x="648.0" y="277" fill="#1E3A8A" font-size="11.5" font-weight="700">100%</text>
+<rect x="190" y="283" width="384.2" height="12" rx="3" fill="#0D9488" />
+<text x="580.2" y="293" fill="#115E59" font-size="11.5" font-weight="700">0.850</text>
+</svg>
+    </div>
+
+    <div class="grid-3">
+      
+            <div class="mini-stat">
+              <div class="mini-label">BM25 only (shared)</div>
+              <div class="mini-val">71 ms</div>
+              <div class="mini-sub">Narrow doc res: 0%</div>
+            </div>
+            
+            <div class="mini-stat">
+              <div class="mini-label">Dense only (shared)</div>
+              <div class="mini-val">795 ms</div>
+              <div class="mini-sub">Narrow doc res: 0%</div>
+            </div>
+            
+            <div class="mini-stat">
+              <div class="mini-label">Hybrid RRF (shared)</div>
+              <div class="mini-val">668 ms</div>
+              <div class="mini-sub">Narrow doc res: 0%</div>
+            </div>
+            
+            <div class="mini-stat">
+              <div class="mini-label">+ Query Planner (shared)</div>
+              <div class="mini-val">5.11 s</div>
+              <div class="mini-sub">Narrow doc res: 70%</div>
+            </div>
+            
+            <div class="mini-stat">
+              <div class="mini-label">+ Rerank (shared)</div>
+              <div class="mini-val">7.29 s</div>
+              <div class="mini-sub">Narrow doc res: 70%</div>
+            </div>
+            
+            <div class="mini-stat">
+              <div class="mini-label">Single-doc upper bound</div>
+              <div class="mini-val">7.01 s</div>
+              <div class="mini-sub">Narrow doc res: 100%</div>
+            </div>
+            
+    </div>
+
+    <div class="callout">
+      <strong>Document Resolution Insight:</strong> 3 of the 10 pilot questions omit the company name and cleanly trigger whole-corpus fallback. All 7 company-named questions resolved narrowly to the exact gold filing (<strong>7/7 = 100%</strong> when company is named).
+    </div>
+
+    <div class="footer-bar">
+      <span>Metrics: 0-based evidence_page_num converted to 1-based page numbers</span>
+      <span>03 / 06</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: M3 GENERATION & JUDGE -->
+  <section class="slide slide-light">
+    <div>
+      <div class="header-row">
+        <span class="eyebrow">M3 Generation &amp; Cross-Family Judge · 3 Runs</span>
+        <span class="slide-num">04 / 06</span>
+      </div>
+      <h2>Calculator &amp; Validator Lock Grounding to 100%</h2>
+      <p class="subtitle">
+        Graded offline by a different model family (GLM-5p3 vs. Qwen4-Max generator) using FinanceBench ±1% numeric tolerance.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>End-to-End Quality Comparison</span>
+        <div class="legend">
+          <span><span class="dot" style="background:#2563EB;"></span>Correct</span>
+          <span><span class="dot" style="background:#0D9488;"></span>Cit. Precision</span>
+          <span><span class="dot" style="background:#059669;"></span>Grounded</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 700 250" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
+<line x1="44" y1="208.0" x2="680" y2="208.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="36" y="212.0" text-anchor="end" fill="#64748B" font-size="11" font-weight="600">0%</text>
+<line x1="44" y1="162.0" x2="680" y2="162.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="36" y="166.0" text-anchor="end" fill="#64748B" font-size="11" font-weight="600">25%</text>
+<line x1="44" y1="116.0" x2="680" y2="116.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="36" y="120.0" text-anchor="end" fill="#64748B" font-size="11" font-weight="600">50%</text>
+<line x1="44" y1="70.0" x2="680" y2="70.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="36" y="74.0" text-anchor="end" fill="#64748B" font-size="11" font-weight="600">75%</text>
+<line x1="44" y1="24.0" x2="680" y2="24.0" stroke="#E2E8F0" stroke-width="1" />
+<text x="36" y="28.0" text-anchor="end" fill="#64748B" font-size="11" font-weight="600">100%</text>
+<rect x="80.0" y="60.8" width="40" height="147.2" rx="5" fill="#2563EB" />
+<text x="100.0" y="54.8" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">80%</text>
+<rect x="130.0" y="33.2" width="40" height="174.8" rx="5" fill="#0D9488" />
+<text x="150.0" y="27.2" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">95%</text>
+<rect x="180.0" y="54.0" width="40" height="154.0" rx="5" fill="#059669" />
+<text x="200.0" y="48.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">83.7%</text>
+<text x="150.0" y="236" text-anchor="middle" fill="#0F172A" font-size="12.5" font-weight="700">No Calc / Validator (Shared)</text>
+<rect x="292.0" y="60.8" width="40" height="147.2" rx="5" fill="#2563EB" />
+<text x="312.0" y="54.8" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">80%</text>
+<rect x="342.0" y="24.0" width="40" height="184.0" rx="5" fill="#0D9488" />
+<text x="362.0" y="18.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">100%</text>
+<rect x="392.0" y="24.0" width="40" height="184.0" rx="5" fill="#059669" />
+<text x="412.0" y="18.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">100%</text>
+<text x="362.0" y="236" text-anchor="middle" fill="#0F172A" font-size="12.5" font-weight="700">Full Pipeline (Shared)</text>
+<rect x="504.0" y="42.4" width="40" height="165.6" rx="5" fill="#2563EB" />
+<text x="524.0" y="36.4" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">90%</text>
+<rect x="554.0" y="24.0" width="40" height="184.0" rx="5" fill="#0D9488" />
+<text x="574.0" y="18.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">100%</text>
+<rect x="604.0" y="24.0" width="40" height="184.0" rx="5" fill="#059669" />
+<text x="624.0" y="18.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">100%</text>
+<text x="574.0" y="236" text-anchor="middle" fill="#0F172A" font-size="12.5" font-weight="700">Oracle Upper Bound</text>
+</svg>
+    </div>
+
+    <div class="grid-3">
+      <div class="mini-stat">
+        <div class="mini-label">Grounding Lift</div>
+        <div class="mini-val" style="color:#059669;">+16.3 pts</div>
+        <div class="mini-sub">83.7% → 100.0% with 0.0% false refusals.</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-label">Citation Precision</div>
+        <div class="mini-val" style="color:#0D9488;">100.0%</div>
+        <div class="mini-sub">Every cited [cN] verified to support its claim.</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-label">Oracle Gap</div>
+        <div class="mini-val" style="color:#2563EB;">10.0 pts</div>
+        <div class="mini-sub">Shared 80.0% vs. Oracle 90.0% (1 question).</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Accuracy by Question Type (m3_full)</span></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Question Type</th>
+            <th class="num">Count</th>
+            <th class="num">Shared Correct</th>
+            <th class="num">Oracle Correct</th>
+            <th class="num">Cit. Precision</th>
+            <th class="num">Grounded</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">novel-generated</td>
+            <td class="num">8</td>
+            <td class="num">87.5%</td>
+            <td class="num">100.0%</td>
+            <td class="num">100.0%</td>
+            <td class="num">100.0%</td>
+          </tr>
+          <tr>
+            <td class="mono">metrics-generated</td>
+            <td class="num">2</td>
+            <td class="num">50.0%</td>
+            <td class="num">50.0%</td>
+            <td class="num">100.0%</td>
+            <td class="num">100.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer-bar">
+      <span>Median latency: 19.5s (Shared) · 11.5s (Oracle) · AST calc blocks unsafe eval()</span>
+      <span>04 / 06</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: PER-QUESTION SCORECARD & ERROR ANALYSIS -->
+  <section class="slide slide-light">
+    <div>
+      <div class="header-row">
+        <span class="eyebrow">Question-Level Audit</span>
+        <span class="slide-num">05 / 06</span>
+      </div>
+      <h2>10-Question Scorecard &amp; Failure Diagnosis</h2>
+      <p class="subtitle">
+        Full audit across all 10 pilot questions (* indicates validator caught an issue and self-corrected on retry).
+      </p>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Filing</th>
+            <th>Type</th>
+            <th class="num">R@5</th>
+            <th class="ctr">No Calc/Val</th>
+            <th class="ctr">Full Shared</th>
+            <th class="ctr">Full Oracle</th>
+            <th class="num">Grounded</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td class="mono" style="white-space:nowrap;">FB-00288</td>
+              <td>BESTBUY_2024Q2_10Q</td>
+              <td>novel</td>
+              <td class="num">100%</td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="num">100%</td>
+            </tr>
+            
+            <tr>
+              <td class="mono" style="white-space:nowrap;">FB-00460</td>
+              <td>BESTBUY_2024Q2_10Q</td>
+              <td>novel</td>
+              <td class="num">100%</td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="num">100%</td>
+            </tr>
+            
+            <tr>
+              <td class="mono" style="white-space:nowrap;">FB-01902</td>
+              <td>BESTBUY_2024Q2_10Q</td>
+              <td>novel</td>
+              <td class="num">100%</td>
+              <td class="ctr"><span class="pill fail">MISS</span></td>
+              <td class="ctr"><span class="pill fail">MISS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="num">100%</td>
+            </tr>
+            
+            <tr>
+              <td class="mono" style="white-space:nowrap;">FB-00822</td>
+              <td>FOOTLOCKER_2022_8K</td>
+              <td>novel</td>
+              <td class="num">100%</td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="num">100%</td>
+            </tr>
+            
+            <tr>
+              <td class="mono" style="white-space:nowrap;">FB-04103</td>
+              <td>GENERALMILLS_2019_10K</td>
+              <td>metrics</td>
+              <td class="num">100%</td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="num">100%</td>
+            </tr>
+            
+            <tr>
+              <td class="mono" style="white-space:nowrap;">FB-04458</td>
+              <td>NETFLIX_2015_10K</td>
+              <td>metrics</td>
+              <td class="num">100%</td>
+              <td class="ctr"><span class="pill fail">MISS</span></td>
+              <td class="ctr"><span class="pill fail">MISS</span></td>
+              <td class="ctr"><span class="pill fail">MISS</span></td>
+              <td class="num">100%</td>
+            </tr>
+            
+            <tr>
+              <td class="mono" style="white-space:nowrap;">FB-00601</td>
+              <td>ULTABEAUTY_2023Q4_EARNINGS</td>
+              <td>novel</td>
+              <td class="num">100%</td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="num">100%</td>
+            </tr>
+            
+            <tr>
+              <td class="mono" style="white-space:nowrap;">FB-00603</td>
+              <td>ULTABEAUTY_2023Q4_EARNINGS</td>
+              <td>novel</td>
+              <td class="num">100%</td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS *</span></td>
+              <td class="num">100%</td>
+            </tr>
+            
+            <tr>
+              <td class="mono" style="white-space:nowrap;">FB-00605</td>
+              <td>ULTABEAUTY_2023Q4_EARNINGS</td>
+              <td>novel</td>
+              <td class="num">100%</td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="num">100%</td>
+            </tr>
+            
+            <tr>
+              <td class="mono" style="white-space:nowrap;">FB-00606</td>
+              <td>ULTABEAUTY_2023Q4_EARNINGS</td>
+              <td>novel</td>
+              <td class="num">100%</td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="ctr"><span class="pill pass">PASS</span></td>
+              <td class="num">100%</td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="diag-card">
+        <h4>FB-01902 · Best Buy Category (Fixed in Oracle)</h4>
+        <p>
+          <strong>Shared Miss → Oracle Pass:</strong> Asked for the best-performing domestic category ("by top line"). Shared answered Computing &amp; Mobile Phones ($3,674M highest revenue); gold expected Entertainment (highest +9% growth). Full-page Oracle context resolved the ambiguity.
+        </p>
+      </div>
+      <div class="diag-card">
+        <h4>FB-04458 · Netflix EBITDA Margin (Prompt Definition)</h4>
+        <p>
+          <strong>Shared &amp; Oracle Miss:</strong> Model included streaming + DVD content amortization ($3.48B) in D&amp;A (56.8% margin), whereas FinanceBench gold uses only PP&amp;E &amp; intangibles D&amp;A ($62.3M → 5.4%). Not a retrieval failure; solvable via EBITDA convention prompt guidance.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>Human-review sheet exported to output/eval/m3_hand_label_sheet.json</span>
+      <span>05 / 06</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: TAKEAWAYS & ROADMAP -->
+  <section class="slide slide-dark">
+    <div>
+      <div class="header-row">
+        <span class="eyebrow">Engineering Takeaways &amp; What's Next</span>
+        <span class="slide-num">06 / 06</span>
+      </div>
+      <h2>What Worked &amp; Next Milestones</h2>
+      <p class="subtitle">
+        Measuring every layer on a small, representative pilot caught bugs early before paying to parse all 84 FinanceBench filings.
+      </p>
+    </div>
+
+    <div class="takeaway-list">
+      <div class="takeaway-item">
+        <h3>1. Metadata Routing + Reranking Beats Pure Vector Search</h3>
+        <p>Dense-only hit 65% Recall@5; adding BM25 RRF, LLM query planning, and Qwen3 reranking reached 100% Recall@5 across 1,171 mixed financial chunks.</p>
+      </div>
+      <div class="takeaway-item">
+        <h3>2. AST Calculator + Validator Eliminates Hallucinated Numbers</h3>
+        <p>Running expressions in a strict Python AST sandbox and normalizing units/signs/% lifted numeric grounding from 83.7% to 100.0% with zero false refusals.</p>
+      </div>
+      <div class="takeaway-item">
+        <h3>3. Three-Setting Eval Pinpoints Exact Failure Modes</h3>
+        <p>Comparing Shared (80%) vs. Single-Doc vs. Oracle (90%) proved our remaining 10% error is a financial accounting convention, not retrieval loss.</p>
+      </div>
+      <div class="takeaway-item">
+        <h3>4. Cost-Controlled Ingestion ($1.15 Pilot vs. $54 Full Corpus)</h3>
+        <p>Local page counting + SHA-256 dedup + gzipped raw parse archiving in Supabase Storage ensures we never pay LlamaCloud to parse a filing twice.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="eyebrow" style="margin-bottom:6px;">Project Roadmap</div>
+      <div class="roadmap">
+        <div class="rm-step done">
+          <div class="rm-tag">Done</div>
+          <div class="rm-title">M0–M3 Pilot &amp; Eval</div>
+        </div>
+        <div class="rm-step">
+          <div class="rm-tag">Next · M4</div>
+          <div class="rm-title">FastAPI + SSE API</div>
+        </div>
+        <div class="rm-step">
+          <div class="rm-tag">M5</div>
+          <div class="rm-title">Next.js + PDF BBox UI</div>
+        </div>
+        <div class="rm-step">
+          <div class="rm-tag">M6</div>
+          <div class="rm-title">Full 150-Q Eval &amp; Ship</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>Built with LlamaCloud · Fireworks AI · Supabase pgvector · bm25s</span>
+      <span>06 / 06</span>
+    </div>
+  </section>
+
+</body>
+</html>

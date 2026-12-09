@@ -7,6 +7,7 @@ requires-python = ">=3.14"
 dependencies = [
     "bm25s>=0.3.17",
     "dotenv>=0.9.9",
+    "fastapi>=0.166.0",
     "httpx>=0.28.1",
     "liteparse>=2.22.0",
     "llama-cloud>=2.8",
@@ -16,9 +17,11 @@ dependencies = [
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
     "pypdf>=7.3.1",
+    "python-multipart>=0.0.34",
     "supabase>=2.34.1",
     "tenacity>=9.2.1",
     "tiktoken>=0.14.0",
+    "uvicorn[standard]>=0.56.0",
 ]
 
 [tool.pytest.ini_options]

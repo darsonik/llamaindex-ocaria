@@ -44,6 +44,13 @@ class Settings(BaseSettings):
     supabase_storage_bucket: str = "filings"
 
     financebench_dir: Path = Path("data/financebench")
+    bm25_local_dir: Path = Path("output/bm25s_index")
+
+    api_auth_token: str = ""
+    cors_origins: str = "http://localhost:3000"
+    signed_url_expires_in: int = 3600
+    max_upload_mb: int = 50
+    max_upload_pages: int = 400
 
     @field_validator(
         "llama_cloud_api",
@@ -57,6 +64,8 @@ class Settings(BaseSettings):
         "supabase_service_role_key",
         "supabase_db_url",
         "supabase_storage_bucket",
+        "api_auth_token",
+        "cors_origins",
         mode="before",
     )
     @classmethod
@@ -72,6 +81,11 @@ class Settings(BaseSettings):
                 f"(got {value}); pgvector HNSW vector indexes cap at {MAX_HNSW_VECTOR_DIMENSIONS}."
             )
         return value
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        """Return parsed list of allowed CORS origins."""
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
 
 
 @lru_cache

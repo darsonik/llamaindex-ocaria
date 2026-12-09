@@ -1,0 +1,821 @@
+{
+  "config_name": "hybrid_planner_rerank__shared",
+  "preset": "hybrid_planner_rerank",
+  "setting": "shared",
+  "retrieval_config": {
+    "use_planner": true,
+    "mode": "hybrid",
+    "use_rerank": true,
+    "top_k_per_retriever": 50,
+    "top_k_fused": 50,
+    "rerank_top_n": 8,
+    "rrf_k": 60
+  },
+  "git_sha": "ebbb014",
+  "summary_metrics": {
+    "question_count": 10,
+    "doc_resolution_rate": 1.0,
+    "narrow_doc_resolution_rate": 0.7,
+    "recall_at_1": 0.55,
+    "recall_at_3": 0.95,
+    "recall_at_5": 1.0,
+    "recall_at_8": 1.0,
+    "hit_at_5": 1.0,
+    "mrr": 0.8,
+    "mean_latency_ms": 7751.54,
+    "p50_latency_ms": 7288.38,
+    "p95_latency_ms": 10416.68,
+    "by_question_type": {
+      "metrics-generated": {
+        "question_count": 2,
+        "doc_resolution_rate": 1.0,
+        "narrow_doc_resolution_rate": 1.0,
+        "recall_at_1": 0.25,
+        "recall_at_3": 0.75,
+        "recall_at_5": 1.0,
+        "recall_at_8": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 0.75,
+        "mean_latency_ms": 6040.84,
+        "p50_latency_ms": 6040.84,
+        "p95_latency_ms": 6687.0
+      },
+      "novel-generated": {
+        "question_count": 8,
+        "doc_resolution_rate": 1.0,
+        "narrow_doc_resolution_rate": 0.625,
+        "recall_at_1": 0.625,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_8": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 0.8125,
+        "mean_latency_ms": 8179.22,
+        "p50_latency_ms": 7989.02,
+        "p95_latency_ms": 10536.63
+      }
+    }
+  },
+  "results": [
+    {
+      "financebench_id": "financebench_id_00288",
+      "doc_name": "BESTBUY_2024Q2_10Q",
+      "question_type": "novel-generated",
+      "question": "Was there any drop in Cash & Cash equivalents between FY 2023 and Q2 of FY2024?",
+      "gold_pages": [
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 20
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 8,
+          "chunk_id": "00197603-62ec-4671-bef5-81f058e1d227"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 20,
+          "chunk_id": "42a88313-e24a-48bd-b5e6-d167d5d56ecb"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 21,
+          "chunk_id": "06adb2c9-cc32-490a-8482-99167460f1eb"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 6,
+          "chunk_id": "b0f3fe65-ff7c-49db-a3fe-f8fdbb3398bc"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 20,
+          "chunk_id": "c023580e-b379-4819-ba3c-33ec50a2d5c6"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 3,
+          "chunk_id": "e8096d99-59f3-40c0-8b44-c14a89a114f5"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 10,
+          "chunk_id": "dc5e2be5-f401-41dc-90cd-a95f716b8a05"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 8,
+          "chunk_id": "62568bcd-f8a3-404e-a9f3-a98bc7461d7d"
+        }
+      ],
+      "candidate_doc_names": [
+        "BESTBUY_2024Q2_10Q",
+        "FOOTLOCKER_2022_8K_dated-2022-05-20",
+        "GENERALMILLS_2019_10K",
+        "NETFLIX_2015_10K",
+        "ULTABEAUTY_2023Q4_EARNINGS"
+      ],
+      "resolution_stage": "whole_corpus_fallback",
+      "sub_queries": [
+        "FY 2023 balance sheet cash and cash equivalents end of fiscal year",
+        "Q2 FY 2024 balance sheet cash and cash equivalents end of quarter"
+      ],
+      "latency_ms": 6419.22,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": false,
+      "recall_at_1": 0.0,
+      "hit_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "financebench_id": "financebench_id_00460",
+      "doc_name": "BESTBUY_2024Q2_10Q",
+      "question_type": "novel-generated",
+      "question": "Was there any change in the number of Best Buy stores between Q2 of FY2024 and FY2023?",
+      "gold_pages": [
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 17
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 15,
+          "chunk_id": "900a509a-d031-4df4-91e9-fc47dfa49302"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 17,
+          "chunk_id": "911d4bf2-5f7d-43ad-83ed-497f67236588"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 17,
+          "chunk_id": "4e248560-c541-4658-a5e9-06c6a5614b58"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 19,
+          "chunk_id": "00d127d8-409f-4757-bc89-45d44dcd0da5"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 9,
+          "chunk_id": "eac541c5-6d62-4586-b4cf-3e4dd6ffea41"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 19,
+          "chunk_id": "32857a32-7cd0-4427-89f6-4e34dbb5ce28"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 30,
+          "chunk_id": "a1b33cd4-6b31-4175-ab2c-88c84f4ae7cb"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 27,
+          "chunk_id": "405756b2-5131-45db-98dd-34cc4c6c759c"
+        }
+      ],
+      "candidate_doc_names": [
+        "BESTBUY_2024Q2_10Q"
+      ],
+      "resolution_stage": "company+year+type",
+      "sub_queries": [
+        "Best Buy Q2 FY2024 total number of stores store count Domestic International",
+        "Best Buy FY2023 fiscal year end total number of stores store count Domestic International"
+      ],
+      "latency_ms": 10956.45,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": true,
+      "recall_at_1": 0.0,
+      "hit_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "financebench_id": "financebench_id_01902",
+      "doc_name": "BESTBUY_2024Q2_10Q",
+      "question_type": "novel-generated",
+      "question": "Which Best Buy product category performed the best (by top line) in the domestic (USA) Market during Q2 of FY2024?",
+      "gold_pages": [
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 18
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 13,
+          "chunk_id": "36c5f5b2-af78-481c-af2d-1648ace16c9c"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 18,
+          "chunk_id": "db64276c-3cf8-4f8f-ad61-3155083390e4"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 13,
+          "chunk_id": "3cf5d761-3c73-4e4d-a8ef-f0f8f806613a"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 17,
+          "chunk_id": "4e248560-c541-4658-a5e9-06c6a5614b58"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 17,
+          "chunk_id": "911d4bf2-5f7d-43ad-83ed-497f67236588"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 19,
+          "chunk_id": "a45242ff-337b-4b05-81cc-986e22777a64"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 14,
+          "chunk_id": "34bc6de3-877a-4f77-a7ff-9215f099c12d"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 16,
+          "chunk_id": "8ae1be9f-05ee-4956-9eac-8719be6bfab0"
+        }
+      ],
+      "candidate_doc_names": [
+        "BESTBUY_2024Q2_10Q"
+      ],
+      "resolution_stage": "company+year+type",
+      "sub_queries": [
+        "Best Buy Q2 FY2024 domestic USA revenue by product category top line sales product category performance",
+        "Best Buy fiscal 2024 second quarter Domestic segment revenue mix Computing and Mobile Phones Consumer Electronics Appliances Entertainment Services"
+      ],
+      "latency_ms": 9756.97,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": true,
+      "recall_at_1": 0.0,
+      "hit_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "financebench_id": "financebench_id_00822",
+      "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+      "question_type": "novel-generated",
+      "question": "Were there any board member nominees who had substantially more votes against joining than the other nominees?",
+      "gold_pages": [
+        {
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2,
+          "chunk_id": "208f0944-bcb4-47bf-922f-7c19865ded9b"
+        },
+        {
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2,
+          "chunk_id": "7a249f72-02bf-47ec-bdce-a959ca9a3966"
+        },
+        {
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2,
+          "chunk_id": "20361d3e-0d9f-4685-ae9a-9ec7a3c77003"
+        },
+        {
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2,
+          "chunk_id": "fc31a4ee-444b-4c67-bdb0-0f20e099f737"
+        },
+        {
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2,
+          "chunk_id": "88fb314c-94a5-41d4-a819-ea9485cedf33"
+        },
+        {
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2,
+          "chunk_id": "8978552b-0c20-49d2-aed6-2561ed6c0a14"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 1,
+          "chunk_id": "a7c52f27-45d9-4a14-80ef-a4174338ebf3"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 71,
+          "chunk_id": "f9304148-5487-4ade-ae84-ccb12877708e"
+        }
+      ],
+      "candidate_doc_names": [
+        "BESTBUY_2024Q2_10Q",
+        "FOOTLOCKER_2022_8K_dated-2022-05-20",
+        "GENERALMILLS_2019_10K",
+        "NETFLIX_2015_10K",
+        "ULTABEAUTY_2023Q4_EARNINGS"
+      ],
+      "resolution_stage": "whole_corpus_fallback",
+      "sub_queries": [
+        "annual meeting election of directors voting results nominees votes for votes against withheld broker non-votes",
+        "Item 5.07 submission of matters to a vote of security holders director nominee election results"
+      ],
+      "latency_ms": 8572.72,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": false,
+      "recall_at_1": 1.0,
+      "hit_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "financebench_id": "financebench_id_04103",
+      "doc_name": "GENERALMILLS_2019_10K",
+      "question_type": "metrics-generated",
+      "question": "What is the FY2019 cash conversion cycle (CCC) for General Mills? CCC is defined as: DIO + DSO - DPO. DIO is defined as: 365 * (average inventory between FY2018 and FY2019) / (FY2019 COGS). DSO is defined as: 365 * (average accounts receivable between FY2018 and FY2019) / (FY2019 Revenue). DPO is defined as: 365 * (average accounts payable between FY2018 and FY2019) / (FY2019 COGS + change in inventory between FY2018 and FY2019). Round your answer to two decimal places. Address the question by using the line items and information shown within the income statement and the balance sheet.",
+      "gold_pages": [
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 53
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 55
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 103,
+          "chunk_id": "87427a4f-515f-467f-9af7-7a038735141f"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 55,
+          "chunk_id": "ee2a843d-51d9-47c2-bcee-8e65423f1edf"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 103,
+          "chunk_id": "425325b7-81c2-4446-aae5-a739b335fcd9"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 58,
+          "chunk_id": "0e88f81c-197c-4a6f-ac9e-270e23e6b68a"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 53,
+          "chunk_id": "98d82f15-6991-4f80-bdc5-50f08e3fe923"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 57,
+          "chunk_id": "a4d4ab00-df9c-40da-80e5-aa03b09b1fb2"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 54,
+          "chunk_id": "03ab3b72-2b98-48ef-b125-fb030e996a76"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 21,
+          "chunk_id": "adfe7602-20ce-4569-81d5-003ad0384e49"
+        }
+      ],
+      "candidate_doc_names": [
+        "GENERALMILLS_2019_10K"
+      ],
+      "resolution_stage": "company+year+type",
+      "sub_queries": [
+        "General Mills FY2019 10-K consolidated income statement net sales revenue cost of goods sold cost of sales",
+        "General Mills FY2019 and FY2018 10-K consolidated balance sheet inventories accounts receivable accounts payable"
+      ],
+      "latency_ms": 6758.8,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": true,
+      "recall_at_1": 0.0,
+      "hit_at_1": 0.0,
+      "recall_at_3": 0.5,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "financebench_id": "financebench_id_04458",
+      "doc_name": "NETFLIX_2015_10K",
+      "question_type": "metrics-generated",
+      "question": "We want to calculate a financial metric. Please help us compute it by basing your answers off of the statement of income and the statement of cash flows. Here's the question: what is the FY2015 unadjusted EBITDA % margin for Netflix? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement).",
+      "gold_pages": [
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 40
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 42
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 40,
+          "chunk_id": "959d59a1-bee6-46cb-88f8-3f14ffdbeccd"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 17,
+          "chunk_id": "25ccbba2-6efd-48ae-84bf-41b31d1c4bd0"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 42,
+          "chunk_id": "144e8d49-50a4-4033-9ef7-23ee09ea9713"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 61,
+          "chunk_id": "44c0bf63-7ab9-4a16-87be-019049aba5b3"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 63,
+          "chunk_id": "498bda1c-17c3-4a11-9234-77c71678f938"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 19,
+          "chunk_id": "1cf275e4-94fb-4aca-a5d1-fcb70c020218"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 17,
+          "chunk_id": "13eefcf3-8fa1-4cfc-a949-9b62d1977959"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 41,
+          "chunk_id": "8043d9a2-26d3-4f2c-a71f-062280a3fabd"
+        }
+      ],
+      "candidate_doc_names": [
+        "NETFLIX_2015_10K"
+      ],
+      "resolution_stage": "company+year+type",
+      "sub_queries": [
+        "Netflix FY2015 consolidated statement of income revenues operating income",
+        "Netflix FY2015 consolidated statement of cash flows depreciation and amortization"
+      ],
+      "latency_ms": 5322.87,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": true,
+      "recall_at_1": 0.5,
+      "hit_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "financebench_id": "financebench_id_00601",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question": "What drove the reduction in SG&A expense as a percent of net sales in FY2023?",
+      "gold_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "chunk_id": "ebcf6016-414e-4909-ae8a-a85b95dac56a"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "chunk_id": "883e16ab-c137-4d8d-a82b-8c70ab14f0ed"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "14437c60-7673-4944-89b0-aba69d4bc44a"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 6,
+          "chunk_id": "6eca8374-0ad0-47dc-a986-4a77e6da3125"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 6,
+          "chunk_id": "7348c0ec-9ed1-4c94-b934-c3c56cea8470"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 16,
+          "chunk_id": "e1406cbb-db3a-4739-84ec-21971eeb6f0e"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 17,
+          "chunk_id": "055e32d5-e372-456c-bad0-b08396e97539"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 18,
+          "chunk_id": "2de84bae-36c5-4936-bcf8-8ea21c542e35"
+        }
+      ],
+      "candidate_doc_names": [
+        "BESTBUY_2024Q2_10Q",
+        "FOOTLOCKER_2022_8K_dated-2022-05-20",
+        "GENERALMILLS_2019_10K",
+        "NETFLIX_2015_10K",
+        "ULTABEAUTY_2023Q4_EARNINGS"
+      ],
+      "resolution_stage": "whole_corpus_fallback",
+      "sub_queries": [
+        "FY2023 SG&A expense as a percent of net sales reduction drivers MD&A",
+        "selling general and administrative expenses decreased as percentage of net sales fiscal 2023 compared to fiscal 2022"
+      ],
+      "latency_ms": 7171.43,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": false,
+      "recall_at_1": 1.0,
+      "hit_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "financebench_id": "financebench_id_00603",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question": "What drove the increase in Ulta Beauty's merchandise inventories balance at end of FY2023?",
+      "gold_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3,
+          "chunk_id": "ae75b367-9b69-410e-b4ec-fcb41659f985"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 7,
+          "chunk_id": "b7038311-104b-42ae-9d90-310db6b715d8"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 8,
+          "chunk_id": "62568bcd-f8a3-404e-a9f3-a98bc7461d7d"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "chunk_id": "ebcf6016-414e-4909-ae8a-a85b95dac56a"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "chunk_id": "883e16ab-c137-4d8d-a82b-8c70ab14f0ed"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "3ffaf836-6370-485c-a3f1-f41fd7aeaeda"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "db82ab52-b506-485c-9536-25039cc95a48"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3,
+          "chunk_id": "fe0d60ca-9002-45ca-97f1-dfe56b279393"
+        }
+      ],
+      "candidate_doc_names": [
+        "ULTABEAUTY_2023Q4_EARNINGS"
+      ],
+      "resolution_stage": "company+year",
+      "sub_queries": [
+        "Ulta Beauty FY2023 merchandise inventories increase drivers MD&A explanation",
+        "Ulta Beauty FY2023 balance sheet merchandise inventories end of fiscal 2023 compared to fiscal 2022"
+      ],
+      "latency_ms": 6551.55,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": true,
+      "recall_at_1": 1.0,
+      "hit_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "financebench_id": "financebench_id_00605",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question": "What percent of Ulta Beauty's total spend on stock repurchases for FY 2023 occurred in Q4 of FY2023?",
+      "gold_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3,
+          "chunk_id": "fe0d60ca-9002-45ca-97f1-dfe56b279393"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3,
+          "chunk_id": "0e91c1cf-a4c9-46d2-bac7-9177df747378"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 8,
+          "chunk_id": "62568bcd-f8a3-404e-a9f3-a98bc7461d7d"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "db82ab52-b506-485c-9536-25039cc95a48"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "14437c60-7673-4944-89b0-aba69d4bc44a"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 6,
+          "chunk_id": "6eca8374-0ad0-47dc-a986-4a77e6da3125"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 6,
+          "chunk_id": "7348c0ec-9ed1-4c94-b934-c3c56cea8470"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "chunk_id": "883e16ab-c137-4d8d-a82b-8c70ab14f0ed"
+        }
+      ],
+      "candidate_doc_names": [
+        "ULTABEAUTY_2023Q4_EARNINGS"
+      ],
+      "resolution_stage": "company+year+type",
+      "sub_queries": [
+        "Ulta Beauty FY 2023 total stock repurchases share repurchases fiscal 2023 10-K cash flow statement financing activities treasury stock",
+        "Ulta Beauty Q4 FY 2023 stock repurchases fourth quarter fiscal 2023 share repurchase earnings release issuer purchases of equity securities"
+      ],
+      "latency_ms": 8600.08,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": true,
+      "recall_at_1": 1.0,
+      "hit_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "financebench_id": "financebench_id_00606",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question": "Did Ulta Beauty's wages expense as a percent of net sales increase or decrease in FY2023?",
+      "gold_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "chunk_id": "ebcf6016-414e-4909-ae8a-a85b95dac56a"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "14437c60-7673-4944-89b0-aba69d4bc44a"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "chunk_id": "883e16ab-c137-4d8d-a82b-8c70ab14f0ed"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 6,
+          "chunk_id": "7348c0ec-9ed1-4c94-b934-c3c56cea8470"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 6,
+          "chunk_id": "6eca8374-0ad0-47dc-a986-4a77e6da3125"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3,
+          "chunk_id": "fe0d60ca-9002-45ca-97f1-dfe56b279393"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "db82ab52-b506-485c-9536-25039cc95a48"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "0dc9d7a7-ae1c-4f71-8a4f-4a04b30bc73f"
+        }
+      ],
+      "candidate_doc_names": [
+        "ULTABEAUTY_2023Q4_EARNINGS"
+      ],
+      "resolution_stage": "company+year",
+      "sub_queries": [
+        "Ulta Beauty FY2023 10-K wages expense employee compensation expense fiscal 2023 and fiscal 2022",
+        "Ulta Beauty FY2023 10-K consolidated statements of income net sales fiscal 2023 and fiscal 2022"
+      ],
+      "latency_ms": 7405.32,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": true,
+      "recall_at_1": 1.0,
+      "hit_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 1.0
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import re
+import shutil
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -13,17 +15,24 @@ import psycopg
 from analyst.config import Settings, get_settings
 from analyst.ingest.chunker import ChunkDraft, ParsedPage, chunk_parse_result
 from analyst.ingest.estimate import compute_sha256, count_pdf_pages, select_pilot_documents
-from analyst.ingest.financebench import DocumentMeta, load_document_registry
+from analyst.ingest.financebench import (
+    DocumentMeta,
+    _normalize_company_slug,
+    _normalize_doc_type,
+    load_document_registry,
+)
 from analyst.providers.fireworks import FireworksClient
 from analyst.store.bm25_index import DEFAULT_BM25_REMOTE_PATH, BM25Index
 from analyst.store.db import (
     delete_document_chunks,
     fetch_all_chunks_for_bm25,
     get_connection,
+    get_document_by_id,
     get_document_by_sha256,
     insert_chunks,
     insert_document,
     insert_pages,
+    list_documents,
     upsert_company,
 )
 from analyst.store.storage import StorageClient
@@ -101,6 +110,7 @@ def ingest_document(
     parser: DocumentParser,
     tier: str = "cost_effective",
     rechunk: bool = False,
+    source: str = "financebench",
 ) -> dict[str, Any]:
     """Ingest one document with SHA-256 deduplication and optional re-chunking from Storage."""
     sha256 = compute_sha256(doc_meta.pdf_path)
@@ -174,7 +184,7 @@ def ingest_document(
         doc_type=doc_meta.doc_type,
         fiscal_year=doc_meta.fiscal_year,
         fiscal_quarter=doc_meta.fiscal_quarter,
-        source="financebench",
+        source=source,
         sha256=sha256,
         page_count=page_count,
         pdf_path=pdf_remote_path,
@@ -196,6 +206,28 @@ def ingest_document(
     }
 
 
+def build_and_upload_bm25_index(
+    conn: psycopg.Connection[dict[str, Any]],
+    storage: StorageClient,
+    *,
+    local_dir: Path = Path("output/bm25s_index"),
+    remote_path: str = DEFAULT_BM25_REMOTE_PATH,
+) -> tuple[BM25Index | None, dict[str, Any]]:
+    """Rebuild the global `bm25s` index from Postgres chunks, upload it, and return it."""
+    chunks = fetch_all_chunks_for_bm25(conn)
+    if not chunks:
+        if local_dir.exists():
+            shutil.rmtree(local_dir)
+        return None, {"chunk_count": 0, "local_dir": str(local_dir), "remote_path": None}
+    index = BM25Index.build(chunks)
+    uploaded_path = index.upload_to_storage(storage, local_dir, remote_path=remote_path)
+    return index, {
+        "chunk_count": len(chunks),
+        "local_dir": str(local_dir),
+        "remote_path": uploaded_path,
+    }
+
+
 def rebuild_and_upload_bm25(
     conn: psycopg.Connection[dict[str, Any]],
     storage: StorageClient,
@@ -204,15 +236,206 @@ def rebuild_and_upload_bm25(
     remote_path: str = DEFAULT_BM25_REMOTE_PATH,
 ) -> dict[str, Any]:
     """Rebuild the global `bm25s` index from Postgres chunks and upload it to Storage."""
-    chunks = fetch_all_chunks_for_bm25(conn)
-    if not chunks:
-        return {"chunk_count": 0, "local_dir": str(local_dir), "remote_path": None}
-    index = BM25Index.build(chunks)
-    uploaded_path = index.upload_to_storage(storage, local_dir, remote_path=remote_path)
+    _, info = build_and_upload_bm25_index(
+        conn,
+        storage,
+        local_dir=local_dir,
+        remote_path=remote_path,
+    )
+    return info
+
+
+_YEAR_HINT_RE = re.compile(r"(?<!\d)(19\d{2}|20[0-3]\d)(?!\d)")
+_QUARTER_HINT_RE = re.compile(r"(?:^|[^a-z0-9])Q([1-4])(?![a-z0-9])|\d{4}Q([1-4])", re.IGNORECASE)
+
+
+def _infer_doc_type_from_stem(stem: str) -> str:
+    upper = stem.upper()
+    if re.search(r"(?:^|[^A-Z0-9])10-?K(?:$|[^A-Z0-9])", upper):
+        return "10-K"
+    if re.search(r"(?:^|[^A-Z0-9])10-?Q(?:$|[^A-Z0-9])", upper):
+        return "10-Q"
+    if re.search(r"(?:^|[^A-Z0-9])8-?K(?:$|[^A-Z0-9])", upper):
+        return "8-K"
+    if any(tok in upper for tok in ("EARNINGS", "RESULTS", "DECK")):
+        return "EARNINGS"
+    return "OTHER"
+
+
+def _infer_company_name_from_stem(stem: str) -> str:
+    cleaned = re.split(
+        r"[_-]?(?:19\d{2}|20[0-3]\d|Q[1-4]|10-?K|10-?Q|8-?K|earnings|report|filing|deck)(?![A-Za-z0-9])",
+        stem,
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )[0]
+    words = re.sub(r"[_-]+", " ", cleaned).strip()
+    if not words:
+        words = re.sub(r"[_-]+", " ", stem).strip()
+    return words.title() if words else "Uploaded Document"
+
+
+def build_upload_document_meta(
+    filename: str,
+    pdf_path: Path,
+    *,
+    sha256: str,
+    existing_doc_names: set[str],
+    company_name: str | None = None,
+    doc_type: str | None = None,
+    fiscal_year: int | None = None,
+    fiscal_quarter: int | None = None,
+) -> DocumentMeta:
+    """Build normalized `DocumentMeta` for a user-uploaded PDF without colliding on `doc_name`."""
+    stem = Path(filename).stem
+    sanitized_stem = re.sub(r"[^A-Za-z0-9_-]+", "_", stem).strip("_") or "UPLOADED_DOC"
+    doc_name = f"{sanitized_stem}_{sha256[:8]}" if sanitized_stem in existing_doc_names else sanitized_stem
+
+    resolved_year = fiscal_year
+    if resolved_year is None:
+        ym = _YEAR_HINT_RE.search(stem)
+        if ym:
+            resolved_year = int(ym.group(1))
+
+    resolved_quarter = fiscal_quarter
+    if resolved_quarter is None:
+        qm = _QUARTER_HINT_RE.search(stem)
+        if qm:
+            q_val = qm.group(1) or qm.group(2)
+            resolved_quarter = int(q_val) if q_val else None
+
+    if doc_type and doc_type.strip():
+        resolved_type = _normalize_doc_type(doc_type.strip())
+    else:
+        resolved_type = _infer_doc_type_from_stem(stem)
+
+    resolved_company = (
+        company_name.strip()
+        if company_name and company_name.strip()
+        else _infer_company_name_from_stem(stem)
+    )
+    company_slug = _normalize_company_slug(resolved_company) or "uploaded-document"
+
+    return DocumentMeta(
+        doc_name=doc_name,
+        company_slug=company_slug,
+        company_name=resolved_company,
+        doc_type=resolved_type,
+        fiscal_year=resolved_year,
+        fiscal_quarter=resolved_quarter,
+        pdf_path=pdf_path,
+    )
+
+
+def ingest_uploaded_pdf(
+    pdf_path: Path,
+    filename: str,
+    *,
+    settings: Settings,
+    storage: StorageClient,
+    fireworks: FireworksClient,
+    parser: DocumentParser,
+    company_name: str | None = None,
+    doc_type: str | None = None,
+    fiscal_year: int | None = None,
+    fiscal_quarter: int | None = None,
+    tier: str = "cost_effective",
+) -> dict[str, Any]:
+    """Ingest a user-uploaded PDF using short-lived Postgres connections."""
+    try:
+        page_count = count_pdf_pages(pdf_path)
+    except Exception as exc:
+        raise ValueError(f"Unable to read PDF file '{filename}': {exc}") from exc
+
+    if page_count < 1:
+        raise ValueError(f"Uploaded PDF '{filename}' contains no pages.")
+    if page_count > settings.max_upload_pages:
+        raise ValueError(
+            f"Uploaded PDF has {page_count} pages, exceeding the limit of "
+            f"{settings.max_upload_pages} pages."
+        )
+
+    sha256 = compute_sha256(pdf_path)
+
+    with get_connection(settings) as conn:
+        existing = get_document_by_sha256(conn, sha256)
+        if existing is not None:
+            doc_row = get_document_by_id(conn, str(existing["id"]))
+            return {
+                "status": "skipped",
+                "document": doc_row,
+                "chunk_count": 0,
+            }
+        existing_doc_names = {str(d["doc_name"]) for d in list_documents(conn)}
+
+    doc_meta = build_upload_document_meta(
+        filename,
+        pdf_path,
+        sha256=sha256,
+        existing_doc_names=existing_doc_names,
+        company_name=company_name,
+        doc_type=doc_type,
+        fiscal_year=fiscal_year,
+        fiscal_quarter=fiscal_quarter,
+    )
+
+    pdf_remote_path = storage.upload_pdf(doc_meta.doc_name, pdf_path)
+    parse_result = parser.parse(
+        pdf_path,
+        tier=tier,
+        expand=DEFAULT_EXPAND,
+        output_options=DEFAULT_OUTPUT_OPTIONS,
+    )
+    raw_parse = _serialize_parse_result(parse_result)
+    parse_raw_path = storage.upload_parse_json_gz(doc_meta.doc_name, raw_parse)
+
+    pages, chunks = chunk_parse_result(raw_parse, doc_meta)
+    embeddings = (
+        fireworks.embed_documents([c.embedding_text for c in chunks], batch_size=32)
+        if chunks
+        else []
+    )
+
+    with get_connection(settings) as conn:
+        race_existing = get_document_by_sha256(conn, sha256)
+        if race_existing is not None:
+            doc_row = get_document_by_id(conn, str(race_existing["id"]))
+            return {
+                "status": "skipped",
+                "document": doc_row,
+                "chunk_count": 0,
+            }
+
+        upsert_company(
+            conn,
+            slug=doc_meta.company_slug,
+            name=doc_meta.company_name,
+        )
+        document_id = insert_document(
+            conn,
+            company_slug=doc_meta.company_slug,
+            doc_name=doc_meta.doc_name,
+            doc_type=doc_meta.doc_type,
+            fiscal_year=doc_meta.fiscal_year,
+            fiscal_quarter=doc_meta.fiscal_quarter,
+            source="upload",
+            sha256=sha256,
+            page_count=page_count,
+            pdf_path=pdf_remote_path,
+            parse_raw_path=parse_raw_path,
+            parse_tier=tier,
+            parsed_at=datetime.now(UTC),
+        )
+        page_id_map = _ensure_page_rows(conn, document_id, pages)
+        chunk_rows = _prepare_chunk_rows(chunks, embeddings, page_id_map)
+        insert_chunks(conn, document_id, chunk_rows)
+        conn.commit()
+        doc_row = get_document_by_id(conn, str(document_id))
+
     return {
-        "chunk_count": len(chunks),
-        "local_dir": str(local_dir),
-        "remote_path": uploaded_path,
+        "status": "ingested",
+        "document": doc_row,
+        "chunk_count": len(chunk_rows),
     }
 
 

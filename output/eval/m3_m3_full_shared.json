@@ -1,0 +1,1573 @@
+{
+  "config_name": "m3_full__shared",
+  "preset": "m3_full",
+  "setting": "shared",
+  "stage": "full",
+  "generation_config": {
+    "use_calculator": true,
+    "use_validator": true,
+    "retrieval": {
+      "use_planner": true,
+      "mode": "hybrid",
+      "use_rerank": true,
+      "top_k_per_retriever": 50,
+      "top_k_fused": 50,
+      "rerank_top_n": 8,
+      "rrf_k": 60
+    }
+  },
+  "git_sha": "ebbb014",
+  "summary_metrics": {
+    "question_count": 10,
+    "doc_resolution_rate": 1.0,
+    "narrow_doc_resolution_rate": 0.7,
+    "recall_at_1": 0.55,
+    "recall_at_3": 0.95,
+    "recall_at_5": 1.0,
+    "recall_at_8": 1.0,
+    "hit_at_5": 1.0,
+    "mrr": 0.8,
+    "mean_latency_ms": 24941.11,
+    "p50_latency_ms": 19536.4,
+    "p95_latency_ms": 50690.87,
+    "answer_accuracy": 0.8,
+    "incorrect_rate": 0.2,
+    "refusal_rate": 0.0,
+    "citation_precision": 1.0,
+    "numeric_grounding_rate": 1.0,
+    "avg_cost_usd": 0.005766,
+    "total_cost_usd": 0.05766,
+    "by_question_type": {
+      "metrics-generated": {
+        "question_count": 2,
+        "doc_resolution_rate": 1.0,
+        "narrow_doc_resolution_rate": 1.0,
+        "recall_at_1": 0.25,
+        "recall_at_3": 0.75,
+        "recall_at_5": 1.0,
+        "recall_at_8": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 0.75,
+        "mean_latency_ms": 21221.33,
+        "p50_latency_ms": 21221.33,
+        "p95_latency_ms": 23710.2,
+        "answer_accuracy": 0.5,
+        "incorrect_rate": 0.5,
+        "refusal_rate": 0.0,
+        "citation_precision": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "avg_cost_usd": 0.005442,
+        "total_cost_usd": 0.010883
+      },
+      "novel-generated": {
+        "question_count": 8,
+        "doc_resolution_rate": 1.0,
+        "narrow_doc_resolution_rate": 0.625,
+        "recall_at_1": 0.625,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_8": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 0.8125,
+        "mean_latency_ms": 25871.05,
+        "p50_latency_ms": 19223.12,
+        "p95_latency_ms": 54752.24,
+        "answer_accuracy": 0.875,
+        "incorrect_rate": 0.125,
+        "refusal_rate": 0.0,
+        "citation_precision": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "avg_cost_usd": 0.005847,
+        "total_cost_usd": 0.046777
+      }
+    }
+  },
+  "results": [
+    {
+      "financebench_id": "financebench_id_00288",
+      "doc_name": "BESTBUY_2024Q2_10Q",
+      "question_type": "novel-generated",
+      "question": "Was there any drop in Cash & Cash equivalents between FY 2023 and Q2 of FY2024?",
+      "gold_answer": "Yes, there was a decline of ~42% between FY2023 and Q2 of FY 2024.",
+      "gold_justification": "1093/1874-1",
+      "gold_pages": [
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 20
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 8,
+          "chunk_id": "00197603-62ec-4671-bef5-81f058e1d227"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 20,
+          "chunk_id": "42a88313-e24a-48bd-b5e6-d167d5d56ecb"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 21,
+          "chunk_id": "06adb2c9-cc32-490a-8482-99167460f1eb"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 6,
+          "chunk_id": "b0f3fe65-ff7c-49db-a3fe-f8fdbb3398bc"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 20,
+          "chunk_id": "c023580e-b379-4819-ba3c-33ec50a2d5c6"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 3,
+          "chunk_id": "e8096d99-59f3-40c0-8b44-c14a89a114f5"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 10,
+          "chunk_id": "dc5e2be5-f401-41dc-90cd-a95f716b8a05"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 8,
+          "chunk_id": "62568bcd-f8a3-404e-a9f3-a98bc7461d7d"
+        }
+      ],
+      "candidate_doc_names": [
+        "BESTBUY_2024Q2_10Q",
+        "FOOTLOCKER_2022_8K_dated-2022-05-20",
+        "GENERALMILLS_2019_10K",
+        "NETFLIX_2015_10K",
+        "ULTABEAUTY_2023Q4_EARNINGS"
+      ],
+      "resolution_stage": "whole_corpus_fallback",
+      "sub_queries": [
+        "FY 2023 balance sheet cash and cash equivalents end of fiscal year",
+        "Q2 FY 2024 balance sheet cash and cash equivalents end of quarter"
+      ],
+      "predicted_answer": "Yes \u2014 Best Buy's cash and cash equivalents fell materially. Cash and cash equivalents were $1,874 million at fiscal year-end January 28, 2023 (the company's fiscal 2023 year-end) and $1,093 million at the end of Q2 FY2024 (July 29, 2023) [c1][c6]. That is a decline of $781 million, or about 41.7% [c1][c6]. Including restricted cash, total cash, cash equivalents and restricted cash dropped from $2,253 million to $1,491 million, a $762 million decrease, consistent with the cash flow statement's reported decrease for the six months ended July 29, 2023 [c1][c3][c4]. Management attributes the decrease primarily to the timing and volume of inventory purchases and payments, dividend payments and capital expenditures, partially offset by earnings [c5]. The cash flow detail shows $181 million provided by operating activities, $381 million used in investing (including $395 million of capital expenditures) and $560 million used in financing (including $402 million of dividends and $158 million of share repurchases) [c3][c4].",
+      "insufficient_evidence": false,
+      "retried": false,
+      "citations": [
+        {
+          "id": "c1",
+          "chunk_id": "00197603-62ec-4671-bef5-81f058e1d227",
+          "document_id": "e6f005d3-15bb-4c58-b04f-34a6d48d347c",
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 8,
+          "bboxes": [
+            {
+              "h": 0.05,
+              "w": 0.943,
+              "x": 0.027,
+              "y": 0.598
+            }
+          ],
+          "section_path": "Notes to Condensed Consolidated Financial Statements > 1. Basis of Presentation > Total Cash, Cash Equivalents and Restricted Cash",
+          "snippet": "|                                                  | July 29, 2023 | January 28, 2023 | July 30, 2022 |\n| ------------------------------------------------ | ------------- | ---------------- | ------------- |\n| Cash and cash equivalents                        | $ 1,093       | $ 1,874          | $ 84"
+        },
+        {
+          "id": "c6",
+          "chunk_id": "e8096d99-59f3-40c0-8b44-c14a89a114f5",
+          "document_id": "e6f005d3-15bb-4c58-b04f-34a6d48d347c",
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 3,
+          "bboxes": [
+            {
+              "h": 0.468,
+              "w": 0.946,
+              "x": 0.025,
+              "y": 0.164
+            }
+          ],
+          "section_path": "PART I \u2014 FINANCIAL INFORMATION > Item 1. Financial Statements > Condensed Consolidated Balance Sheets",
+          "snippet": "|                                                                                                                                                              | July 29, 2023 | January 28, 2023 | July 30, 2022 |\n| --------------------------------------------------------------------------------------"
+        },
+        {
+          "id": "c3",
+          "chunk_id": "06adb2c9-cc32-490a-8482-99167460f1eb",
+          "document_id": "e6f005d3-15bb-4c58-b04f-34a6d48d347c",
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 21,
+          "bboxes": [
+            {
+              "h": 0.101,
+              "w": 0.945,
+              "x": 0.026,
+              "y": 0.148
+            }
+          ],
+          "section_path": "Notes to Condensed Consolidated Financial Statements > Cash Flows",
+          "snippet": "|                                                              | Six Months Ended |               |\n| ------------------------------------------------------------ | ---------------- | ------------- |\n|                                                              | July 29, 2023    | July 30, 2022 |\n"
+        },
+        {
+          "id": "c4",
+          "chunk_id": "b0f3fe65-ff7c-49db-a3fe-f8fdbb3398bc",
+          "document_id": "e6f005d3-15bb-4c58-b04f-34a6d48d347c",
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 6,
+          "bboxes": [
+            {
+              "h": 0.443,
+              "w": 0.946,
+              "x": 0.025,
+              "y": 0.117
+            }
+          ],
+          "section_path": "PART I \u2014 FINANCIAL INFORMATION > Condensed Consolidated Statements of Cash Flows",
+          "snippet": "|                                                                                                 | Six Months Ended |               |\n| ----------------------------------------------------------------------------------------------- | ---------------- | ------------- |\n|                             "
+        },
+        {
+          "id": "c5",
+          "chunk_id": "c023580e-b379-4819-ba3c-33ec50a2d5c6",
+          "document_id": "e6f005d3-15bb-4c58-b04f-34a6d48d347c",
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 20,
+          "bboxes": [
+            {
+              "h": 0.021,
+              "w": 0.9241,
+              "x": 0.0299,
+              "y": 0.733
+            }
+          ],
+          "section_path": "Notes to Condensed Consolidated Financial Statements > Liquidity and Capital Resources",
+          "snippet": "The decrease in cash and cash equivalents from January 28, 2023, was primarily due to the timing and volume of inventory purchases and payments, dividend payments and capital expenditures, partially offset by earnings."
+        }
+      ],
+      "calculations": [
+        {
+          "label": "cash_change",
+          "expr": "1093 - 1874",
+          "result": -781.0,
+          "error": null,
+          "description": "Change in cash and cash equivalents from Jan 28, 2023 (FY2023 year-end) to Jul 29, 2023 (Q2 FY2024), in $ millions"
+        },
+        {
+          "label": "cash_pct_change",
+          "expr": "round((1093 - 1874) / 1874 * 100, 1)",
+          "result": -41.7,
+          "error": null,
+          "description": "Percentage decline in cash and cash equivalents"
+        },
+        {
+          "label": "total_cash_change",
+          "expr": "1491 - 2253",
+          "result": -762.0,
+          "error": null,
+          "description": "Change in total cash, cash equivalents and restricted cash, in $ millions"
+        }
+      ],
+      "grounding_valid": true,
+      "grounding_rate": 1.0,
+      "grounding_issues": [],
+      "judge_label": "correct",
+      "judge_reason": "The predicted answer confirms a drop in cash and cash equivalents from $1,874 million (FY2023 year-end) to $1,093 million (Q2 FY2024), a decline of about 41.7% (~$781 million), which matches the gold answer's 'Yes, ~42% decline' (1093/1874-1). The 41.7% figure is within tolerance of the ~42% gold value, and the conclusion (yes, there was a drop) is identical.",
+      "citation_precision": 1.0,
+      "citation_judge_reason": "All five cited chunks genuinely support the claims they are attached to. [c1] and [c6] both confirm cash and cash equivalents of $1,874M (Jan 28, 2023) and $1,093M (Jul 29, 2023), validating the $781M (~41.7%) decline. [c1] confirms total cash, cash equivalents and restricted cash of $2,253M falling to $1,491M. [c3] and [c4] confirm the $762M decrease for the six months ended July 29, 2023, and the cash flow detail ($181M operating, $381M investing, $560M financing), with [c4] additionally confirming the $395M capex, $402M dividends, and $158M share repurchases. [c5] directly states management's attribution of the decrease to inventory purchases/payments timing, dividends, and capital expenditures, partially offset by earnings.",
+      "latency_ms": 16264.09,
+      "cost_usd": 0.005081,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": false,
+      "recall_at_1": 0.0,
+      "hit_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "financebench_id": "financebench_id_00460",
+      "doc_name": "BESTBUY_2024Q2_10Q",
+      "question_type": "novel-generated",
+      "question": "Was there any change in the number of Best Buy stores between Q2 of FY2024 and FY2023?",
+      "gold_answer": "Yes, there is decline in number stores by 1.32% from 982 stores in Q2 FY 2023 to 969 by the end of Q2 FY2024.",
+      "gold_justification": "969/982-1",
+      "gold_pages": [
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 17
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 15,
+          "chunk_id": "900a509a-d031-4df4-91e9-fc47dfa49302"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 17,
+          "chunk_id": "911d4bf2-5f7d-43ad-83ed-497f67236588"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 17,
+          "chunk_id": "4e248560-c541-4658-a5e9-06c6a5614b58"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 19,
+          "chunk_id": "00d127d8-409f-4757-bc89-45d44dcd0da5"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 9,
+          "chunk_id": "eac541c5-6d62-4586-b4cf-3e4dd6ffea41"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 19,
+          "chunk_id": "32857a32-7cd0-4427-89f6-4e34dbb5ce28"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 30,
+          "chunk_id": "a1b33cd4-6b31-4175-ab2c-88c84f4ae7cb"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 27,
+          "chunk_id": "405756b2-5131-45db-98dd-34cc4c6c759c"
+        }
+      ],
+      "candidate_doc_names": [
+        "BESTBUY_2024Q2_10Q"
+      ],
+      "resolution_stage": "company+year+type",
+      "sub_queries": [
+        "Best Buy Q2 FY2024 number of stores store count by segment Domestic International",
+        "Best Buy FY2023 fiscal year end number of stores store count by segment Domestic International"
+      ],
+      "predicted_answer": "Yes, total Best Buy stores decreased from 1,142 at the end of Q2 FY2023 (July 30, 2022) to 1,129 at the end of Q2 FY2024 (July 29, 2023), a decline of 13 stores [c3][c6]. Domestic stores fell from 982 to 969, while International stores remained at 160 [c3][c6].",
+      "insufficient_evidence": false,
+      "retried": false,
+      "citations": [
+        {
+          "id": "c3",
+          "chunk_id": "4e248560-c541-4658-a5e9-06c6a5614b58",
+          "document_id": "e6f005d3-15bb-4c58-b04f-34a6d48d347c",
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 17,
+          "bboxes": [
+            {
+              "h": 0.2604,
+              "w": 0.9375,
+              "x": 0.0296,
+              "y": 0.4878
+            }
+          ],
+          "section_path": "Notes to Condensed Consolidated Financial Statements > Segment Performance Summary > Domestic Segment",
+          "snippet": "| Best Buy Outlet Centers Pacific Sales Yardbird Total | 908 - 20 1 20 - 18 4 966 5  |        | (1)(1) (2) | 907 20 - 20 - 22 969         |   | 931 1 16 2 21 - 9 4 977 7  |         | (2) - - - (2)          | 930 18 21 13 982 |\n| ---------------------------------------------------- | ----------------"
+        },
+        {
+          "id": "c6",
+          "chunk_id": "32857a32-7cd0-4427-89f6-4e34dbb5ce28",
+          "document_id": "e6f005d3-15bb-4c58-b04f-34a6d48d347c",
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 19,
+          "bboxes": [
+            {
+              "h": 0.2054,
+              "w": 0.9375,
+              "x": 0.0296,
+              "y": 0.1476
+            }
+          ],
+          "section_path": "Notes to Condensed Consolidated Financial Statements > Segment Performance Summary > International Segment",
+          "snippet": "| Canada Best Buy Best Buy Mobile Total |             | 127 1 32 - 159 1     |        | - 128 - 32 - 160              | 127 - 33 - 160 -          |        | - 127 - 33 - 160 |\n| ------------------------------------- | ----------- | -------------------- | ------ | ----------------------------- | ----"
+        }
+      ],
+      "calculations": [
+        {
+          "label": "total_q2_fy2024",
+          "expr": "969 + 160",
+          "result": 1129.0,
+          "error": null,
+          "description": "Total stores at end of Q2 FY2024: Domestic 969 plus International 160."
+        },
+        {
+          "label": "total_q2_fy2023",
+          "expr": "982 + 160",
+          "result": 1142.0,
+          "error": null,
+          "description": "Total stores at end of Q2 FY2023: Domestic 982 plus International 160."
+        },
+        {
+          "label": "total_change",
+          "expr": "(969 + 160) - (982 + 160)",
+          "result": -13.0,
+          "error": null,
+          "description": "Change in total stores from Q2 FY2023 to Q2 FY2024."
+        },
+        {
+          "label": "domestic_change",
+          "expr": "969 - 982",
+          "result": -13.0,
+          "error": null,
+          "description": "Change in Domestic stores from Q2 FY2023 to Q2 FY2024."
+        },
+        {
+          "label": "international_change",
+          "expr": "160 - 160",
+          "result": 0.0,
+          "error": null,
+          "description": "Change in International stores from Q2 FY2023 to Q2 FY2024."
+        }
+      ],
+      "grounding_valid": true,
+      "grounding_rate": 1.0,
+      "grounding_issues": [],
+      "judge_label": "correct",
+      "judge_reason": "The predicted answer reaches the same conclusion as the gold answer: yes, there was a decline in Best Buy stores. It includes the exact figures cited in the gold answer (982 stores in Q2 FY2023 declining to 969 in Q2 FY2024, a 13-store decline, which corresponds to the ~1.32% decrease). The additional breakdown of total stores (1,142 to 1,129) and International stores (160) is supplementary context that does not contradict the gold answer.",
+      "citation_precision": 1.0,
+      "citation_judge_reason": "Both cited chunks genuinely support the claims. [c3] (Domestic Segment) shows Domestic store totals of 982 at July 30, 2022 (Q2 FY2023) and 969 at July 29, 2023 (Q2 FY2024), directly supporting the Domestic decline from 982 to 969. [c6] (International Segment) shows International store totals of 160 at both July 30, 2022 and July 29, 2023, supporting the claim that International stores remained at 160. The overall totals (1,142 = 982+160 and 1,129 = 969+160, a decline of 13) are directly derivable from the two cited chunks, and the period-end dates in the answer match the column headers in both passages. Both citations are appropriately placed and verifiable.",
+      "latency_ms": 68967.01,
+      "cost_usd": 0.009843,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": true,
+      "recall_at_1": 0.0,
+      "hit_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "financebench_id": "financebench_id_01902",
+      "doc_name": "BESTBUY_2024Q2_10Q",
+      "question_type": "novel-generated",
+      "question": "Which Best Buy product category performed the best (by top line) in the domestic (USA) Market during Q2 of FY2024?",
+      "gold_answer": "The entertainment segment experienced the highest growth of 9% during Q2 FY2024, primarily from gaming division.",
+      "gold_justification": null,
+      "gold_pages": [
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 18
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 13,
+          "chunk_id": "36c5f5b2-af78-481c-af2d-1648ace16c9c"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 18,
+          "chunk_id": "db64276c-3cf8-4f8f-ad61-3155083390e4"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 13,
+          "chunk_id": "3cf5d761-3c73-4e4d-a8ef-f0f8f806613a"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 17,
+          "chunk_id": "4e248560-c541-4658-a5e9-06c6a5614b58"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 17,
+          "chunk_id": "911d4bf2-5f7d-43ad-83ed-497f67236588"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 19,
+          "chunk_id": "a45242ff-337b-4b05-81cc-986e22777a64"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 14,
+          "chunk_id": "34bc6de3-877a-4f77-a7ff-9215f099c12d"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 16,
+          "chunk_id": "8ae1be9f-05ee-4956-9eac-8719be6bfab0"
+        }
+      ],
+      "candidate_doc_names": [
+        "BESTBUY_2024Q2_10Q"
+      ],
+      "resolution_stage": "company+year+type",
+      "sub_queries": [
+        "Best Buy Q2 FY2024 Domestic segment revenue by product category table",
+        "Best Buy fiscal 2024 second quarter domestic product category revenue Computing Mobile Phones Consumer Electronics Appliances Entertainment Other"
+      ],
+      "predicted_answer": "During Q2 of FY2024, the Computing and Mobile Phones category performed the best by top line in Best Buy's Domestic market, generating $3,674 million in revenue [c1].",
+      "insufficient_evidence": false,
+      "retried": false,
+      "citations": [
+        {
+          "id": "c1",
+          "chunk_id": "36c5f5b2-af78-481c-af2d-1648ace16c9c",
+          "document_id": "e6f005d3-15bb-4c58-b04f-34a6d48d347c",
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 13,
+          "bboxes": [
+            {
+              "h": 0.282,
+              "w": 0.946,
+              "x": 0.026,
+              "y": 0.346
+            }
+          ],
+          "section_path": "Notes to Condensed Consolidated Financial Statements > 11. Segments",
+          "snippet": "|                               | Three Months Ended |               | Six Months Ended |               |\n| ----------------------------- | ------------------ | ------------- | ---------------- | ------------- |\n|                               | July 29, 2023      | July 30, 2022 | July 29, 2023    "
+        }
+      ],
+      "calculations": [],
+      "grounding_valid": true,
+      "grounding_rate": 1.0,
+      "grounding_issues": [],
+      "judge_label": "incorrect",
+      "judge_reason": "The predicted answer identifies Computing and Mobile Phones as the best-performing category (citing its $3,674 million in revenue, i.e., the largest category by absolute revenue), while the gold answer identifies the Entertainment segment as the best performer, having experienced the highest growth of 9% (driven primarily by the gaming division). These are contradictory conclusions about which category performed best in Best Buy's Domestic market in Q2 FY2024, so the prediction does not match the gold answer.",
+      "citation_precision": 1.0,
+      "citation_judge_reason": "The cited table from Best Buy's FY2024 Q2 10-Q (p.13) directly supports all claims: it shows Computing and Mobile Phones Domestic revenue of $3,674 million for the three months ended July 29, 2023 (Q2 FY2024), and this figure is the highest among all Domestic product categories (vs. Consumer Electronics $2,658M, Appliances $1,384M, Services $550M, Entertainment $544M), confirming it performed best by top line.",
+      "latency_ms": 13142.81,
+      "cost_usd": 0.004759,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": true,
+      "recall_at_1": 0.0,
+      "hit_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "financebench_id": "financebench_id_00822",
+      "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+      "question_type": "novel-generated",
+      "question": "Were there any board member nominees who had substantially more votes against joining than the other nominees?",
+      "gold_answer": "Yes, his name is Richard A. Johnson",
+      "gold_justification": "Richard A. Johnson had roughly 16.1 million votes against him joining whereas the maximum votes against joining among all other candidates was roughly 6.1 million.",
+      "gold_pages": [
+        {
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2,
+          "chunk_id": "208f0944-bcb4-47bf-922f-7c19865ded9b"
+        },
+        {
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2,
+          "chunk_id": "7a249f72-02bf-47ec-bdce-a959ca9a3966"
+        },
+        {
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2,
+          "chunk_id": "20361d3e-0d9f-4685-ae9a-9ec7a3c77003"
+        },
+        {
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2,
+          "chunk_id": "fc31a4ee-444b-4c67-bdb0-0f20e099f737"
+        },
+        {
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2,
+          "chunk_id": "88fb314c-94a5-41d4-a819-ea9485cedf33"
+        },
+        {
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2,
+          "chunk_id": "8978552b-0c20-49d2-aed6-2561ed6c0a14"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 1,
+          "chunk_id": "a7c52f27-45d9-4a14-80ef-a4174338ebf3"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 71,
+          "chunk_id": "f9304148-5487-4ade-ae84-ccb12877708e"
+        }
+      ],
+      "candidate_doc_names": [
+        "BESTBUY_2024Q2_10Q",
+        "FOOTLOCKER_2022_8K_dated-2022-05-20",
+        "GENERALMILLS_2019_10K",
+        "NETFLIX_2015_10K",
+        "ULTABEAUTY_2023Q4_EARNINGS"
+      ],
+      "resolution_stage": "whole_corpus_fallback",
+      "sub_queries": [
+        "annual meeting of stockholders election of directors voting results votes for votes against withheld broker non-votes for each board nominee",
+        "Item 5.07 submission of matters to a vote of security holders director nominees votes withheld against comparison"
+      ],
+      "predicted_answer": "Yes, Richard A. Johnson had substantially more votes against joining the board than the other nominees, receiving 16,105,005 votes against [c1]. In comparison, the other nominees received between 294,935 and 6,074,467 votes against [c1].",
+      "insufficient_evidence": false,
+      "retried": false,
+      "citations": [
+        {
+          "id": "c1",
+          "chunk_id": "208f0944-bcb4-47bf-922f-7c19865ded9b",
+          "document_id": "d3698fba-d257-44d2-9a8e-e680b95f21ce",
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "page_number": 2,
+          "bboxes": [
+            {
+              "h": 0.143,
+              "w": 0.919,
+              "x": 0.024,
+              "y": 0.213
+            }
+          ],
+          "section_path": "Foot Locker, Inc. > Item 5.07. Submission of Matters to a Vote of Security Holders.",
+          "snippet": "| Name                | Votes For  | Votes Against | Abstentions | Broker Non-Votes |\n| ------------------- | ---------- | ------------- | ----------- | ---------------- |\n| Virginia C. Drosos  | 59,657,810 | 294,935       | 10,714,238  | 6,884,223        |\n| Alan D. Feldman     | 54,760,830 | 5,184"
+        }
+      ],
+      "calculations": [],
+      "grounding_valid": true,
+      "grounding_rate": 1.0,
+      "grounding_issues": [],
+      "judge_label": "correct",
+      "judge_reason": "The predicted answer matches the gold answer. Both identify Richard A. Johnson as the nominee with substantially more votes against joining (16,105,005 \u2248 16.1 million, matching the gold justification), while all other nominees received far fewer votes against (max ~6.07 million, matching the gold's ~6.1 million). The conclusion and factual details are identical; the inline citation marker [c1] is ignored per evaluation rules.",
+      "citation_precision": 1.0,
+      "citation_judge_reason": "The cited table fully supports both claims: Richard A. Johnson received 16,105,005 votes against, which is substantially more than any other nominee, and the other nominees' votes against range from 294,935 (Virginia C. Drosos) to 6,074,467 (Dona D. Young), exactly as stated.",
+      "latency_ms": 17829.37,
+      "cost_usd": 0.003307,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": false,
+      "recall_at_1": 1.0,
+      "hit_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "financebench_id": "financebench_id_04103",
+      "doc_name": "GENERALMILLS_2019_10K",
+      "question_type": "metrics-generated",
+      "question": "What is the FY2019 cash conversion cycle (CCC) for General Mills? CCC is defined as: DIO + DSO - DPO. DIO is defined as: 365 * (average inventory between FY2018 and FY2019) / (FY2019 COGS). DSO is defined as: 365 * (average accounts receivable between FY2018 and FY2019) / (FY2019 Revenue). DPO is defined as: 365 * (average accounts payable between FY2018 and FY2019) / (FY2019 COGS + change in inventory between FY2018 and FY2019). Round your answer to two decimal places. Address the question by using the line items and information shown within the income statement and the balance sheet.",
+      "gold_answer": "-3.7",
+      "gold_justification": "The metric in question was calculated using other simpler metrics. The various simpler metrics (from the current and, if relevant, previous fiscal year(s)) used were:\n\nMetric 1: Accounts payable. This metric was located in the 10K as a single line item named: Accounts payable.\n\nMetric 2: Accounts receivable, net. This metric was located in the 10K as a single line item named: Receivables.\n\nMetric 3: Cost of goods sold. This metric was located in the 10K as a single line item named: Cost of sales.\n\nMetric 4: Total revenue. This metric was located in the 10K as a single line item named: Net sales.\n\nMetric 5: Inventories. This metric was located in the 10K as a single line item named: Inventories.",
+      "gold_pages": [
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 53
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 55
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 103,
+          "chunk_id": "87427a4f-515f-467f-9af7-7a038735141f"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 55,
+          "chunk_id": "ee2a843d-51d9-47c2-bcee-8e65423f1edf"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 103,
+          "chunk_id": "425325b7-81c2-4446-aae5-a739b335fcd9"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 58,
+          "chunk_id": "0e88f81c-197c-4a6f-ac9e-270e23e6b68a"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 53,
+          "chunk_id": "98d82f15-6991-4f80-bdc5-50f08e3fe923"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 57,
+          "chunk_id": "a4d4ab00-df9c-40da-80e5-aa03b09b1fb2"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 54,
+          "chunk_id": "03ab3b72-2b98-48ef-b125-fb030e996a76"
+        },
+        {
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 55,
+          "chunk_id": "19cf3bba-f2c8-41ea-8c65-fa09ca0b21c4"
+        }
+      ],
+      "candidate_doc_names": [
+        "GENERALMILLS_2019_10K"
+      ],
+      "resolution_stage": "company+year+type",
+      "sub_queries": [
+        "General Mills FY2019 10-K consolidated income statement net sales revenue cost of goods sold cost of sales",
+        "General Mills FY2019 and FY2018 10-K consolidated balance sheet inventories accounts receivable accounts payable"
+      ],
+      "predicted_answer": "General Mills' FY2019 (fiscal year ended May 26, 2019) cash conversion cycle is approximately **-3.70 days**.\n\nInputs (in millions): FY2019 net sales of $16,865.2 and cost of sales of $11,108.4 [c5]; inventories of $1,559.3 (May 26, 2019) vs. $1,642.2 (May 27, 2018), receivables of $1,679.7 vs. $1,684.2, and accounts payable of $2,854.1 vs. $2,746.2 [c2][c1][c3].\n\n- Average inventory = $1,600.75, giving DIO = 365 \u00d7 1,600.75 / 11,108.4 \u2248 52.60 days [c2][c5].\n- Average receivables = $1,681.95, giving DSO = 365 \u00d7 1,681.95 / 16,865.2 \u2248 36.40 days [c2][c5].\n- Inventory change = 1,559.3 \u2212 1,642.2 = \u221282.9, so purchases = 11,108.4 \u2212 82.9 = 11,025.5; average payables = $2,800.15, giving DPO = 365 \u00d7 2,800.15 / 11,025.5 \u2248 92.70 days [c2][c5].\n\nCCC = 52.60 + 36.40 \u2212 92.70 \u2248 \u22123.70 days, i.e., General Mills collects from customers and turns inventory slightly faster than it pays suppliers, so suppliers effectively fund its working capital [c2][c5].",
+      "insufficient_evidence": false,
+      "retried": false,
+      "citations": [
+        {
+          "id": "c5",
+          "chunk_id": "98d82f15-6991-4f80-bdc5-50f08e3fe923",
+          "document_id": "3f484ac4-5d08-4ef5-b3e8-51b738f16bb2",
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 53,
+          "bboxes": [
+            {
+              "h": 0.4017,
+              "w": 0.805,
+              "x": 0.045,
+              "y": 0.1243
+            }
+          ],
+          "section_path": "Report of Independent Registered Public Accounting Firm > Consolidated Statements of Earnings",
+          "snippet": "|                                                                                          | Fiscal Year |            |            |\n| ---------------------------------------------------------------------------------------- | ----------- | ---------- | ---------- |\n|                                 "
+        },
+        {
+          "id": "c2",
+          "chunk_id": "ee2a843d-51d9-47c2-bcee-8e65423f1edf",
+          "document_id": "3f484ac4-5d08-4ef5-b3e8-51b738f16bb2",
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 55,
+          "bboxes": [
+            {
+              "h": 0.5117,
+              "w": 0.804,
+              "x": 0.046,
+              "y": 0.1243
+            }
+          ],
+          "section_path": "Consolidated Balance Sheets > GENERAL MILLS, INC. AND SUBSIDIARIES",
+          "snippet": "|                                                              | May 26, 2019 | May 27, 2018 |\n| ------------------------------------------------------------ | ------------ | ------------ |\n| ASSETS                                                       |              |              |\n| Current asset"
+        },
+        {
+          "id": "c1",
+          "chunk_id": "87427a4f-515f-467f-9af7-7a038735141f",
+          "document_id": "3f484ac4-5d08-4ef5-b3e8-51b738f16bb2",
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 103,
+          "bboxes": [
+            {
+              "h": 0.112,
+              "w": 0.678,
+              "x": 0.047,
+              "y": 0.547
+            }
+          ],
+          "section_path": "Notes to Consolidated Financial Statements > NOTE 17. SUPPLEMENTAL INFORMATION",
+          "snippet": "| In Millions                       | May 26, 2019 | May 27, 2018 |\n| --------------------------------- | ------------ | ------------ |\n| Inventories:                      |              |              |\n| Raw materials and packaging       | $ 434.9      | $ 400.0      |\n| Finished goods            "
+        },
+        {
+          "id": "c3",
+          "chunk_id": "425325b7-81c2-4446-aae5-a739b335fcd9",
+          "document_id": "3f484ac4-5d08-4ef5-b3e8-51b738f16bb2",
+          "doc_name": "GENERALMILLS_2019_10K",
+          "page_number": 103,
+          "bboxes": [
+            {
+              "h": 0.0832,
+              "w": 0.678,
+              "x": 0.047,
+              "y": 0.4508
+            }
+          ],
+          "section_path": "Notes to Consolidated Financial Statements > NOTE 17. SUPPLEMENTAL INFORMATION",
+          "snippet": "| In Millions                          | May 26, 2019 | May 27, 2018 |\n| ------------------------------------ | ------------ | ------------ |\n| Receivables:                         |              |              |\n| Customers                            | $ 1,708.5    | $ 1,712.6    |\n| Less allowance"
+        }
+      ],
+      "calculations": [
+        {
+          "label": "avg_inventory",
+          "expr": "(1559.3 + 1642.2) / 2",
+          "result": 1600.75,
+          "error": null,
+          "description": "Average of FY2019 and FY2018 inventories (millions)"
+        },
+        {
+          "label": "DIO",
+          "expr": "365 * avg_inventory / 11108.4",
+          "result": 52.597471282993055,
+          "error": null,
+          "description": "Days inventory outstanding using FY2019 cost of sales"
+        },
+        {
+          "label": "avg_receivables",
+          "expr": "(1679.7 + 1684.2) / 2",
+          "result": 1681.95,
+          "error": null,
+          "description": "Average of FY2019 and FY2018 receivables (millions)"
+        },
+        {
+          "label": "DSO",
+          "expr": "365 * avg_receivables / 16865.2",
+          "result": 36.40109515451936,
+          "error": null,
+          "description": "Days sales outstanding using FY2019 net sales"
+        },
+        {
+          "label": "inventory_change",
+          "expr": "1559.3 - 1642.2",
+          "result": -82.90000000000009,
+          "error": null,
+          "description": "Change in inventory FY2018 to FY2019 (millions)"
+        },
+        {
+          "label": "purchases",
+          "expr": "11108.4 + inventory_change",
+          "result": 11025.5,
+          "error": null,
+          "description": "COGS plus change in inventory (implied purchases)"
+        },
+        {
+          "label": "avg_payables",
+          "expr": "(2854.1 + 2746.2) / 2",
+          "result": 2800.1499999999996,
+          "error": null,
+          "description": "Average of FY2019 and FY2018 accounts payable (millions)"
+        },
+        {
+          "label": "DPO",
+          "expr": "365 * avg_payables / purchases",
+          "result": 92.69917464060586,
+          "error": null,
+          "description": "Days payable outstanding"
+        },
+        {
+          "label": "CCC",
+          "expr": "round(DIO + DSO - DPO, 2)",
+          "result": -3.7,
+          "error": null,
+          "description": "Cash conversion cycle = DIO + DSO - DPO, rounded to two decimals"
+        }
+      ],
+      "grounding_valid": true,
+      "grounding_rate": 1.0,
+      "grounding_issues": [],
+      "judge_label": "correct",
+      "judge_reason": "The predicted answer computes the FY2019 cash conversion cycle for General Mills as approximately -3.70 days, which matches the gold answer of -3.7 exactly. The calculation uses the correct line items (net sales, cost of sales, inventories, receivables, accounts payable) from the income statement and balance sheet, applies the specified formulas (DIO + DSO - DPO with averages between FY2018 and FY2019, and DPO based on COGS plus change in inventory), and arrives at the same numeric conclusion within tolerance.",
+      "citation_precision": 1.0,
+      "citation_judge_reason": "All four cited chunks genuinely support the claims they are attached to. [c5] contains the FY2019 net sales ($16,865.2) and cost of sales ($11,108.4) used in the DIO, DSO, and DPO calculations. [c2] contains all balance sheet figures cited: inventories ($1,559.3 vs $1,642.2), receivables ($1,679.7 vs $1,684.2), and accounts payable ($2,854.1 vs $2,746.2). [c1] corroborates the inventory totals ($1,559.3 and $1,642.2) via the Note 17 inventory breakdown. [c3] corroborates the receivables totals ($1,679.7 and $1,684.2) via the Note 17 receivables breakdown. The underlying data in each citation matches the figures used in the answer, and the derived calculations (averages, DIO \u2248 52.60, DSO \u2248 36.40, DPO \u2248 92.70, CCC \u2248 -3.70) are arithmetically consistent with the cited data.",
+      "latency_ms": 23986.74,
+      "cost_usd": 0.005045,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": true,
+      "recall_at_1": 0.0,
+      "hit_at_1": 0.0,
+      "recall_at_3": 0.5,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "financebench_id": "financebench_id_04458",
+      "doc_name": "NETFLIX_2015_10K",
+      "question_type": "metrics-generated",
+      "question": "We want to calculate a financial metric. Please help us compute it by basing your answers off of the statement of income and the statement of cash flows. Here's the question: what is the FY2015 unadjusted EBITDA % margin for Netflix? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement).",
+      "gold_answer": "5.4%",
+      "gold_justification": "The metric in question was calculated using other simpler metrics. The various simpler metrics (from the current and, if relevant, previous fiscal year(s)) used were:\n\nMetric 1: Depreciation and amortization. This metric was located in the 10K as a single line item named: Depreciation and amortization of property, equipment and intangibles.\n\nMetric 2: Unadjusted operating income. This metric was located in the 10K as a single line item named: Operating income.\n\nMetric 3: Total revenue. This metric was located in the 10K as a single line item named: Revenues.",
+      "gold_pages": [
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 40
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 42
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 40,
+          "chunk_id": "959d59a1-bee6-46cb-88f8-3f14ffdbeccd"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 17,
+          "chunk_id": "25ccbba2-6efd-48ae-84bf-41b31d1c4bd0"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 42,
+          "chunk_id": "144e8d49-50a4-4033-9ef7-23ee09ea9713"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 61,
+          "chunk_id": "44c0bf63-7ab9-4a16-87be-019049aba5b3"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 63,
+          "chunk_id": "498bda1c-17c3-4a11-9234-77c71678f938"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 19,
+          "chunk_id": "1cf275e4-94fb-4aca-a5d1-fcb70c020218"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 16,
+          "chunk_id": "e5be5e33-3d96-4ed9-a95c-e9fa7dc1a1d0"
+        },
+        {
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 17,
+          "chunk_id": "13eefcf3-8fa1-4cfc-a949-9b62d1977959"
+        }
+      ],
+      "candidate_doc_names": [
+        "NETFLIX_2015_10K"
+      ],
+      "resolution_stage": "company+year+type",
+      "sub_queries": [
+        "Netflix FY2015 consolidated statement of income revenues and operating income",
+        "Netflix FY2015 consolidated statement of cash flows depreciation and amortization"
+      ],
+      "predicted_answer": "**FY2015 unadjusted EBITDA margin \u2248 56.8%**\n\n**Step 1 \u2013 Unadjusted operating income (income statement):** Netflix reported FY2015 operating income of $305,826 thousand on revenues of $6,779,511 thousand [c1].\n\n**Step 2 \u2013 D&A per the cash flow statement:** The FY2015 statement of cash flows lists amortization of streaming content assets of $3,405,382 thousand, amortization of DVD content assets of $79,380 thousand, and depreciation and amortization of property, equipment and intangibles of $62,283 thousand [c3]. Total D&A = $3,547,045 thousand [c3].\n\n**Step 3 \u2013 Unadjusted EBITDA:** $305,826 + $3,547,045 = $3,852,871 thousand [c1][c3].\n\n**Step 4 \u2013 Margin:** $3,852,871 \u00f7 $6,779,511 = 56.83% [c1][c3].\n\nNote: this figure is dominated by streaming content amortization, which is the largest non-cash add-back in Netflix's cash flow statement [c3]; no stock-based compensation or other non-cash items were added back, since the calculation is unadjusted [c3].",
+      "insufficient_evidence": false,
+      "retried": false,
+      "citations": [
+        {
+          "id": "c1",
+          "chunk_id": "959d59a1-bee6-46cb-88f8-3f14ffdbeccd",
+          "document_id": "595abd5f-1e5b-4af4-a175-a26cb9c26507",
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 40,
+          "bboxes": [
+            {
+              "h": 0.373,
+              "w": 0.949,
+              "x": 0.025,
+              "y": 0.124
+            }
+          ],
+          "section_path": "NETFLIX, INC. > CONSOLIDATED STATEMENTS OF OPERATIONS",
+          "snippet": "|                                             | Year ended December 31, |             |             |\n| ------------------------------------------- | ----------------------- | ----------- | ----------- |\n|                                             | 2015                    | 2014        | 2013    "
+        },
+        {
+          "id": "c3",
+          "chunk_id": "144e8d49-50a4-4033-9ef7-23ee09ea9713",
+          "document_id": "595abd5f-1e5b-4af4-a175-a26cb9c26507",
+          "doc_name": "NETFLIX_2015_10K",
+          "page_number": 42,
+          "bboxes": [
+            {
+              "h": 0.791,
+              "w": 0.949,
+              "x": 0.024,
+              "y": 0.113
+            }
+          ],
+          "section_path": "NETFLIX, INC. > CONSOLIDATED STATEMENTS OF CASH FLOWS",
+          "snippet": "|                                                                                             | Year Ended December 31, |             |             |\n| ------------------------------------------------------------------------------------------- | ----------------------- | ----------- | ----------- |\n"
+        }
+      ],
+      "calculations": [
+        {
+          "label": "total_DA",
+          "expr": "3405382 + 79380 + 62283",
+          "result": 3547045.0,
+          "error": null,
+          "description": "FY2015 D&A from cash flow statement: streaming content amortization + DVD content amortization + depreciation/amortization of property, equipment and intangibles (in $ thousands)"
+        },
+        {
+          "label": "unadjusted_EBITDA",
+          "expr": "305826 + total_DA",
+          "result": 3852871.0,
+          "error": null,
+          "description": "Unadjusted operating income plus total D&A (in $ thousands)"
+        },
+        {
+          "label": "ebitda_margin_pct",
+          "expr": "round(unadjusted_EBITDA / 6779511 * 100, 2)",
+          "result": 56.83,
+          "error": null,
+          "description": "Unadjusted EBITDA divided by FY2015 revenues, expressed as a percentage"
+        }
+      ],
+      "grounding_valid": true,
+      "grounding_rate": 1.0,
+      "grounding_issues": [],
+      "judge_label": "incorrect",
+      "judge_reason": "The predicted answer of 56.8% is far outside the \u00b11% tolerance of the gold answer of 5.4%. The discrepancy arises from the definition of D&A used: the gold calculation uses only the cash flow statement line item 'Depreciation and amortization of property, equipment and intangibles' (~$62,283K), giving EBITDA of ~$368,109K ($305,826K operating income + $62,283K D&A) and a margin of ~5.4% on revenues of $6,779,511K. The predicted answer instead adds back amortization of streaming content assets ($3,405,382K) and DVD content assets ($79,380K), which are content cost amortization items rather than the D&A line item specified in the gold justification, inflating EBITDA to $3,852,871K and the margin to 56.83%. This contradicts the gold answer.",
+      "citation_precision": 1.0,
+      "citation_judge_reason": "Both cited chunks genuinely support the claims referencing them. [c1] (Consolidated Statements of Operations) directly confirms FY2015 revenues of $6,779,511 thousand and operating income of $305,826 thousand, as cited in Steps 1, 3, and 4. [c3] (Consolidated Statements of Cash Flows) directly confirms the three D&A line items cited (amortization of streaming content assets $3,405,382; amortization of DVD content assets $79,380; depreciation and amortization of property, equipment and intangibles $62,283), which sum correctly to $3,547,045. The arithmetic checks out: $305,826 + $3,547,045 = $3,852,871, and $3,852,871 / $6,779,511 \u2248 56.83%. [c3] also supports the note that streaming content amortization is the largest non-cash add-back and that stock-based compensation ($124,725) and other non-cash items exist as line items but were excluded from the unadjusted calculation.",
+      "latency_ms": 18455.93,
+      "cost_usd": 0.005838,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": true,
+      "recall_at_1": 0.5,
+      "hit_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "financebench_id": "financebench_id_00601",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question": "What drove the reduction in SG&A expense as a percent of net sales in FY2023?",
+      "gold_answer": "Lower marketing expenses and leverage of incentive compensation due to higher sales. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+      "gold_justification": "Fiscal 2022 = FY2023. Fiscal 2021 = FY2022.",
+      "gold_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "chunk_id": "ebcf6016-414e-4909-ae8a-a85b95dac56a"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "chunk_id": "883e16ab-c137-4d8d-a82b-8c70ab14f0ed"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "14437c60-7673-4944-89b0-aba69d4bc44a"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 6,
+          "chunk_id": "6eca8374-0ad0-47dc-a986-4a77e6da3125"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 6,
+          "chunk_id": "7348c0ec-9ed1-4c94-b934-c3c56cea8470"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 16,
+          "chunk_id": "e1406cbb-db3a-4739-84ec-21971eeb6f0e"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 18,
+          "chunk_id": "2de84bae-36c5-4936-bcf8-8ea21c542e35"
+        },
+        {
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "page_number": 19,
+          "chunk_id": "a45242ff-337b-4b05-81cc-986e22777a64"
+        }
+      ],
+      "candidate_doc_names": [
+        "BESTBUY_2024Q2_10Q",
+        "FOOTLOCKER_2022_8K_dated-2022-05-20",
+        "GENERALMILLS_2019_10K",
+        "NETFLIX_2015_10K",
+        "ULTABEAUTY_2023Q4_EARNINGS"
+      ],
+      "resolution_stage": "whole_corpus_fallback",
+      "sub_queries": [
+        "FY2023 MD&A selling general and administrative SG&A expense as a percent of net sales reduction drivers",
+        "FY2023 SG&A expense decreased as percentage of net sales reasons cost reductions operating leverage"
+      ],
+      "predicted_answer": "For Ulta Beauty\u2019s 52 weeks ended January 28, 2023, which the company labels fiscal 2022, SG&A as a percent of net sales decreased to 23.5% from 23.9%, primarily due to lower marketing expenses and leverage of incentive compensation from higher sales, partially offset by corporate-overhead deleverage from strategic investments and store payroll/benefits deleverage from wage investments. [c1][c3]",
+      "insufficient_evidence": false,
+      "retried": false,
+      "citations": [
+        {
+          "id": "c1",
+          "chunk_id": "ebcf6016-414e-4909-ae8a-a85b95dac56a",
+          "document_id": "8b932bf3-4660-48bc-a5c1-6fc4ec412b3a",
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "bboxes": [
+            {
+              "h": 0.3749,
+              "w": 0.7749,
+              "x": 0.123,
+              "y": 0.5685
+            }
+          ],
+          "section_path": "Ulta Beauty Announces Fourth Quarter Fiscal 2022 Results > For the Full Year of Fiscal 2022",
+          "snippet": "* Net sales increased 18.3% to $10.2 billion compared to $8.6 billion in fiscal 2021, primarily due to the favorable impact from the continued resilience of the beauty category, retail price increases, the impact of new brands and product innovation, increased social occasions, and fewer COVID-19 li"
+        },
+        {
+          "id": "c3",
+          "chunk_id": "14437c60-7673-4944-89b0-aba69d4bc44a",
+          "document_id": "8b932bf3-4660-48bc-a5c1-6fc4ec412b3a",
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "bboxes": [
+            {
+              "h": 0.156,
+              "w": 0.81,
+              "x": 0.095,
+              "y": 0.44
+            }
+          ],
+          "section_path": "Ulta Beauty Announces Fourth Quarter Fiscal 2022 Results > Net Sales of $3.2 Billion Compared to $2.7 Billion in the Year-Ago Quarter > Net Income of $340.8 Million or $6.68 Per Diluted Share",
+          "snippet": "|                                                 | 13 Weeks Ended   |                  |                  | 52 Weeks Ended   |                  |                  |\n| ----------------------------------------------- | ---------------- | ---------------- | ---------------- | ---------------- | ------"
+        }
+      ],
+      "calculations": [],
+      "grounding_valid": true,
+      "grounding_rate": 1.0,
+      "grounding_issues": [],
+      "judge_label": "correct",
+      "judge_reason": "The predicted answer identifies the same primary drivers as the gold answer: lower marketing expenses and leverage of incentive compensation due to higher sales. It also correctly applies the same fiscal-calendar interpretation (52 weeks ended January 28, 2023, which the company calls fiscal 2022). The additional detail about partially offsetting factors (corporate overhead and store payroll deleverage) is supplementary context and does not contradict the gold answer's conclusion.",
+      "citation_precision": 1.0,
+      "citation_judge_reason": "Both cited chunks support the sentence. [c1] directly states that for fiscal 2022 (52 weeks ended January 28, 2023), SG&A as a percentage of net sales decreased to 23.5% from 23.9%, with the exact drivers cited (lower marketing expenses, incentive compensation leverage, offset by corporate overhead and store payroll/benefits deleverage). [c3] corroborates the figures via the table showing 52-week SG&A of $2,395.3M against net sales of $10,208.6M (\u224823.5%) versus $2,061.5M against $8,630.9M (\u224823.9%) for the prior year, confirming the period framing and the percentages.",
+      "latency_ms": 20616.87,
+      "cost_usd": 0.005902,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": false,
+      "recall_at_1": 1.0,
+      "hit_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "financebench_id": "financebench_id_00603",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question": "What drove the increase in Ulta Beauty's merchandise inventories balance at end of FY2023?",
+      "gold_answer": "Increase in Merchandise inventories balance was driven by the opening of 47 new stores. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+      "gold_justification": "Fiscal 2022 = FY2023. Fiscal 2021 = FY2022.",
+      "gold_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3,
+          "chunk_id": "ae75b367-9b69-410e-b4ec-fcb41659f985"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 7,
+          "chunk_id": "b7038311-104b-42ae-9d90-310db6b715d8"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 8,
+          "chunk_id": "62568bcd-f8a3-404e-a9f3-a98bc7461d7d"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "chunk_id": "ebcf6016-414e-4909-ae8a-a85b95dac56a"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "chunk_id": "883e16ab-c137-4d8d-a82b-8c70ab14f0ed"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "3ffaf836-6370-485c-a3f1-f41fd7aeaeda"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "db82ab52-b506-485c-9536-25039cc95a48"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3,
+          "chunk_id": "fe0d60ca-9002-45ca-97f1-dfe56b279393"
+        }
+      ],
+      "candidate_doc_names": [
+        "ULTABEAUTY_2023Q4_EARNINGS"
+      ],
+      "resolution_stage": "company+year",
+      "sub_queries": [
+        "Ulta Beauty FY2023 10-K merchandise inventories balance increase drivers end of fiscal 2023",
+        "Ulta Beauty FY2023 MD&A liquidity working capital merchandise inventories increased due to"
+      ],
+      "predicted_answer": "The increase in Ulta Beauty's merchandise inventories at the end of the period ending January 28, 2023 (which the company labels as fiscal 2022) was primarily driven by the opening of 47 new stores, inventory to support new brand launches and brand expansions, and inventory cost increases [c1][c7].",
+      "insufficient_evidence": false,
+      "retried": false,
+      "citations": [
+        {
+          "id": "c1",
+          "chunk_id": "ae75b367-9b69-410e-b4ec-fcb41659f985",
+          "document_id": "8b932bf3-4660-48bc-a5c1-6fc4ec412b3a",
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3,
+          "bboxes": [
+            {
+              "h": 0.0302,
+              "w": 0.741,
+              "x": 0.099,
+              "y": 0.1906
+            },
+            {
+              "h": 0.0842,
+              "w": 0.7857,
+              "x": 0.0993,
+              "y": 0.2418
+            }
+          ],
+          "section_path": "Ulta Beauty Announces Fourth Quarter Fiscal 2022 Results > Balance Sheet",
+          "snippet": "Cash and cash equivalents at the end of the fourth quarter of fiscal 2022 were $737.9 million.\n\nMerchandise inventories, net at the end of the fourth quarter of fiscal 2022 totaled $1.6 billion compared to $1.5 billion at the end of the fourth quarter of fiscal 2021. The $104.2 million increase was "
+        },
+        {
+          "id": "c7",
+          "chunk_id": "db82ab52-b506-485c-9536-25039cc95a48",
+          "document_id": "8b932bf3-4660-48bc-a5c1-6fc4ec412b3a",
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "bboxes": [
+            {
+              "h": 0.0688,
+              "w": 0.799,
+              "x": 0.097,
+              "y": 0.3562
+            }
+          ],
+          "section_path": "Ulta Beauty Announces Fourth Quarter Fiscal 2022 Results > Net Sales of $3.2 Billion Compared to $2.7 Billion in the Year-Ago Quarter > Net Income of $340.8 Million or $6.68 Per Diluted Share",
+          "snippet": "BOLINGBROOK, Ill. --(BUSINESS WIRE)-- Ulta Beauty, Inc. (NASDAQ: ULTA) today announced financial results for the thirteen-week period (\u201cfourth quarter\u201d) and fifty-two-week period (\u201cfiscal year\u201d) ended January 28, 2023 compared to the same periods ended January 29, 2022."
+        }
+      ],
+      "calculations": [],
+      "grounding_valid": true,
+      "grounding_rate": 1.0,
+      "grounding_issues": [],
+      "judge_label": "correct",
+      "judge_reason": "The predicted answer identifies the opening of 47 new stores as the primary driver of the increase in merchandise inventories, matching the gold answer's key fact. It also correctly handles the fiscal calendar clarification (period ended January 28, 2023, labeled by the company as fiscal 2022). The additional factors mentioned (brand launches/expansions and inventory cost increases) are supplementary details consistent with the company's actual disclosure and do not contradict the gold answer.",
+      "citation_precision": 1.0,
+      "citation_judge_reason": "Citation [c1] directly supports the core claim, stating the $104.2 million merchandise inventory increase was primarily due to the opening of 47 new stores, inventory to support new brand launches and brand expansions, and inventory cost increases. Citation [c7] supports the contextual claim that the period ended January 28, 2023 is labeled by the company as fiscal 2022 (fourth quarter fiscal 2022), as shown in the passage header and text. Both cited chunks genuinely support the sentence citing them.",
+      "latency_ms": 15608.56,
+      "cost_usd": 0.005219,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": true,
+      "recall_at_1": 1.0,
+      "hit_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "financebench_id": "financebench_id_00605",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question": "What percent of Ulta Beauty's total spend on stock repurchases for FY 2023 occurred in Q4 of FY2023?",
+      "gold_answer": "36%. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+      "gold_justification": "Fiscal 2022 = FY2023. Fiscal 2021 = FY2022. Percent spent in Q4 of FY2023 = Amount spent in Q4 of FY2023/Total amount spent in FY2023*100 =$328.1 million /$900 million * 100 = 36%",
+      "gold_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3,
+          "chunk_id": "fe0d60ca-9002-45ca-97f1-dfe56b279393"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3,
+          "chunk_id": "0e91c1cf-a4c9-46d2-bac7-9177df747378"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 8,
+          "chunk_id": "62568bcd-f8a3-404e-a9f3-a98bc7461d7d"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "db82ab52-b506-485c-9536-25039cc95a48"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "14437c60-7673-4944-89b0-aba69d4bc44a"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 6,
+          "chunk_id": "6eca8374-0ad0-47dc-a986-4a77e6da3125"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 6,
+          "chunk_id": "7348c0ec-9ed1-4c94-b934-c3c56cea8470"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "chunk_id": "883e16ab-c137-4d8d-a82b-8c70ab14f0ed"
+        }
+      ],
+      "candidate_doc_names": [
+        "ULTABEAUTY_2023Q4_EARNINGS"
+      ],
+      "resolution_stage": "company+year+type",
+      "sub_queries": [
+        "Ulta Beauty FY 2023 total stock repurchases common stock repurchased annual cash flow statement share repurchase program 10-K",
+        "Ulta Beauty Q4 FY 2023 stock repurchases fourth quarter fiscal 2023 issuer purchases of equity securities shares repurchased amount spent"
+      ],
+      "predicted_answer": "For the fiscal year ended January 28, 2023 (Ulta\u2019s fiscal 2022), the fourth quarter\u2019s $328.1 million of stock repurchases represented 36.5% of the $900.0 million full-year total. [c2][c4]",
+      "insufficient_evidence": false,
+      "retried": false,
+      "citations": [
+        {
+          "id": "c2",
+          "chunk_id": "0e91c1cf-a4c9-46d2-bac7-9177df747378",
+          "document_id": "8b932bf3-4660-48bc-a5c1-6fc4ec412b3a",
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3,
+          "bboxes": [
+            {
+              "h": 0.0833,
+              "w": 0.7992,
+              "x": 0.0988,
+              "y": 0.3808
+            }
+          ],
+          "section_path": "Ulta Beauty Announces Fourth Quarter Fiscal 2022 Results > Share Repurchase Program",
+          "snippet": "During the fourth quarter of fiscal 2022, the Company repurchased 722,457 shares of its common stock at a cost of $328.1 million. During fiscal 2022, the Company repurchased 2.2 million shares of its common stock at a cost of $900.0 million. As of January 28, 2023, $1.1 billion remained available un"
+        },
+        {
+          "id": "c4",
+          "chunk_id": "db82ab52-b506-485c-9536-25039cc95a48",
+          "document_id": "8b932bf3-4660-48bc-a5c1-6fc4ec412b3a",
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "bboxes": [
+            {
+              "h": 0.0688,
+              "w": 0.799,
+              "x": 0.097,
+              "y": 0.3562
+            }
+          ],
+          "section_path": "Ulta Beauty Announces Fourth Quarter Fiscal 2022 Results > Net Sales of $3.2 Billion Compared to $2.7 Billion in the Year-Ago Quarter > Net Income of $340.8 Million or $6.68 Per Diluted Share",
+          "snippet": "BOLINGBROOK, Ill. --(BUSINESS WIRE)-- Ulta Beauty, Inc. (NASDAQ: ULTA) today announced financial results for the thirteen-week period (\u201cfourth quarter\u201d) and fifty-two-week period (\u201cfiscal year\u201d) ended January 28, 2023 compared to the same periods ended January 29, 2022."
+        }
+      ],
+      "calculations": [
+        {
+          "label": "q4_repurchase_pct",
+          "expr": "round(328.1 / 900.0 * 100, 1)",
+          "result": 36.5,
+          "error": null,
+          "description": "Fourth-quarter repurchase cost divided by full-year repurchase cost, expressed as a percentage."
+        }
+      ],
+      "grounding_valid": true,
+      "grounding_rate": 1.0,
+      "grounding_issues": [],
+      "judge_label": "correct",
+      "judge_reason": "The predicted answer matches the gold answer's underlying facts and computation. It uses the same fiscal period interpretation (12 months ended January 28, 2023), the same Q4 repurchase amount ($328.1 million), and the same full-year total ($900.0 million). The exact calculation $328.1M/$900M = 36.46% rounds to 36% (gold, integer precision) or 36.5% (predicted, one-decimal precision) \u2014 the 0.5 percentage point difference is purely a rounding-precision artifact, equivalent to the formatting variations explicitly allowed by the tolerance rule (e.g., -3.7 vs -3.70). The conclusion is substantively identical.",
+      "citation_precision": 1.0,
+      "citation_judge_reason": "[c2] directly supports the core financial claims: Q4 fiscal 2022 repurchases of $328.1 million and full-year repurchases of $900.0 million, from which the 36.5% figure is correctly derived (328.1/900.0 \u2248 36.5%). [c4] supports the temporal framing of the sentence, confirming the fiscal year (fifty-two-week period) ended January 28, 2023 and that the fourth quarter is the thirteen-week period, consistent with the document's identification of these as fiscal 2022 results. Both cited chunks genuinely support the claims in the sentence.",
+      "latency_ms": 28353.37,
+      "cost_usd": 0.006704,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": true,
+      "recall_at_1": 1.0,
+      "hit_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "financebench_id": "financebench_id_00606",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question": "Did Ulta Beauty's wages expense as a percent of net sales increase or decrease in FY2023?",
+      "gold_answer": "Wages expense as a percent of net sales increased in FY2023. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+      "gold_justification": "Fiscal 2022 = FY2023. Fiscal 2021 = FY2022. Store payroll and benefits = wages. Store payroll and benefits offsets reduction in SG&A percent of net sales in FY2023.",
+      "gold_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2
+        }
+      ],
+      "retrieved_pages": [
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "chunk_id": "ebcf6016-414e-4909-ae8a-a85b95dac56a"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "14437c60-7673-4944-89b0-aba69d4bc44a"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "chunk_id": "883e16ab-c137-4d8d-a82b-8c70ab14f0ed"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 6,
+          "chunk_id": "7348c0ec-9ed1-4c94-b934-c3c56cea8470"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 6,
+          "chunk_id": "6eca8374-0ad0-47dc-a986-4a77e6da3125"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 3,
+          "chunk_id": "fe0d60ca-9002-45ca-97f1-dfe56b279393"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "db82ab52-b506-485c-9536-25039cc95a48"
+        },
+        {
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "chunk_id": "0dc9d7a7-ae1c-4f71-8a4f-4a04b30bc73f"
+        }
+      ],
+      "candidate_doc_names": [
+        "ULTABEAUTY_2023Q4_EARNINGS"
+      ],
+      "resolution_stage": "company+year",
+      "sub_queries": [
+        "Ulta Beauty FY2023 10-K wages expense FY2023 FY2022",
+        "Ulta Beauty FY2023 10-K consolidated statements of income net sales FY2023 FY2022"
+      ],
+      "predicted_answer": "It increased: for the 52 weeks ended January 28, 2023 (the period Ulta labels fiscal 2022), management attributed part of the SG&A movement to \"deleverage of store payroll and benefits due to wage investments,\" i.e., payroll/wage costs grew faster than net sales and thus rose as a percent of net sales. [c1][c7] Note that total SG&A still fell to 23.5% of net sales from 23.9%, as marketing and incentive-compensation leverage more than offset the wage-related deleverage. [c1][c4]",
+      "insufficient_evidence": false,
+      "retried": false,
+      "citations": [
+        {
+          "id": "c1",
+          "chunk_id": "ebcf6016-414e-4909-ae8a-a85b95dac56a",
+          "document_id": "8b932bf3-4660-48bc-a5c1-6fc4ec412b3a",
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 2,
+          "bboxes": [
+            {
+              "h": 0.3749,
+              "w": 0.7749,
+              "x": 0.123,
+              "y": 0.5685
+            }
+          ],
+          "section_path": "Ulta Beauty Announces Fourth Quarter Fiscal 2022 Results > For the Full Year of Fiscal 2022",
+          "snippet": "* Net sales increased 18.3% to $10.2 billion compared to $8.6 billion in fiscal 2021, primarily due to the favorable impact from the continued resilience of the beauty category, retail price increases, the impact of new brands and product innovation, increased social occasions, and fewer COVID-19 li"
+        },
+        {
+          "id": "c7",
+          "chunk_id": "db82ab52-b506-485c-9536-25039cc95a48",
+          "document_id": "8b932bf3-4660-48bc-a5c1-6fc4ec412b3a",
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 1,
+          "bboxes": [
+            {
+              "h": 0.0688,
+              "w": 0.799,
+              "x": 0.097,
+              "y": 0.3562
+            }
+          ],
+          "section_path": "Ulta Beauty Announces Fourth Quarter Fiscal 2022 Results > Net Sales of $3.2 Billion Compared to $2.7 Billion in the Year-Ago Quarter > Net Income of $340.8 Million or $6.68 Per Diluted Share",
+          "snippet": "BOLINGBROOK, Ill. --(BUSINESS WIRE)-- Ulta Beauty, Inc. (NASDAQ: ULTA) today announced financial results for the thirteen-week period (\u201cfourth quarter\u201d) and fifty-two-week period (\u201cfiscal year\u201d) ended January 28, 2023 compared to the same periods ended January 29, 2022."
+        },
+        {
+          "id": "c4",
+          "chunk_id": "7348c0ec-9ed1-4c94-b934-c3c56cea8470",
+          "document_id": "8b932bf3-4660-48bc-a5c1-6fc4ec412b3a",
+          "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+          "page_number": 6,
+          "bboxes": [
+            {
+              "h": 0.337,
+              "w": 0.811,
+              "x": 0.095,
+              "y": 0.533
+            }
+          ],
+          "section_path": "Ulta Beauty, Inc. > Consolidated Statements of Income",
+          "snippet": "|                                              | 52 Weeks Ended   |        |                  |        |\n| -------------------------------------------- | ---------------- | ------ | ---------------- | ------ |\n|                                              | January 28, 2023 |        | January 29, 2"
+        }
+      ],
+      "calculations": [],
+      "grounding_valid": true,
+      "grounding_rate": 1.0,
+      "grounding_issues": [],
+      "judge_label": "correct",
+      "judge_reason": "The predicted answer reaches the same conclusion as the gold answer: wages expense (store payroll and benefits) as a percent of net sales increased in FY2023 (the 12 months/52 weeks ended January 28, 2023, which Ulta labels fiscal 2022). The predicted answer correctly cites the wage-related deleverage in store payroll and benefits, and its note that total SG&A still declined (23.5% vs 23.9%) is consistent with the gold justification that store payroll and benefits offset the reduction in SG&A percent of net sales. The fiscal-calendar clarification matches the gold answer's assumption.",
+      "citation_precision": 1.0,
+      "citation_judge_reason": "All three cited chunks genuinely support the claims they are attached to. [c1] contains the verbatim management commentary attributing SG&A movement to 'deleverage of store payroll and benefits due to wage investments' (supporting the wage-deleverage claim) and also states SG&A fell to 23.5% from 23.9% due to lower marketing expenses and incentive compensation leverage. [c7] confirms the 52-week period ended January 28, 2023 labeled as fiscal 2022 (per the document title and 'fifty-two-week period' language). [c4] provides the income statement figures confirming SG&A of 23.5% vs. 23.9% of net sales.",
+      "latency_ms": 26186.35,
+      "cost_usd": 0.005962,
+      "doc_resolved_includes_gold": true,
+      "doc_resolved_narrow": true,
+      "recall_at_1": 1.0,
+      "hit_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_8": 1.0,
+      "hit_at_8": 1.0,
+      "mrr": 1.0
+    }
+  ]
+}

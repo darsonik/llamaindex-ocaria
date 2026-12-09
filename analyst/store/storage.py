@@ -2,6 +2,7 @@
 
 import gzip
 import json
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -84,3 +85,10 @@ class StorageClient:
             if signed:
                 return str(signed)
         raise RuntimeError(f"Unexpected signed URL response from Supabase Storage: {response}")
+
+    def remove_paths(self, paths: Sequence[str]) -> None:
+        """Delete one or more object paths from the configured bucket."""
+        cleaned = [p for p in paths if p]
+        if not cleaned:
+            return
+        self._client.storage.from_(self.bucket).remove(cleaned)
