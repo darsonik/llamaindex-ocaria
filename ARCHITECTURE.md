@@ -92,7 +92,7 @@ flowchart LR
 | Embeddings | Fireworks `fireworks/qwen3-embedding-8b`, **`dimensions=1024`** | Supports shortening vectors with little quality loss. Queries get an instruction prefix; documents don't |
 | Reranker | Fireworks `/v1/rerank` with `qwen3-reranker-8b` | Reranks ~50 candidates down to the top 8 |
 | Generator LLM | Fireworks serverless chat model, set by env var | Needs JSON-schema output support. Pick by eval results, not by hype |
-| Judge LLM | A **different model family** from the generator | Reduces a model favoring its own answers during grading |
+| Judge LLM | A **different model family** from the generator | **Offline evaluation only** (`eval/judge.py`): grades answer correctness and citation precision (§9.2). Never called by the API. A different family reduces a model favoring its own answers |
 | Keyword search | `bm25s` (existing dependency) | Index saved to Supabase Storage and loaded when the API starts |
 | Vector store | Supabase pgvector, HNSW index | Metadata filters in SQL |
 | API | FastAPI + SSE | Python 3.14, managed with `uv` |
@@ -105,7 +105,7 @@ Environment variables (stored in `.env`, never committed):
 LLAMA_CLOUD_API=...
 FIREWORKS_API_KEY=...
 FIREWORKS_LLM_MODEL=accounts/fireworks/models/<generator>
-FIREWORKS_JUDGE_MODEL=accounts/fireworks/models/<judge>
+FIREWORKS_JUDGE_MODEL=accounts/fireworks/models/<judge>   # eval harness only (eval/judge.py), never in the request path
 FIREWORKS_EMBED_MODEL=fireworks/qwen3-embedding-8b
 FIREWORKS_RERANK_MODEL=accounts/fireworks/models/qwen3-reranker-8b
 SUPABASE_URL=...

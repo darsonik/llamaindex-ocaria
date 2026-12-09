@@ -9,3 +9,14 @@ wheels/
 # Virtual environments
 .venv
 .env
+
+# Dataset & generated artifacts
+data/financebench/
+*.json.gz
+output/bm25s_index/
+.pytest_cache/
+.ruff_cache/
+
+# Next.js
+web/.next/
+web/node_modules/

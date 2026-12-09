@@ -1,0 +1,1085 @@
+{
+  "question_count": 150,
+  "document_count": 84,
+  "missing_documents": [],
+  "page_stats": {
+    "total_pages": 12013,
+    "min_pages": 4,
+    "median_pages": 128.5,
+    "max_pages": 549,
+    "mean_pages": 143.0
+  },
+  "by_doc_type": {
+    "10-K": {
+      "documents": 64,
+      "pages": 10757
+    },
+    "10-Q": {
+      "documents": 8,
+      "pages": 906
+    },
+    "8-K": {
+      "documents": 6,
+      "pages": 248
+    },
+    "EARNINGS": {
+      "documents": 6,
+      "pages": 102
+    }
+  },
+  "full_corpus_estimates": {
+    "fast": {
+      "credits_per_page": 1,
+      "total_credits": 12013,
+      "fits_in_free_tier": false,
+      "gross_usd_at_1_25": 15.02,
+      "gross_usd_at_1_50": 18.02,
+      "net_after_free_usd_at_1_50": 3.02
+    },
+    "cost_effective": {
+      "credits_per_page": 3,
+      "total_credits": 36039,
+      "fits_in_free_tier": false,
+      "gross_usd_at_1_25": 45.05,
+      "gross_usd_at_1_50": 54.06,
+      "net_after_free_usd_at_1_50": 39.06
+    },
+    "agentic": {
+      "credits_per_page": 10,
+      "total_credits": 120130,
+      "fits_in_free_tier": false,
+      "gross_usd_at_1_25": 150.16,
+      "gross_usd_at_1_50": 180.19,
+      "net_after_free_usd_at_1_50": 165.19
+    },
+    "agentic_plus": {
+      "credits_per_page": 45,
+      "total_credits": 540585,
+      "fits_in_free_tier": false,
+      "gross_usd_at_1_25": 675.73,
+      "gross_usd_at_1_50": 810.88,
+      "net_after_free_usd_at_1_50": 795.88
+    }
+  },
+  "pilot": {
+    "document_count": 5,
+    "total_pages": 255,
+    "documents": [
+      {
+        "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+        "company_slug": "ultabeauty",
+        "company_name": "Ulta Beauty",
+        "doc_type": "EARNINGS",
+        "fiscal_year": 2023,
+        "fiscal_quarter": 4,
+        "page_count": 9,
+        "sha256": "c7df6210a627042e231c9579982648a43f3ff8b630b4020540330c2a85e0d781",
+        "pdf_bytes": 99758
+      },
+      {
+        "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+        "company_slug": "footlocker",
+        "company_name": "Foot Locker",
+        "doc_type": "8-K",
+        "fiscal_year": 2022,
+        "fiscal_quarter": null,
+        "page_count": 4,
+        "sha256": "865f22331a5943a85e53e38d1753addbeb6c42270853cddd0abc73ab23d150e9",
+        "pdf_bytes": 116133
+      },
+      {
+        "doc_name": "BESTBUY_2024Q2_10Q",
+        "company_slug": "bestbuy",
+        "company_name": "Best Buy",
+        "doc_type": "10-Q",
+        "fiscal_year": 2024,
+        "fiscal_quarter": 2,
+        "page_count": 30,
+        "sha256": "cf9efb922bdd28d726d7e1605c5fa1f263dda72e033989e3bc9ee3a3bb356c03",
+        "pdf_bytes": 442386
+      },
+      {
+        "doc_name": "NETFLIX_2015_10K",
+        "company_slug": "netflix",
+        "company_name": "Netflix",
+        "doc_type": "10-K",
+        "fiscal_year": 2015,
+        "fiscal_quarter": null,
+        "page_count": 72,
+        "sha256": "b22ca874ef08f383bd0b1071677d44f4a242af668f855f00dc9c6d4ac94148e2",
+        "pdf_bytes": 578489
+      },
+      {
+        "doc_name": "GENERALMILLS_2019_10K",
+        "company_slug": "generalmills",
+        "company_name": "General Mills",
+        "doc_type": "10-K",
+        "fiscal_year": 2019,
+        "fiscal_quarter": null,
+        "page_count": 140,
+        "sha256": "e8120ce31b22136e15c14115cdfbf3ddc548e58f15b6febc350c422a4c12d9db",
+        "pdf_bytes": 920782
+      }
+    ],
+    "estimates": {
+      "fast": {
+        "credits_per_page": 1,
+        "total_credits": 255,
+        "fits_in_free_tier": true,
+        "gross_usd_at_1_25": 0.32,
+        "gross_usd_at_1_50": 0.38,
+        "net_after_free_usd_at_1_50": 0.0
+      },
+      "cost_effective": {
+        "credits_per_page": 3,
+        "total_credits": 765,
+        "fits_in_free_tier": true,
+        "gross_usd_at_1_25": 0.96,
+        "gross_usd_at_1_50": 1.15,
+        "net_after_free_usd_at_1_50": 0.0
+      },
+      "agentic": {
+        "credits_per_page": 10,
+        "total_credits": 2550,
+        "fits_in_free_tier": true,
+        "gross_usd_at_1_25": 3.19,
+        "gross_usd_at_1_50": 3.83,
+        "net_after_free_usd_at_1_50": 0.0
+      },
+      "agentic_plus": {
+        "credits_per_page": 45,
+        "total_credits": 11475,
+        "fits_in_free_tier": false,
+        "gross_usd_at_1_25": 14.34,
+        "gross_usd_at_1_50": 17.21,
+        "net_after_free_usd_at_1_50": 2.21
+      }
+    }
+  },
+  "documents": [
+    {
+      "doc_name": "PEPSICO_2021_10K",
+      "company_slug": "pepsico",
+      "company_name": "PepsiCo",
+      "doc_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_quarter": null,
+      "page_count": 549,
+      "sha256": "f2c7cf1969c7f6dfc8c0596824e1d6b3cc70f662ee2dd06be84bb27af5635364",
+      "pdf_bytes": 2139398
+    },
+    {
+      "doc_name": "PEPSICO_2022_10K",
+      "company_slug": "pepsico",
+      "company_name": "PepsiCo",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 503,
+      "sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+      "pdf_bytes": 2993516
+    },
+    {
+      "doc_name": "CVSHEALTH_2018_10K",
+      "company_slug": "cvshealth",
+      "company_name": "CVS Health",
+      "doc_type": "10-K",
+      "fiscal_year": 2018,
+      "fiscal_quarter": null,
+      "page_count": 392,
+      "sha256": "bdc800e3f52a3e1d7a79c0973af3e94122fa08a76e335ea8305df60a09e1a0dc",
+      "pdf_bytes": 1868195
+    },
+    {
+      "doc_name": "JPMORGAN_2022_10K",
+      "company_slug": "jpmorgan",
+      "company_name": "JPMorgan",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 382,
+      "sha256": "c269899950f36edfa496e3c8447a51d86d0a206442a96dc24dcd9317d55b957c",
+      "pdf_bytes": 6947859
+    },
+    {
+      "doc_name": "AMERICANWATERWORKS_2022_10K",
+      "company_slug": "americanwaterworks",
+      "company_name": "American Water Works",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 306,
+      "sha256": "aea336531f1f8b10ecee1dd61066aab29794504f1f4a1407c857bd1e20d7da40",
+      "pdf_bytes": 2729077
+    },
+    {
+      "doc_name": "WALMART_2018_10K",
+      "company_slug": "walmart",
+      "company_name": "Walmart",
+      "doc_type": "10-K",
+      "fiscal_year": 2018,
+      "fiscal_quarter": null,
+      "page_count": 304,
+      "sha256": "661512df698c895a4a5ab3d4ab879fd8ffc8f17a9038e27bcb208401982b6c15",
+      "pdf_bytes": 1599075
+    },
+    {
+      "doc_name": "AMERICANEXPRESS_2022_10K",
+      "company_slug": "americanexpress",
+      "company_name": "American Express",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 260,
+      "sha256": "d3bbc7ab23d6160e07eab50a359e4d68c40efff9fde3baa168e7c40e06f568e6",
+      "pdf_bytes": 2436166
+    },
+    {
+      "doc_name": "AES_2022_10K",
+      "company_slug": "aes",
+      "company_name": "AES Corporation",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 257,
+      "sha256": "9c5de2227534c4d6bf3d805f635bad5d82eddf8e4183a85a3d1311b48b50291d",
+      "pdf_bytes": 4479324
+    },
+    {
+      "doc_name": "3M_2022_10K",
+      "company_slug": "3m",
+      "company_name": "3M",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 252,
+      "sha256": "d5cf549543a24b04228fd2af979ff2ca94cf64fb008a789340cb9117fbcfde5d",
+      "pdf_bytes": 1655681
+    },
+    {
+      "doc_name": "MGMRESORTS_2022_10K",
+      "company_slug": "mgmresorts",
+      "company_name": "MGM Resorts",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 220,
+      "sha256": "130b96c1309c97aaedcabee2fa5d5421e54491e618273bd33c3b1aeddad323ec",
+      "pdf_bytes": 1755866
+    },
+    {
+      "doc_name": "JPMORGAN_2023Q2_10Q",
+      "company_slug": "jpmorgan",
+      "company_name": "JPMorgan",
+      "doc_type": "10-Q",
+      "fiscal_year": 2023,
+      "fiscal_quarter": 2,
+      "page_count": 217,
+      "sha256": "eef2d9c1fdb5dc82be48166487a9e451c8544aec932a01fb06309ea7cd7122f5",
+      "pdf_bytes": 2573600
+    },
+    {
+      "doc_name": "AMD_2015_10K",
+      "company_slug": "amd",
+      "company_name": "AMD",
+      "doc_type": "10-K",
+      "fiscal_year": 2015,
+      "fiscal_quarter": null,
+      "page_count": 215,
+      "sha256": "105fff1c4af84a3d974b0f3fa224122e782aedca60fa3609f2789c80549dd8f6",
+      "pdf_bytes": 2474122
+    },
+    {
+      "doc_name": "CVSHEALTH_2022_10K",
+      "company_slug": "cvshealth",
+      "company_name": "CVS Health",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 213,
+      "sha256": "183c196a41793cd50002ff6b88f8c6d32e4fcb1117ab490a732414e1208cda8f",
+      "pdf_bytes": 1898137
+    },
+    {
+      "doc_name": "ACTIVISIONBLIZZARD_2019_10K",
+      "company_slug": "activisionblizzard",
+      "company_name": "Activision Blizzard",
+      "doc_type": "10-K",
+      "fiscal_year": 2019,
+      "fiscal_quarter": null,
+      "page_count": 198,
+      "sha256": "017f1bbc1e37f2945a41fa2b5cf39d822e1e9d435a2c2b9c6b1cc76cd114a2df",
+      "pdf_bytes": 1274941
+    },
+    {
+      "doc_name": "COCACOLA_2017_10K",
+      "company_slug": "cocacola",
+      "company_name": "Coca-Cola",
+      "doc_type": "10-K",
+      "fiscal_year": 2017,
+      "fiscal_quarter": null,
+      "page_count": 197,
+      "sha256": "b57c75cf20916904f31c6aa7644d6c110f019adf7c76782c7d0ede7b95c65ac1",
+      "pdf_bytes": 1790599
+    },
+    {
+      "doc_name": "JPMORGAN_2022Q2_10Q",
+      "company_slug": "jpmorgan",
+      "company_name": "JPMorgan",
+      "doc_type": "10-Q",
+      "fiscal_year": 2022,
+      "fiscal_quarter": 2,
+      "page_count": 197,
+      "sha256": "7d715f552d4eeb6b2a1ea8ae02237b5767306907e761270ac23d74ac5b7e44b5",
+      "pdf_bytes": 2290421
+    },
+    {
+      "doc_name": "AMCOR_2020_10K",
+      "company_slug": "amcor",
+      "company_name": "Amcor",
+      "doc_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_quarter": null,
+      "page_count": 195,
+      "sha256": "da158d5c68835374bcc52205663aa7653af1c2a6b31b09ab775c6e02a40da026",
+      "pdf_bytes": 8364895
+    },
+    {
+      "doc_name": "BOEING_2022_10K",
+      "company_slug": "boeing",
+      "company_name": "Boeing",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 190,
+      "sha256": "09285ff7ee737d3302977104aa05cc53c9dfb0161f3461a89b583dc38b9f2ab6",
+      "pdf_bytes": 1366995
+    },
+    {
+      "doc_name": "MGMRESORTS_2018_10K",
+      "company_slug": "mgmresorts",
+      "company_name": "MGM Resorts",
+      "doc_type": "10-K",
+      "fiscal_year": 2018,
+      "fiscal_quarter": null,
+      "page_count": 188,
+      "sha256": "1b540737f91716aaa23b062499e6cab9c51d258e151f37eb8c65646bb588a0da",
+      "pdf_bytes": 1421540
+    },
+    {
+      "doc_name": "COCACOLA_2021_10K",
+      "company_slug": "cocacola",
+      "company_name": "Coca-Cola",
+      "doc_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_quarter": null,
+      "page_count": 183,
+      "sha256": "46a7059b9da795cd1ea9862d5b4f82a21e9b72e799351927a11f5cb4c528b592",
+      "pdf_bytes": 9762541
+    },
+    {
+      "doc_name": "COCACOLA_2022_10K",
+      "company_slug": "cocacola",
+      "company_name": "Coca-Cola",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 183,
+      "sha256": "9f91bb914d94d014cfca96e1021c932d5476d8b8ac2a933767bac4c438fd7a71",
+      "pdf_bytes": 9485744
+    },
+    {
+      "doc_name": "AMERICANWATERWORKS_2021_10K",
+      "company_slug": "americanwaterworks",
+      "company_name": "American Water Works",
+      "doc_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_quarter": null,
+      "page_count": 181,
+      "sha256": "701528ae6d14a77229468a829ee18f01ed439d5be012d0a915d2683335051029",
+      "pdf_bytes": 1975636
+    },
+    {
+      "doc_name": "JPMORGAN_2021Q1_10Q",
+      "company_slug": "jpmorgan",
+      "company_name": "JPMorgan",
+      "doc_type": "10-Q",
+      "fiscal_year": 2021,
+      "fiscal_quarter": 1,
+      "page_count": 179,
+      "sha256": "62518c05b02265dc13ca257d9ec0be0aec4449dad53db0c77d93444e7e2cfe97",
+      "pdf_bytes": 2285253
+    },
+    {
+      "doc_name": "PEPSICO_2023_8K_dated-2023-05-30",
+      "company_slug": "pepsico",
+      "company_name": "PepsiCo",
+      "doc_type": "8-K",
+      "fiscal_year": 2023,
+      "fiscal_quarter": null,
+      "page_count": 172,
+      "sha256": "8e8f99f270b065e105636f54b2684f4c4170b3fc80845ae2f393bf66f3291d2c",
+      "pdf_bytes": 1460889
+    },
+    {
+      "doc_name": "WALMART_2020_10K",
+      "company_slug": "walmart",
+      "company_name": "Walmart",
+      "doc_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_quarter": null,
+      "page_count": 170,
+      "sha256": "0f9e2ebc9432caef54fe932ec91ccc6fea3eac89f370073462ae002eabb71a34",
+      "pdf_bytes": 1132390
+    },
+    {
+      "doc_name": "3M_2018_10K",
+      "company_slug": "3m",
+      "company_name": "3M",
+      "doc_type": "10-K",
+      "fiscal_year": 2018,
+      "fiscal_quarter": null,
+      "page_count": 160,
+      "sha256": "faf10c53fc6f1a8aa346ec3db79145e3ae6fbb3753c8064924e174d0a973934d",
+      "pdf_bytes": 1252586
+    },
+    {
+      "doc_name": "CORNING_2022_10K",
+      "company_slug": "corning",
+      "company_name": "Corning",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 159,
+      "sha256": "a63f102f045826b38ad21a606c33710f62932646fd7c0f1852ce411a4397a3ee",
+      "pdf_bytes": 1399926
+    },
+    {
+      "doc_name": "BLOCK_2020_10K",
+      "company_slug": "block",
+      "company_name": "Block",
+      "doc_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_quarter": null,
+      "page_count": 158,
+      "sha256": "c19a9fb25db3270e3a908c202855f4a54f000a06bf19a8b284331810228646fe",
+      "pdf_bytes": 1159158
+    },
+    {
+      "doc_name": "AMCOR_2023_10K",
+      "company_slug": "amcor",
+      "company_name": "Amcor",
+      "doc_type": "10-K",
+      "fiscal_year": 2023,
+      "fiscal_quarter": null,
+      "page_count": 156,
+      "sha256": "84d7a0291a12f4e68352750dccda3754c78eefdf06e0b5462046357a1ed53332",
+      "pdf_bytes": 1108309
+    },
+    {
+      "doc_name": "WALMART_2019_10K",
+      "company_slug": "walmart",
+      "company_name": "Walmart",
+      "doc_type": "10-K",
+      "fiscal_year": 2019,
+      "fiscal_quarter": null,
+      "page_count": 155,
+      "sha256": "f1d1b052c2b68c5d68e3575de7069dc47914f03abb02771d2629b10bf7d9e377",
+      "pdf_bytes": 7211754
+    },
+    {
+      "doc_name": "AMERICANWATERWORKS_2020_10K",
+      "company_slug": "americanwaterworks",
+      "company_name": "American Water Works",
+      "doc_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_quarter": null,
+      "page_count": 152,
+      "sha256": "6b43f1ed70b67c06483d28f8054270d597bce8507f298af2b1b6d9356d728602",
+      "pdf_bytes": 1437123
+    },
+    {
+      "doc_name": "KRAFTHEINZ_2019_10K",
+      "company_slug": "kraftheinz",
+      "company_name": "Kraft Heinz",
+      "doc_type": "10-K",
+      "fiscal_year": 2019,
+      "fiscal_quarter": null,
+      "page_count": 152,
+      "sha256": "df1340e7b002e5f412d4c9073292d0f48a2988fd347d5a4f44d017b9680fbae2",
+      "pdf_bytes": 1531923
+    },
+    {
+      "doc_name": "JOHNSON_JOHNSON_2022_10K",
+      "company_slug": "johnson-johnson",
+      "company_name": "Johnson & Johnson",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 151,
+      "sha256": "dba7d6cc97734abd6dcbc1a6a34f82b5d228e60d0a1a32425a90404fd4d3e290",
+      "pdf_bytes": 1941368
+    },
+    {
+      "doc_name": "MGMRESORTS_2020_10K",
+      "company_slug": "mgmresorts",
+      "company_name": "MGM Resorts",
+      "doc_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_quarter": null,
+      "page_count": 150,
+      "sha256": "98a9a55baf838309d16a730fd63efbcd146be1911b61abb3658b1774f360b099",
+      "pdf_bytes": 1383002
+    },
+    {
+      "doc_name": "PFIZER_2021_10K",
+      "company_slug": "pfizer",
+      "company_name": "Pfizer",
+      "doc_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_quarter": null,
+      "page_count": 143,
+      "sha256": "ff3307d5f633c5dbe59a976f5ff5e086af04ba5a5135f2b6411c89538a22a665",
+      "pdf_bytes": 1171782
+    },
+    {
+      "doc_name": "GENERALMILLS_2019_10K",
+      "company_slug": "generalmills",
+      "company_name": "General Mills",
+      "doc_type": "10-K",
+      "fiscal_year": 2019,
+      "fiscal_quarter": null,
+      "page_count": 140,
+      "sha256": "e8120ce31b22136e15c14115cdfbf3ddc548e58f15b6febc350c422a4c12d9db",
+      "pdf_bytes": 920782
+    },
+    {
+      "doc_name": "CORNING_2020_10K",
+      "company_slug": "corning",
+      "company_name": "Corning",
+      "doc_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_quarter": null,
+      "page_count": 138,
+      "sha256": "ef471ab9ff6067f117977df6df8b4b5007066286b733981475ac2ccf48d91e59",
+      "pdf_bytes": 1180865
+    },
+    {
+      "doc_name": "BOEING_2018_10K",
+      "company_slug": "boeing",
+      "company_name": "Boeing",
+      "doc_type": "10-K",
+      "fiscal_year": 2018,
+      "fiscal_quarter": null,
+      "page_count": 136,
+      "sha256": "6f1ace34b3b01778ad7d92d43ccd2f76513d5159ef48fbc07b510296cf2d07dc",
+      "pdf_bytes": 967741
+    },
+    {
+      "doc_name": "LOCKHEEDMARTIN_2021_10K",
+      "company_slug": "lockheedmartin",
+      "company_name": "Lockheed Martin",
+      "doc_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_quarter": null,
+      "page_count": 136,
+      "sha256": "d2486265fedea887bcc621f0b2dbb9670e66fe05203e1378b8e650c9564732fb",
+      "pdf_bytes": 1347017
+    },
+    {
+      "doc_name": "PAYPAL_2022_10K",
+      "company_slug": "paypal",
+      "company_name": "Paypal",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 134,
+      "sha256": "0c1dd6cd170261c6bd778de382a211a56a3bb1e009a429246370c97fa0defab3",
+      "pdf_bytes": 4371232
+    },
+    {
+      "doc_name": "LOCKHEEDMARTIN_2020_10K",
+      "company_slug": "lockheedmartin",
+      "company_name": "Lockheed Martin",
+      "doc_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_quarter": null,
+      "page_count": 132,
+      "sha256": "1e68051a649270779fc5cb68806612a28d7d81288ed75dd37aa1858717bf55a0",
+      "pdf_bytes": 1372193
+    },
+    {
+      "doc_name": "LOCKHEEDMARTIN_2022_10K",
+      "company_slug": "lockheedmartin",
+      "company_name": "Lockheed Martin",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 130,
+      "sha256": "9a2317300d0f1e2623ba291fe9ec38fc779c1d1ad989dcfe6f862b77435c6923",
+      "pdf_bytes": 1398312
+    },
+    {
+      "doc_name": "GENERALMILLS_2020_10K",
+      "company_slug": "generalmills",
+      "company_name": "General Mills",
+      "doc_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_quarter": null,
+      "page_count": 127,
+      "sha256": "626dd53f9b52e5895b7a7073e1c491008769970609c10e2f6cf8247ed85d6fae",
+      "pdf_bytes": 2342475
+    },
+    {
+      "doc_name": "GENERALMILLS_2022_10K",
+      "company_slug": "generalmills",
+      "company_name": "General Mills",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 127,
+      "sha256": "27f2cc507ffc056de3b679d124d51b80bd043ce7b8e867c59e2cdfe1d2ea5de3",
+      "pdf_bytes": 1083414
+    },
+    {
+      "doc_name": "CORNING_2021_10K",
+      "company_slug": "corning",
+      "company_name": "Corning",
+      "doc_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_quarter": null,
+      "page_count": 125,
+      "sha256": "8023fac91ad417f996b692c506ee0e097effd091e698275288e4126cb8a2020e",
+      "pdf_bytes": 1131912
+    },
+    {
+      "doc_name": "VERIZON_2022_10K",
+      "company_slug": "verizon",
+      "company_name": "Verizon",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 124,
+      "sha256": "403d7346e8a059472863d1789527f16e5127a61c2f6c4429012e6227f27576d7",
+      "pdf_bytes": 2315268
+    },
+    {
+      "doc_name": "AMD_2022_10K",
+      "company_slug": "amd",
+      "company_name": "AMD",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 121,
+      "sha256": "a3bd74088fae0ad4aa03d04998a1f4c64fd0b3c693841601b0ac49b46cf5c1f4",
+      "pdf_bytes": 5122473
+    },
+    {
+      "doc_name": "BLOCK_2016_10K",
+      "company_slug": "block",
+      "company_name": "Block",
+      "doc_type": "10-K",
+      "fiscal_year": 2016,
+      "fiscal_quarter": null,
+      "page_count": 121,
+      "sha256": "5ef866a19b1110dcdbd1b0bc3c513a04e3d05322384c754cf394ad63f9af8191",
+      "pdf_bytes": 864350
+    },
+    {
+      "doc_name": "MICROSOFT_2016_10K",
+      "company_slug": "microsoft",
+      "company_name": "Microsoft",
+      "doc_type": "10-K",
+      "fiscal_year": 2016,
+      "fiscal_quarter": null,
+      "page_count": 121,
+      "sha256": "f3555bd5ea1802770cc8f2a7ca766392e16fe6504f18688db681d852029404dc",
+      "pdf_bytes": 838415
+    },
+    {
+      "doc_name": "VERIZON_2021_10K",
+      "company_slug": "verizon",
+      "company_name": "Verizon",
+      "doc_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_quarter": null,
+      "page_count": 120,
+      "sha256": "f7fcb508f920e3df9a07bc858a6d9f0d3cd1e976a46efe72375c9ffb983822ac",
+      "pdf_bytes": 2098068
+    },
+    {
+      "doc_name": "ADOBE_2015_10K",
+      "company_slug": "adobe",
+      "company_name": "Adobe",
+      "doc_type": "10-K",
+      "fiscal_year": 2015,
+      "fiscal_quarter": null,
+      "page_count": 116,
+      "sha256": "f9ddba652f19e20752d98b1b4cedcebcb1a9a6d11dd23ab2e2f00f009a164c24",
+      "pdf_bytes": 1457725
+    },
+    {
+      "doc_name": "MICROSOFT_2023_10K",
+      "company_slug": "microsoft",
+      "company_name": "Microsoft",
+      "doc_type": "10-K",
+      "fiscal_year": 2023,
+      "fiscal_quarter": null,
+      "page_count": 116,
+      "sha256": "e534af371c824aab19b8d01f8bc0e9d1e0a3fb418a33119c5224a53d20a0d37b",
+      "pdf_bytes": 726155
+    },
+    {
+      "doc_name": "ADOBE_2016_10K",
+      "company_slug": "adobe",
+      "company_name": "Adobe",
+      "doc_type": "10-K",
+      "fiscal_year": 2016,
+      "fiscal_quarter": null,
+      "page_count": 112,
+      "sha256": "655153cdaed14d7093e98ff75595bf850a0d2299fa851ccf5b344ebc2d5038ae",
+      "pdf_bytes": 4171413
+    },
+    {
+      "doc_name": "BESTBUY_2017_10K",
+      "company_slug": "bestbuy",
+      "company_name": "Best Buy",
+      "doc_type": "10-K",
+      "fiscal_year": 2017,
+      "fiscal_quarter": null,
+      "page_count": 109,
+      "sha256": "4570187fa697f252e08c8f99c409446fbcde05b08358851d34d4cb1c8bd1cec8",
+      "pdf_bytes": 776434
+    },
+    {
+      "doc_name": "NIKE_2021_10K",
+      "company_slug": "nike",
+      "company_name": "Nike",
+      "doc_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_quarter": null,
+      "page_count": 109,
+      "sha256": "73b54e5e0b1b0b33e51ac314f6d9a9db0bcc286269feb24a3445a5f1ff0f7789",
+      "pdf_bytes": 877882
+    },
+    {
+      "doc_name": "ADOBE_2017_10K",
+      "company_slug": "adobe",
+      "company_name": "Adobe",
+      "doc_type": "10-K",
+      "fiscal_year": 2017,
+      "fiscal_quarter": null,
+      "page_count": 107,
+      "sha256": "ace32580369138998de84a0d0e24943766aa8374a17b823fdfae980b9c1458bd",
+      "pdf_bytes": 4028448
+    },
+    {
+      "doc_name": "BESTBUY_2019_10K",
+      "company_slug": "bestbuy",
+      "company_name": "Best Buy",
+      "doc_type": "10-K",
+      "fiscal_year": 2019,
+      "fiscal_quarter": null,
+      "page_count": 107,
+      "sha256": "d3228e9acd2ce498b97a9d2cb99c2330b9a04687b7947908646d205b3eadf30d",
+      "pdf_bytes": 782117
+    },
+    {
+      "doc_name": "NIKE_2023_10K",
+      "company_slug": "nike",
+      "company_name": "Nike",
+      "doc_type": "10-K",
+      "fiscal_year": 2023,
+      "fiscal_quarter": null,
+      "page_count": 106,
+      "sha256": "51f5a0fc6ede20de4f5cfdeae8791a57bdd65c95db2ceb263eb120696ff90172",
+      "pdf_bytes": 3463188
+    },
+    {
+      "doc_name": "ULTABEAUTY_2023_10K",
+      "company_slug": "ultabeauty",
+      "company_name": "Ulta Beauty",
+      "doc_type": "10-K",
+      "fiscal_year": 2023,
+      "fiscal_quarter": null,
+      "page_count": 105,
+      "sha256": "cdf2ebcfbc2eb9ecf880126d38b186cac1f683dae5bcb50cad15176bfc449ff4",
+      "pdf_bytes": 4954215
+    },
+    {
+      "doc_name": "NIKE_2019_10K",
+      "company_slug": "nike",
+      "company_name": "Nike",
+      "doc_type": "10-K",
+      "fiscal_year": 2019,
+      "fiscal_quarter": null,
+      "page_count": 104,
+      "sha256": "7dbdf1bcbf37dd6d6e694ce95bcb23cd6943d08cc9cd1e5ee9832ed8f7eebdc6",
+      "pdf_bytes": 909932
+    },
+    {
+      "doc_name": "ADOBE_2022_10K",
+      "company_slug": "adobe",
+      "company_name": "Adobe",
+      "doc_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 99,
+      "sha256": "ce8c716abac26bfa38ae6b71d703112852c8591a4bb19f7c1177beb1dfc87ad2",
+      "pdf_bytes": 620288
+    },
+    {
+      "doc_name": "NIKE_2018_10K",
+      "company_slug": "nike",
+      "company_name": "Nike",
+      "doc_type": "10-K",
+      "fiscal_year": 2018,
+      "fiscal_quarter": null,
+      "page_count": 97,
+      "sha256": "31de66f1e37cabf1785e0ffa66955bf003bf2a9dcf3f4ebe93732d063b7b6ebe",
+      "pdf_bytes": 962221
+    },
+    {
+      "doc_name": "3M_2023Q2_10Q",
+      "company_slug": "3m",
+      "company_name": "3M",
+      "doc_type": "10-Q",
+      "fiscal_year": 2023,
+      "fiscal_quarter": 2,
+      "page_count": 92,
+      "sha256": "3e66115793459f42185feeeab4e7f07dd27ab6dd465d0694ce415e861029cf93",
+      "pdf_bytes": 5287301
+    },
+    {
+      "doc_name": "AMAZON_2017_10K",
+      "company_slug": "amazon",
+      "company_name": "Amazon",
+      "doc_type": "10-K",
+      "fiscal_year": 2017,
+      "fiscal_quarter": null,
+      "page_count": 85,
+      "sha256": "f8af08ff6c4147351ec3a6e5e2c74e104678ce68fb0d6d476b1e43f685c09a3f",
+      "pdf_bytes": 627047
+    },
+    {
+      "doc_name": "AMAZON_2019_10K",
+      "company_slug": "amazon",
+      "company_name": "Amazon",
+      "doc_type": "10-K",
+      "fiscal_year": 2019,
+      "fiscal_quarter": null,
+      "page_count": 83,
+      "sha256": "d7df8c6cf3e351a8d68c7473be4159723d545260a32dbc82a8dd11c254c5584a",
+      "pdf_bytes": 619184
+    },
+    {
+      "doc_name": "COSTCO_2021_10K",
+      "company_slug": "costco",
+      "company_name": "Costco",
+      "doc_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_quarter": null,
+      "page_count": 76,
+      "sha256": "29e05b3862cf6ffa6cfda34ac82a9fa0fe76b67338c5924da3325c2ee3b08748",
+      "pdf_bytes": 765319
+    },
+    {
+      "doc_name": "BESTBUY_2023_10K",
+      "company_slug": "bestbuy",
+      "company_name": "Best Buy",
+      "doc_type": "10-K",
+      "fiscal_year": 2023,
+      "fiscal_quarter": null,
+      "page_count": 75,
+      "sha256": "7ca465d31a08be29e8c08d756644d33d818c7254a1215720f265227005cda696",
+      "pdf_bytes": 703034
+    },
+    {
+      "doc_name": "NETFLIX_2017_10K",
+      "company_slug": "netflix",
+      "company_name": "Netflix",
+      "doc_type": "10-K",
+      "fiscal_year": 2017,
+      "fiscal_quarter": null,
+      "page_count": 73,
+      "sha256": "981a69bba010dd1709c74ccec9ca26c61635c02a4f22b76345d26021e88077d6",
+      "pdf_bytes": 651011
+    },
+    {
+      "doc_name": "NETFLIX_2015_10K",
+      "company_slug": "netflix",
+      "company_name": "Netflix",
+      "doc_type": "10-K",
+      "fiscal_year": 2015,
+      "fiscal_quarter": null,
+      "page_count": 72,
+      "sha256": "b22ca874ef08f383bd0b1071677d44f4a242af668f855f00dc9c6d4ac94148e2",
+      "pdf_bytes": 578489
+    },
+    {
+      "doc_name": "Pfizer_2023Q2_10Q",
+      "company_slug": "pfizer",
+      "company_name": "Pfizer",
+      "doc_type": "10-Q",
+      "fiscal_year": 2023,
+      "fiscal_quarter": 2,
+      "page_count": 72,
+      "sha256": "bf6c059a1dd71bd56581c94bce650bd85b56de2f4d0a25b45f05804a8bd6684d",
+      "pdf_bytes": 743533
+    },
+    {
+      "doc_name": "MGMRESORTS_2023Q2_10Q",
+      "company_slug": "mgmresorts",
+      "company_name": "MGM Resorts",
+      "doc_type": "10-Q",
+      "fiscal_year": 2023,
+      "fiscal_quarter": 2,
+      "page_count": 62,
+      "sha256": "09c02fd40073570ae0826d707674154a9cd55a895e94096a82fcf0a4447ea64d",
+      "pdf_bytes": 661891
+    },
+    {
+      "doc_name": "AMCOR_2023Q2_10Q",
+      "company_slug": "amcor",
+      "company_name": "Amcor",
+      "doc_type": "10-Q",
+      "fiscal_year": 2023,
+      "fiscal_quarter": 2,
+      "page_count": 57,
+      "sha256": "71c39c3f338fc81a99e128e8e871e265818657670a7d29a62c454c905f94524c",
+      "pdf_bytes": 455017
+    },
+    {
+      "doc_name": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+      "company_slug": "footlocker",
+      "company_name": "Foot Locker",
+      "doc_type": "8-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 31,
+      "sha256": "70fd2d5bfc6955424196b372a5273ffbc74d2f0153f291e10e73edc37962a14e",
+      "pdf_bytes": 316459
+    },
+    {
+      "doc_name": "BESTBUY_2024Q2_10Q",
+      "company_slug": "bestbuy",
+      "company_name": "Best Buy",
+      "doc_type": "10-Q",
+      "fiscal_year": 2024,
+      "fiscal_quarter": 2,
+      "page_count": 30,
+      "sha256": "cf9efb922bdd28d726d7e1605c5fa1f263dda72e033989e3bc9ee3a3bb356c03",
+      "pdf_bytes": 442386
+    },
+    {
+      "doc_name": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+      "company_slug": "johnson-johnson",
+      "company_name": "Johnson & Johnson",
+      "doc_type": "8-K",
+      "fiscal_year": 2023,
+      "fiscal_quarter": null,
+      "page_count": 27,
+      "sha256": "0601a4b9f15e4400ced1b2ccb81c309cb66844fbac6b975a76dc490501bea95a",
+      "pdf_bytes": 455282
+    },
+    {
+      "doc_name": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+      "company_slug": "johnson-johnson",
+      "company_name": "Johnson & Johnson",
+      "doc_type": "EARNINGS",
+      "fiscal_year": 2022,
+      "fiscal_quarter": 4,
+      "page_count": 24,
+      "sha256": "7ae6bf6f9a998d19e23fd796b58b0f2015085c74712253b78fb90174c12436a7",
+      "pdf_bytes": 729392
+    },
+    {
+      "doc_name": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+      "company_slug": "johnson-johnson",
+      "company_name": "Johnson & Johnson",
+      "doc_type": "EARNINGS",
+      "fiscal_year": 2023,
+      "fiscal_quarter": 2,
+      "page_count": 24,
+      "sha256": "db1f3419d309440e644dc3cdfbb74758e67734dd181e5dbabc7479d0ab92d026",
+      "pdf_bytes": 1212840
+    },
+    {
+      "doc_name": "PEPSICO_2023Q1_EARNINGS",
+      "company_slug": "pepsico",
+      "company_name": "PepsiCo",
+      "doc_type": "EARNINGS",
+      "fiscal_year": 2023,
+      "fiscal_quarter": 1,
+      "page_count": 16,
+      "sha256": "a705483ea6c548a2f67c421bc24ced391a6beb8487600b44b54e9ae2aca1f31c",
+      "pdf_bytes": 987394
+    },
+    {
+      "doc_name": "MGMRESORTS_2022Q4_EARNINGS",
+      "company_slug": "mgmresorts",
+      "company_name": "MGM Resorts",
+      "doc_type": "EARNINGS",
+      "fiscal_year": 2022,
+      "fiscal_quarter": 4,
+      "page_count": 15,
+      "sha256": "fe9126b17c3656e50d53741b13cb5fb233d4adaf922e4d84072b1d5e564fbfbd",
+      "pdf_bytes": 737922
+    },
+    {
+      "doc_name": "AMCOR_2023Q4_EARNINGS",
+      "company_slug": "amcor",
+      "company_name": "Amcor",
+      "doc_type": "EARNINGS",
+      "fiscal_year": 2023,
+      "fiscal_quarter": 4,
+      "page_count": 14,
+      "sha256": "d155b7808e78167831648f476b7e3578e2d98645dee30862bbef4ff50fa24bf4",
+      "pdf_bytes": 244702
+    },
+    {
+      "doc_name": "AMCOR_2022_8K_dated-2022-07-01",
+      "company_slug": "amcor",
+      "company_name": "Amcor",
+      "doc_type": "8-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 9,
+      "sha256": "1de32e72c265486469f3b1c7cbfbe064a27055e60f7b43a81439986dda9025ad",
+      "pdf_bytes": 147921
+    },
+    {
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "company_slug": "ultabeauty",
+      "company_name": "Ulta Beauty",
+      "doc_type": "EARNINGS",
+      "fiscal_year": 2023,
+      "fiscal_quarter": 4,
+      "page_count": 9,
+      "sha256": "c7df6210a627042e231c9579982648a43f3ff8b630b4020540330c2a85e0d781",
+      "pdf_bytes": 99758
+    },
+    {
+      "doc_name": "PEPSICO_2023_8K_dated-2023-05-05",
+      "company_slug": "pepsico",
+      "company_name": "PepsiCo",
+      "doc_type": "8-K",
+      "fiscal_year": 2023,
+      "fiscal_quarter": null,
+      "page_count": 5,
+      "sha256": "e8591d6f83d810a0f9edfc540a1a21aa6269a6de4c756b5eb808d5dbbea330ed",
+      "pdf_bytes": 102321
+    },
+    {
+      "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+      "company_slug": "footlocker",
+      "company_name": "Foot Locker",
+      "doc_type": "8-K",
+      "fiscal_year": 2022,
+      "fiscal_quarter": null,
+      "page_count": 4,
+      "sha256": "865f22331a5943a85e53e38d1753addbeb6c42270853cddd0abc73ab23d150e9",
+      "pdf_bytes": 116133
+    }
+  ]
+}

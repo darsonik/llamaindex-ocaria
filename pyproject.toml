@@ -7,6 +7,31 @@ requires-python = ">=3.14"
 dependencies = [
     "bm25s>=0.3.17",
     "dotenv>=0.9.9",
+    "httpx>=0.28.1",
     "liteparse>=2.22.0",
     "llama-cloud>=2.8",
+    "openai>=3.66.0",
+    "pgvector>=0.5.1",
+    "psycopg[binary]>=3.3.10",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "pypdf>=7.3.1",
+    "supabase>=2.34.1",
+    "tenacity>=9.2.1",
+    "tiktoken>=0.14.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
