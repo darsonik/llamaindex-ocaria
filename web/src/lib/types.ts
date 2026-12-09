@@ -113,10 +113,33 @@ export interface QueryResponse {
   plan: QueryPlanPayload | null;
   answer: string | null;
   grounding: GroundingPayload | null;
+  calculations: CalculationResult[];
+  insufficient_evidence: boolean;
   latency_ms: number | null;
   cost_usd: number | null;
   created_at: string | null;
   citations: CitedChunk[];
+}
+
+export interface QueryHistoryItem {
+  id: string;
+  question: string;
+  answer: string | null;
+  grounding: GroundingPayload | null;
+  insufficient_evidence: boolean;
+  latency_ms: number | null;
+  cost_usd: number | null;
+  created_at: string | null;
+  citation_count: number;
+  doc_names: string[];
+}
+
+export interface DeleteQueryResponse {
+  deleted_id: string;
+}
+
+export interface ClearHistoryResponse {
+  deleted_count: number;
 }
 
 export interface EvalSummaryMetrics {

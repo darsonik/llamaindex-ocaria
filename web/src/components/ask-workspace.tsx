@@ -8,13 +8,18 @@ import {
   Copy,
   FileSearch,
   Filter,
+  History,
   Loader2,
+  Plus,
+  Search,
   Send,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
+  Trash2,
   UploadCloud,
 } from "lucide-react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -30,10 +35,11 @@ import type {
   CitedChunk,
   DocumentItem,
   GroundingPayload,
+  QueryHistoryItem,
   QueryPlanPayload,
   QueryResponse,
 } from "@/lib/types";
-import { cn, formatLatency, formatPeriod, formatUsd } from "@/lib/utils";
+import { cn, formatLatency, formatPeriod, formatTimestamp, formatUsd } from "@/lib/utils";
 
 function buildDynamicPrompts(
   documents: DocumentItem[],
@@ -130,6 +136,11 @@ export function AskWorkspace() {
   const [copiedShare, setCopiedShare] = useState<boolean>(false);
 
   const [selectedCitation, setSelectedCitation] = useState<CitedChunk | null>(null);
+  const [historyItems, setHistoryItems] = useState<QueryHistoryItem[]>([]);
+  const [historyLoaded, setHistoryLoaded] = useState<boolean>(false);
+  const [showHistory, setShowHistory] = useState<boolean>(true);
+  const [historySearch, setHistorySearch] = useState<string>("");
+  const [deletingHistoryId, setDeletingHistoryId] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
   const loadDocuments = useCallback(() => {
@@ -147,13 +158,103 @@ export function AskWorkspace() {
       });
   }, []);
 
+  const loadHistory = useCallback(() => {
+    fetch("/api/queries?limit=20")
+      .then(async (res) => {
+        if (!res.ok) return [];
+        return (await res.json()) as QueryHistoryItem[];
+      })
+      .then((items) => {
+        setHistoryItems(items);
+        setHistoryLoaded(true);
+      })
+      .catch(() => {
+        setHistoryLoaded(true);
+      });
+  }, []);
+
+  const applySavedQuery = useCallback((saved: QueryResponse, updateUrl = false) => {
+    setQuestion(saved.question);
+    setPlan(saved.plan);
+    setAnswer(saved.answer ?? "");
+    setCitations(saved.citations ?? []);
+    setCalculations(saved.calculations ?? []);
+    setGrounding(saved.grounding);
+    setInsufficientEvidence(Boolean(saved.insufficient_evidence));
+    setLatencyMs(saved.latency_ms);
+    setCostUsd(saved.cost_usd);
+    setSavedQueryId(saved.id);
+    setSelectedCitation(saved.citations?.[0] ?? null);
+    setError(null);
+    if (updateUrl && typeof window !== "undefined") {
+      window.history.replaceState(null, "", `/ask?queryId=${encodeURIComponent(saved.id)}`);
+    }
+  }, []);
+
+  const loadSavedQuery = useCallback(
+    async (queryId: string, updateUrl = false) => {
+      try {
+        const res = await fetch(`/api/queries/${encodeURIComponent(queryId)}`);
+        if (!res.ok) throw new Error("Saved query not found");
+        const saved = (await res.json()) as QueryResponse;
+        applySavedQuery(saved, updateUrl);
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : "Failed to load saved query");
+      }
+    },
+    [applySavedQuery],
+  );
+
+  const handleNewQuestion = useCallback(() => {
+    setQuestion("");
+    setError(null);
+    setPlan(null);
+    setAnswer("");
+    setCitations([]);
+    setCalculations([]);
+    setGrounding(null);
+    setInsufficientEvidence(false);
+    setLatencyMs(null);
+    setCostUsd(null);
+    setSavedQueryId(null);
+    setSelectedCitation(null);
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", "/ask");
+    }
+  }, []);
+
+  const handleDeleteHistoryItem = useCallback(
+    async (id: string) => {
+      setDeletingHistoryId(id);
+      try {
+        const res = await fetch(`/api/queries/${encodeURIComponent(id)}`, {
+          method: "DELETE",
+        });
+        if (!res.ok) throw new Error("Failed to delete history entry");
+        setHistoryItems((prev) => prev.filter((item) => item.id !== id));
+        if (savedQueryId === id) {
+          setSavedQueryId(null);
+          if (typeof window !== "undefined") {
+            window.history.replaceState(null, "", "/ask");
+          }
+        }
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : "Failed to delete history entry");
+      } finally {
+        setDeletingHistoryId(null);
+      }
+    },
+    [savedQueryId],
+  );
+
   useEffect(() => {
     loadDocuments();
+    loadHistory();
     window.addEventListener("documents-changed", loadDocuments);
     return () => {
       window.removeEventListener("documents-changed", loadDocuments);
     };
-  }, [loadDocuments]);
+  }, [loadDocuments, loadHistory]);
 
   useEffect(() => {
     if (!initialQueryId) return;
@@ -165,17 +266,7 @@ export function AskWorkspace() {
       })
       .then((saved) => {
         if (!active) return;
-        setQuestion(saved.question);
-        setPlan(saved.plan);
-        setAnswer(saved.answer ?? "");
-        setCitations(saved.citations ?? []);
-        setCalculations([]);
-        setGrounding(saved.grounding);
-        setInsufficientEvidence(false);
-        setLatencyMs(saved.latency_ms);
-        setCostUsd(saved.cost_usd);
-        setSavedQueryId(saved.id);
-        setSelectedCitation(saved.citations?.[0] ?? null);
+        applySavedQuery(saved, false);
       })
       .catch((err: unknown) => {
         if (active) {
@@ -185,7 +276,7 @@ export function AskWorkspace() {
     return () => {
       active = false;
     };
-  }, [initialQueryId]);
+  }, [applySavedQuery, initialQueryId]);
 
   const companies = useMemo(() => {
     const map = new Map<string, string>();
@@ -267,9 +358,19 @@ export function AskWorkspace() {
               setInsufficientEvidence(done.insufficient_evidence);
               setLatencyMs(done.latency_ms);
               setCostUsd(done.cost_usd);
-              setSavedQueryId(done.query_id);
+              setSavedQueryId(done.query_id || null);
               if (done.citations.length > 0) {
                 setSelectedCitation((prev) => prev ?? done.citations[0]);
+              }
+              if (done.query_id) {
+                if (typeof window !== "undefined") {
+                  window.history.replaceState(
+                    null,
+                    "",
+                    `/ask?queryId=${encodeURIComponent(done.query_id)}`,
+                  );
+                }
+                loadHistory();
               }
               setStatusLabel("");
             },
@@ -289,7 +390,7 @@ export function AskWorkspace() {
         setStatusLabel("");
       }
     },
-    [companyFilter, docIdFilter, docTypeFilter, isStreaming],
+    [companyFilter, docIdFilter, docTypeFilter, isStreaming, loadHistory],
   );
 
   const handleCopyShare = async () => {
@@ -310,6 +411,18 @@ export function AskWorkspace() {
     [companyFilter, documents, selectedDocFallback],
   );
 
+  const filteredHistory = useMemo(() => {
+    const q = historySearch.trim().toLowerCase();
+    if (!q) return historyItems;
+    return historyItems.filter(
+      (item) =>
+        item.question.toLowerCase().includes(q) ||
+        (item.answer ?? "").toLowerCase().includes(q) ||
+        item.doc_names.some((name) => name.toLowerCase().includes(q)),
+    );
+  }, [historyItems, historySearch]);
+
+  const hasResultState = Boolean(answer || plan || savedQueryId || insufficientEvidence);
   const uploadOpen = showUpload || (docsLoaded && documents.length === 0);
 
   return (
@@ -328,6 +441,26 @@ export function AskWorkspace() {
                   <span className="hidden text-xs text-slate-500 sm:inline">
                     Hybrid BM25 + pgvector · Rerank
                   </span>
+                  {hasResultState && !isStreaming ? (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      onClick={handleNewQuestion}
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>New Question</span>
+                    </Button>
+                  ) : null}
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={showHistory ? "secondary" : "outline"}
+                    onClick={() => setShowHistory((prev) => !prev)}
+                  >
+                    <History className="h-3.5 w-3.5" />
+                    <span>History ({historyItems.length})</span>
+                  </Button>
                   <Button
                     type="button"
                     size="sm"
@@ -654,6 +787,107 @@ export function AskWorkspace() {
                     </div>
                   </div>
                 ) : null}
+              </CardContent>
+            </Card>
+          ) : null}
+
+          {showHistory ? (
+            <Card>
+              <CardHeader className="flex-row flex-wrap items-center justify-between gap-2 pb-2">
+                <CardTitle className="flex items-center gap-2">
+                  <History className="h-4 w-4 text-slate-500" />
+                  <span>Recent History ({historyItems.length})</span>
+                </CardTitle>
+                <div className="flex items-center gap-2">
+                  <Link
+                    href="/history"
+                    className="text-xs font-medium text-slate-600 hover:text-slate-900 hover:underline"
+                  >
+                    View full history →
+                  </Link>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {historyItems.length > 0 ? (
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
+                    <input
+                      type="search"
+                      value={historySearch}
+                      onChange={(e) => setHistorySearch(e.target.value)}
+                      placeholder="Filter recent questions…"
+                      className="h-7 w-full rounded-md border border-slate-200 bg-white pl-8 pr-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none"
+                    />
+                  </div>
+                ) : null}
+
+                {!historyLoaded ? (
+                  <div className="flex items-center gap-2 py-2 text-xs text-slate-500">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <span>Loading history…</span>
+                  </div>
+                ) : filteredHistory.length === 0 ? (
+                  <p className="py-2 text-xs text-slate-500">
+                    {historyItems.length === 0
+                      ? "No saved queries yet. Ask a question to save your first cited session."
+                      : "No recent queries match your filter."}
+                  </p>
+                ) : (
+                  <div className="max-h-72 divide-y divide-slate-100 overflow-y-auto pr-1">
+                    {filteredHistory.map((item) => {
+                      const active = savedQueryId === item.id;
+                      return (
+                        <div
+                          key={item.id}
+                          className={cn(
+                            "flex items-start justify-between gap-2 rounded-md px-2 py-2 transition-colors",
+                            active ? "bg-amber-50/70" : "hover:bg-slate-50",
+                          )}
+                        >
+                          <button
+                            type="button"
+                            disabled={isStreaming}
+                            onClick={() => void loadSavedQuery(item.id, true)}
+                            className="min-w-0 flex-1 text-left cursor-pointer disabled:opacity-50"
+                          >
+                            <p className="line-clamp-2 text-xs font-medium text-slate-800">
+                              {item.question}
+                            </p>
+                            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+                              <span>{formatTimestamp(item.created_at)}</span>
+                              <span>·</span>
+                              <span>{item.citation_count} citations</span>
+                              {item.doc_names.length > 0 ? (
+                                <>
+                                  <span>·</span>
+                                  <span className="truncate font-mono">
+                                    {item.doc_names.join(", ")}
+                                  </span>
+                                </>
+                              ) : null}
+                            </div>
+                          </button>
+
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="ghost"
+                            disabled={deletingHistoryId === item.id}
+                            onClick={() => void handleDeleteHistoryItem(item.id)}
+                            aria-label={`Delete query ${item.question}`}
+                            className="h-7 w-7 shrink-0 p-0"
+                          >
+                            {deletingHistoryId === item.id ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin text-rose-600" />
+                            ) : (
+                              <Trash2 className="h-3.5 w-3.5 text-slate-400 hover:text-rose-600" />
+                            )}
+                          </Button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </CardContent>
             </Card>
           ) : null}

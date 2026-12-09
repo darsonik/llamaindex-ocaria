@@ -562,6 +562,8 @@ def insert_query_log_and_citations(
     latency_ms: float,
     cost_usd: float,
     citations: Sequence[dict[str, Any]],
+    calculations: Sequence[dict[str, Any]] = (),
+    insufficient_evidence: bool = False,
 ) -> UUID:
     """Persist a query execution and its cited chunk ranks, returning `query_id`."""
     with conn.cursor() as cur:
@@ -572,10 +574,12 @@ def insert_query_log_and_citations(
                 plan,
                 answer,
                 grounding,
+                calculations,
+                insufficient_evidence,
                 latency_ms,
                 cost_usd
             )
-            VALUES (%s, %s, %s, %s, %s, %s)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
             RETURNING id
             """,
             (
@@ -583,6 +587,8 @@ def insert_query_log_and_citations(
                 Jsonb(plan) if plan is not None else None,
                 answer,
                 Jsonb(grounding),
+                Jsonb(list(calculations)),
+                bool(insufficient_evidence),
                 latency_ms,
                 cost_usd,
             ),
@@ -623,6 +629,8 @@ def get_query_by_id(
                 plan,
                 answer,
                 grounding,
+                calculations,
+                insufficient_evidence,
                 latency_ms,
                 cost_usd::float8 AS cost_usd,
                 created_at
@@ -658,6 +666,8 @@ def get_query_by_id(
         cit_rows = cur.fetchall()
 
     result = dict(qrow)
+    result["calculations"] = list(qrow.get("calculations") or [])
+    result["insufficient_evidence"] = bool(qrow.get("insufficient_evidence") or False)
     result["citations"] = [
         {
             "id": f"c{int(c['rank'])}",
@@ -672,6 +682,92 @@ def get_query_by_id(
         for c in cit_rows
     ]
     return result
+
+
+def list_queries(
+    conn: psycopg.Connection[dict[str, Any]],
+    *,
+    limit: int = 50,
+    offset: int = 0,
+    search: str | None = None,
+) -> list[dict[str, Any]]:
+    """List saved query executions ordered newest-first, with optional search filter."""
+    where_clauses: list[str] = []
+    params: list[Any] = []
+    cleaned_search = (search or "").strip()
+    if cleaned_search:
+        like_term = f"%{cleaned_search}%"
+        where_clauses.append("(q.question ILIKE %s OR coalesce(q.answer, '') ILIKE %s)")
+        params.extend([like_term, like_term])
+
+    where_sql = f"WHERE {' AND '.join(where_clauses)}" if where_clauses else ""
+    params.extend([limit, offset])
+
+    with conn.cursor() as cur:
+        cur.execute(
+            f"""
+            SELECT
+                q.id::text AS id,
+                q.question,
+                q.answer,
+                q.grounding,
+                q.insufficient_evidence,
+                q.latency_ms,
+                q.cost_usd::float8 AS cost_usd,
+                q.created_at,
+                count(cit.chunk_id)::int AS citation_count,
+                coalesce(
+                    array_agg(DISTINCT d.doc_name) FILTER (WHERE d.doc_name IS NOT NULL),
+                    '{{}}'::text[]
+                ) AS doc_names
+            FROM public.query_log q
+            LEFT JOIN public.citation cit ON cit.query_id = q.id
+            LEFT JOIN public.chunk c ON c.id = cit.chunk_id
+            LEFT JOIN public.document d ON d.id = c.document_id
+            {where_sql}
+            GROUP BY q.id
+            ORDER BY q.created_at DESC
+            LIMIT %s OFFSET %s
+            """,
+            params,
+        )
+        rows = cur.fetchall()
+
+    items: list[dict[str, Any]] = []
+    for row in rows:
+        item = dict(row)
+        item["citation_count"] = int(item.get("citation_count") or 0)
+        item["doc_names"] = sorted(str(name) for name in (item.get("doc_names") or []) if name)
+        item["insufficient_evidence"] = bool(item.get("insufficient_evidence") or False)
+        items.append(item)
+    return items
+
+
+def delete_query_by_id(
+    conn: psycopg.Connection[dict[str, Any]],
+    query_id: str,
+) -> bool:
+    """Delete one saved query log entry (cascading citations); returns True if deleted."""
+    parsed_id = _parse_uuid(query_id)
+    if parsed_id is None:
+        return False
+    with conn.cursor() as cur:
+        cur.execute(
+            "DELETE FROM public.query_log WHERE id = %s RETURNING id",
+            (parsed_id,),
+        )
+        row = cur.fetchone()
+    conn.commit()
+    return row is not None
+
+
+def clear_queries(conn: psycopg.Connection[dict[str, Any]]) -> int:
+    """Delete all saved query log entries; returns number of rows removed."""
+    with conn.cursor() as cur:
+        cur.execute("DELETE FROM public.query_log")
+        deleted = max(int(cur.rowcount or 0), 0)
+    conn.commit()
+    return deleted
 
 
 def list_eval_runs(

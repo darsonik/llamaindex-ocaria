@@ -28,3 +28,16 @@ export function formatPeriod(
   if (!fiscalYear) return "—";
   return fiscalQuarter ? `FY${fiscalYear} Q${fiscalQuarter}` : `FY${fiscalYear}`;
 }
+
+export function formatTimestamp(iso: string | null | undefined): string {
+  if (!iso) return "—";
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) return "—";
+  return parsed.toLocaleString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}

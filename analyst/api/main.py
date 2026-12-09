@@ -21,12 +21,15 @@ from analyst.api.schemas import (
     AskFilters,
     AskRequest,
     ChunkResponse,
+    ClearHistoryResponse,
     DeleteDocumentResponse,
+    DeleteQueryResponse,
     DocumentItem,
     EvalResultItem,
     EvalRunDetail,
     EvalRunSummary,
     HealthResponse,
+    QueryHistoryItem,
     QueryResponse,
     SignedPdfResponse,
     UploadDocumentResponse,
@@ -47,7 +50,9 @@ from analyst.retrieve import (
 from analyst.store.bm25_index import BM25Index
 from analyst.store.db import (
     check_connection,
+    clear_queries,
     delete_document_by_id,
+    delete_query_by_id,
     fetch_companies_and_documents,
     get_chunk_by_id,
     get_connection,
@@ -57,6 +62,7 @@ from analyst.store.db import (
     insert_query_log_and_citations,
     list_documents,
     list_eval_runs,
+    list_queries,
 )
 from analyst.store.storage import StorageClient
 from cloud.parser.parsedoc import DocumentParser
@@ -445,6 +451,27 @@ def create_app(
         return ChunkResponse.model_validate(chunk)
 
     @app.get(
+        "/v1/queries",
+        response_model=list[QueryHistoryItem],
+        dependencies=[Depends(verify_api_token)],
+    )
+    async def get_queries(
+        services: ServicesDep,
+        limit: int = Query(default=50, ge=1, le=200),
+        offset: int = Query(default=0, ge=0),
+        search: str | None = Query(default=None),
+    ) -> list[QueryHistoryItem]:
+        rows = await asyncio.to_thread(
+            _run_db_read,
+            services.settings,
+            list_queries,
+            limit=limit,
+            offset=offset,
+            search=search,
+        )
+        return [QueryHistoryItem.model_validate(row) for row in rows]
+
+    @app.get(
         "/v1/queries/{query_id}",
         response_model=QueryResponse,
         dependencies=[Depends(verify_api_token)],
@@ -462,6 +489,38 @@ def create_app(
         if saved is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Query not found.")
         return QueryResponse.model_validate(saved)
+
+    @app.delete(
+        "/v1/queries/{query_id}",
+        response_model=DeleteQueryResponse,
+        dependencies=[Depends(verify_api_token)],
+    )
+    async def delete_query(
+        query_id: str,
+        services: ServicesDep,
+    ) -> DeleteQueryResponse:
+        deleted = await asyncio.to_thread(
+            _run_db_read,
+            services.settings,
+            delete_query_by_id,
+            query_id,
+        )
+        if not deleted:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Query not found.")
+        return DeleteQueryResponse(deleted_id=query_id)
+
+    @app.delete(
+        "/v1/queries",
+        response_model=ClearHistoryResponse,
+        dependencies=[Depends(verify_api_token)],
+    )
+    async def delete_all_queries(services: ServicesDep) -> ClearHistoryResponse:
+        deleted_count = await asyncio.to_thread(
+            _run_db_read,
+            services.settings,
+            clear_queries,
+        )
+        return ClearHistoryResponse(deleted_count=int(deleted_count))
 
     @app.get(
         "/v1/eval/runs",
@@ -675,6 +734,8 @@ def create_app(
                             latency_ms=total_latency_ms,
                             cost_usd=total_cost_usd,
                             citations=citations_payload,
+                            calculations=calcs_payload,
+                            insufficient_evidence=generated.insufficient_evidence,
                         )
                     return str(qid)
 

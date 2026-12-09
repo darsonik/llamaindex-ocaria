@@ -6,6 +6,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 from analyst.generate.answer import CitedChunk
+from analyst.generate.calculator import CalculationResult
 
 
 class AskFilters(BaseModel):
@@ -87,10 +88,39 @@ class QueryResponse(BaseModel):
     plan: dict[str, Any] | None = None
     answer: str | None = None
     grounding: dict[str, Any] | None = None
+    calculations: list[CalculationResult] = Field(default_factory=list)
+    insufficient_evidence: bool = False
     latency_ms: float | None = None
     cost_usd: float | None = None
     created_at: datetime | None = None
     citations: list[CitedChunk] = Field(default_factory=list)
+
+
+class QueryHistoryItem(BaseModel):
+    """Summary entry returned by `GET /v1/queries`."""
+
+    id: str
+    question: str
+    answer: str | None = None
+    grounding: dict[str, Any] | None = None
+    insufficient_evidence: bool = False
+    latency_ms: float | None = None
+    cost_usd: float | None = None
+    created_at: datetime | None = None
+    citation_count: int = 0
+    doc_names: list[str] = Field(default_factory=list)
+
+
+class DeleteQueryResponse(BaseModel):
+    """Response payload returned by `DELETE /v1/queries/{id}`."""
+
+    deleted_id: str
+
+
+class ClearHistoryResponse(BaseModel):
+    """Response payload returned by `DELETE /v1/queries`."""
+
+    deleted_count: int
 
 
 class EvalRunSummary(BaseModel):

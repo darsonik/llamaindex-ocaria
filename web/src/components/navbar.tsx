@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, FileText, MessageSquareText, ShieldCheck } from "lucide-react";
+import { BarChart3, FileText, History, MessageSquareText, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { href: "/ask", label: "Ask Documents", icon: MessageSquareText },
+  { href: "/history", label: "History", icon: History },
   { href: "/documents", label: "Document Library", icon: FileText },
   { href: "/eval", label: "Eval Dashboard", icon: BarChart3 },
 ];
